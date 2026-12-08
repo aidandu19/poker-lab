@@ -82,6 +82,25 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px}
 details{margin-top:8px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .quote{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:10px 0}
+.table-box svg .deal{animation:deal .45s cubic-bezier(.2,.8,.3,1.2) both;transform-box:fill-box;transform-origin:center}
+@keyframes deal{from{opacity:0;transform:translateY(-18px) scale(.7) rotate(-6deg)}to{opacity:1;transform:none}}
+.table-box svg .pop{animation:pop .3s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.table-box svg .pulse{animation:pulse 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{opacity:.1;transform:scale(1.12)}}
+.roster{display:grid;gap:5px}
+.roster div{display:grid;grid-template-columns:44px minmax(0,8.5em) minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:14px}
+.roster .av{width:38px;height:38px;border-radius:50%;border:3px solid var(--c);display:grid;place-items:center;font:700 14px 'Barlow Condensed';color:var(--c);background:#0b2a20}
+.roster .bar{height:12px;position:relative}
+.roster .bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+.roster .bar .z{position:absolute;top:-4px;bottom:-4px;width:1px;background:rgba(255,255,255,.5)}
+.roster b{text-align:right;font-variant-numeric:tabular-nums}
+.hhead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.hhead i,.roster i.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);vertical-align:middle}
+.streets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.streets span{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;background:rgba(255,255,255,.07);border-radius:8px;padding:3px 8px;font-size:13px}
+.streets em{font-style:normal;color:#b7d3c6;margin-right:2px}
+.streets i{font-style:normal;border-left:3px solid var(--c);padding-left:5px}
 footer{border-top:1px solid var(--rule)}
 @media(max-width:900px){.hero,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.figs small{font-size:13px}.bars div{grid-template-columns:6em minmax(0,1fr) 4.5em}}
@@ -106,6 +125,8 @@ footer{border-top:1px solid var(--rule)}
       </div>
       <div>
         <div class="figs" id="figs"></div>
+        <h3 style="margin:18px 0 6px">The field, bb/100 vs everyone</h3>
+        <div class="roster" id="roster"></div>
         <p class="muted" style="margin-top:14px;font-size:14px">Heads-up no-limit hold'em, 100bb stacks, blinds 0.5/1. Every deck is played twice with the seats swapped (duplicate), so card luck mostly cancels. Win rates are big blinds per 100 hands with 95% intervals.</p>
       </div>
     </div>
@@ -212,6 +233,8 @@ const ACOL={fold:'#8a9a93',check:'#2e8b57',call:'#2e8b57',small:'#f08a4b',mid:'#
 const actColor=(a,i,n)=>{if(a==='fold')return ACOL.fold;if(a==='check'||a==='call')return ACOL.call;if(a==='all-in')return ACOL.allin;return [ACOL.small,ACOL.mid,ACOL.big][Math.min(i,2)]};
 const observe=(el,fn)=>{const ro=new ResizeObserver(()=>fn());ro.observe(el);return ro};
 const D={};
+const NK={};
+const BOTC={solver:'#3a7bd5',exploit:'#e63950',tag:'#1a9e8f',lag:'#ee8a3c',nit:'#7d8ca3',station:'#9b6dd8',maniac:'#d4a106'};
 const files=['league','risk','hands_league','pushfold','solver','llm'];
 let loaded=0;
 Promise.all(files.map(f=>fetch('data/'+f+'.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{D[f]=j;loaded++;$('#dek').textContent=`Loading results… ${loaded}/${files.length} files`;}))).then(start);
@@ -220,6 +243,7 @@ function start(){
   const L=D.league;
   if(!L){$('#dek').textContent='No league results found. Run scripts/run_league.py.';return}
   const B=L.leaderboard, name=k=>L.bots[k].name;
+  Object.entries(L.bots).forEach(([k,v])=>NK[v.name]=k);
   const top=B[0], sv=B.find(b=>b.key==='solver');
   const unbeaten=L.order.find(k=>L.order.every(o=>o===k||L.matrix[k+'|'+o].bb100>0));
   $('#headline').textContent=unbeaten&&unbeaten!==top.key?`The ${name(unbeaten)} beats every bot head to head. The ${top.name} earns the most, by feeding on the weak ones`:`${top.name} tops the league at ${fmt(top.bb100)} bb/100, and it takes ${nf(top.hands_needed_dup)} hands to prove it`;
@@ -232,6 +256,8 @@ function start(){
     [(L.hands_total/1e6).toFixed(2)+'m','hands simulated'],
     [D.solver?nf(D.solver.training.iterations):'–','CFR training iterations']
   ].map(([n,s])=>`<div><span class="fig-n">${esc(n)}</span><small>${s}</small></div>`).join('');
+  {const mx=Math.max(...B.map(b=>Math.abs(b.bb100)+b.ci95)),z=50;
+   $('#roster').innerHTML=B.map(b=>{const v=b.bb100,c=BOTC[b.key],w=Math.abs(v)/mx*50,ci=b.ci95/mx*50;return`<div title="${esc(b.blurb)}"><span class="av" style="--c:${c}">${esc(initials(b.name))}</span><span><b style="text-align:left;display:block">${esc(b.name)}</b></span><span class="bar"><i style="left:${v>=0?z:z-w}%;width:${w}%;background:${c}"></i><i style="left:${z+v/mx*50-ci}%;width:${2*ci}%;top:4px;bottom:4px;background:#fff;opacity:.35"></i><span class="z" style="left:${z}%"></span></span><b>${fmt(v)}</b></div>`}).join('')}
   league(L);luck(L);bank(L);replay(L);explorer();solver();adapt(L);llm();
   if(D.solver)$('#runinfo').textContent=`This run: ${L.pairs_per_match.toLocaleString()} duplicate pairs per matchup; solver trained for ${D.solver.training.iterations.toLocaleString()} iterations over ${D.solver.tree.infosets.toLocaleString()} information sets.`;
 }
@@ -260,7 +286,8 @@ function league(L){
   $('#sheet').innerHTML='<thead><tr><th>Bot</th><th>bb/100</th><th>±95%</th><th>SD per hand, bb</th><th>Sharpe per 1k hands</th><th>Hands to prove, plain</th><th>Hands to prove, duplicate</th><th>Bankroll for 5% ruin, buy-ins</th></tr></thead><tbody>'+
     B.map(b=>`<tr><td><b>${esc(b.name)}</b><br><span class="muted" style="white-space:normal;font-size:13px">${esc(b.blurb)}</span></td><td class="num ${b.bb100>0?'pos':'neg'}">${fmt(b.bb100)}</td><td class="num">${b.ci95.toFixed(1)}</td><td class="num">${b.sd_hand.toFixed(1)}</td><td class="num">${b.sharpe_1k.toFixed(2)}</td><td class="num">${nf(b.hands_needed_plain)}</td><td class="num">${nf(b.hands_needed_dup)}</td><td class="num">${b.bankroll_bb_5pct?Math.round(b.bankroll_bb_5pct/100):'n/a'}</td></tr>`).join('')+'</tbody>';
 }
-const short=n=>({'Solver (CFR)':'Solver','Calling station':'Station','Exploiter':'Exploit'}[n]||n);
+const short=n=>({'Solver (CFR)':'Solver','Calling station':'Station'}[n]||n);
+const initials=n=>({'Solver (CFR)':'CFR','Calling station':'CS','Exploiter':'EX','LLM (Claude)':'AI'}[n]||n.slice(0,3).toUpperCase());
 function niceStep(range,n){const r=range/n,p=10**Math.floor(Math.log10(r)),f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
 function fillSel(sel,L,def){sel.innerHTML=L.order.map(k=>`<option value="${esc(k)}">${esc(L.bots[k].name)}</option>`).join('');sel.value=def}
 
@@ -322,34 +349,63 @@ function replay(L){
   let pool=[],hi=0,step=0,timer=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   const box=$('#table').parentNode,svg=$('#table');
   const setPool=()=>{pool=H.filter(h=>!sel.value||h.match.join('|')===sel.value);pool.sort((a,b)=>Math.abs(b.payoff[0])-Math.abs(a.payoff[0]));hi=0;step=0;render()};
-  const card=(c,x,y,w,up)=>{const h=w*1.4;if(!up)return`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*.12}" fill="#7a0c1e" stroke="#fff" stroke-width="2"/><rect x="${x+w*.14}" y="${y+w*.14}" width="${w*.72}" height="${h-w*.28}" rx="${w*.08}" fill="none" stroke="#f3b5bf" stroke-opacity=".6"/></g>`;
-    const red=c[1]==='h'||c[1]==='d';return`<g><rect x="${x+2}" y="${y+3}" width="${w}" height="${h}" rx="${w*.12}" fill="#000" opacity=".25"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*.12}" fill="#fff"/><text x="${x+w*.5}" y="${y+h*.46}" text-anchor="middle" style="font:700 ${w*.46}px 'Barlow Condensed';fill:${red?'#d7263d':'#111'}">${c[0]==='T'?'10':c[0]}</text><text x="${x+w*.5}" y="${y+h*.86}" text-anchor="middle" style="font:${w*.42}px serif;fill:${red?'#d7263d':'#111'}">${SUIT[c[1]]}</text></g>`};
+  const card=(c,x,y,w,up,cls='')=>{const h=w*1.4,r=w*.13;if(!up)return`<g class="${cls}"><rect x="${x+1.5}" y="${y+3}" width="${w}" height="${h}" rx="${r}" fill="#000" opacity=".3"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#8e1328" stroke="#fff" stroke-width="2.5"/><rect x="${x+w*.13}" y="${y+w*.13}" width="${w*.74}" height="${h-w*.26}" rx="${r*.6}" fill="url(#cb)"/></g>`;
+    const red=c[1]==='h'||c[1]==='d',col=red?'#d7263d':'#15201b',rk=c[0]==='T'?'10':c[0];
+    return`<g class="${cls}"><rect x="${x+1.5}" y="${y+3}" width="${w}" height="${h}" rx="${r}" fill="#000" opacity=".3"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#cf)" stroke="#d9d4c7" stroke-width="1"/><text x="${x+w*.1}" y="${y+w*.36}" style="font:700 ${w*.32}px 'Barlow Condensed';fill:${col}">${rk}</text><text x="${x+w*.1}" y="${y+w*.64}" style="font:${w*.26}px serif;fill:${col}">${SUIT[c[1]]}</text><text x="${x+w*.58}" y="${y+h*.84}" text-anchor="middle" style="font:${w*.62}px serif;fill:${col}">${SUIT[c[1]]}</text></g>`};
+  const chips=(x,y,amt,lab)=>{const n=Math.max(1,Math.min(6,Math.ceil(Math.log2(amt/50+1)))),cols=['#f4f1e8','#d7263d','#1f6feb','#15201b','#2a9d8f','#e9c46a'];let g='';
+    for(let i=0;i<n;i++){const c=cols[(i+Math.floor(amt/400))%cols.length];g+=`<ellipse cx="${x}" cy="${y-i*4}" rx="12" ry="5.5" fill="${c}" stroke="#000" stroke-opacity=".35"/><ellipse cx="${x}" cy="${y-i*4-1.2}" rx="7.5" ry="3" fill="none" stroke="#fff" stroke-opacity=".55" stroke-dasharray="2 2"/>`}
+    return g+(lab?`<text x="${x+18}" y="${y+4}" style="fill:#fff;font:600 15px Barlow" class="lbl-felt">${lab}</text>`:'')};
+  const STREET=['Preflop','Flop','Turn','River'];
+  const verb=a=>a.kind==='bet'||a.kind==='raise'?`${a.kind==='bet'?'Bet':'Raise to'} ${(a.amount/100).toFixed(1)}bb${a.allin?' all-in':''}`:a.kind==='call'?'Call':a.kind==='check'?'Check':a.kind==='fold'?'Fold':a.kind;
+  let prevKey='',prevBoard=0;
   const render=()=>{
     const h=pool[hi];if(!h)return;const W=box.clientWidth,Ht=box.clientHeight;
     const acts=h.actions;const upto=acts.slice(0,step+1);const done=step>=acts.length-1;
     let pot=0,stacks=[10000,10000],bet=[0,0],board=[],last=null;
     for(const a of upto){if(a.kind==='deal'){board=a.board;bet=[0,0];}else{if(a.kind==='post'){bet[a.seat]=a.amount;stacks[a.seat]-=a.amount}else if(a.stacks){const pay=(stacks[a.seat]-a.stacks[a.seat]);bet[a.seat]+=pay;stacks=a.stacks.slice()}last=a}pot=a.pot??pot}
-    const cx=W/2,cy=Ht/2,rx=Math.min(W*.47,420),ry=Math.min(Ht*.40,170),cw=Math.max(30,Math.min(48,W*.07));
-    let g=`<defs><radialGradient id="fg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#1c7a5b"/><stop offset="1" stop-color="#0c4433"/></radialGradient></defs>`;
-    g+=`<ellipse cx="${cx}" cy="${cy+8}" rx="${rx+14}" ry="${ry+14}" fill="#000" opacity=".3"/><ellipse cx="${cx}" cy="${cy}" rx="${rx+12}" ry="${ry+12}" fill="#3b2418"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#fg)" stroke="#e7d8b0" stroke-opacity=".35" stroke-width="2"/>`;
-    const bw=cw*5+16;board.forEach((c,i)=>g+=card(c,cx-bw/2+i*(cw+4),cy-cw*.7,cw,true));
-    g+=`<text x="${cx}" y="${cy+cw*1.0+10}" text-anchor="middle" style="fill:#fff;font:700 18px 'Barlow Condensed'">Pot ${(pot/100).toFixed(1)} bb</text>`;
+    const key=hi+'|'+h.id,fresh=key!==prevKey;if(fresh)prevBoard=0;prevKey=key;
+    const cx=W/2,cy=Ht/2,rx=Math.min(W*.47,430),ry=Math.min(Ht*.40,175),cw=Math.max(32,Math.min(50,W*.068));
+    let g=`<defs><radialGradient id="fg" cx="50%" cy="42%" r="68%"><stop offset="0" stop-color="#1f8a65"/><stop offset=".65" stop-color="#136148"/><stop offset="1" stop-color="#0a3a2c"/></radialGradient>
+      <linearGradient id="rail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3826"/><stop offset=".5" stop-color="#3a2216"/><stop offset="1" stop-color="#26150d"/></linearGradient>
+      <linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#efece4"/></linearGradient>
+      <pattern id="cb" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#8e1328"/><rect width="3" height="6" fill="#a8213a"/></pattern>
+      <pattern id="nz" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#fff" opacity=".05"/><circle cx="3" cy="3" r=".5" fill="#000" opacity=".08"/></pattern>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
+    g+=`<ellipse cx="${cx}" cy="${cy+12}" rx="${rx+22}" ry="${ry+22}" fill="#000" opacity=".35" filter="url(#glow)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx+16}" ry="${ry+16}" fill="url(#rail)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx+16}" ry="${ry+16}" fill="none" stroke="#7a5236" stroke-width="1.5"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#fg)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#nz)"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="${rx*.8}" ry="${ry*.72}" fill="none" stroke="#e7d8b0" stroke-opacity=".22" stroke-width="1.5"/>
+      <text x="${cx}" y="${cy-ry*.5}" text-anchor="middle" style="font:700 ${Math.round(cw*.42)}px 'Barlow Condensed';letter-spacing:.3em;fill:#fff;opacity:.09">POKER LAB</text>`;
+    const bw=cw*5+16,bx=cx-bw/2,by=cy-cw*.78;
+    for(let i=0;i<5;i++){if(i<board.length)g+=card(board[i],bx+i*(cw+4),by,cw,true,i>=prevBoard?'deal':'');else g+=`<rect x="${bx+i*(cw+4)}" y="${by}" width="${cw}" height="${cw*1.4}" rx="${cw*.13}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-dasharray="4 4"/>`}
+    prevBoard=board.length;
+    const stl=board.length?STREET[Math.min(3,board.length-2)]:'Preflop';
+    g+=`<text x="${cx}" y="${by-10}" text-anchor="middle" style="fill:#cfe3d9;font:600 13px Barlow;letter-spacing:.12em">${stl.toUpperCase()}</text>`;
+    const potSettled=pot-bet[0]-bet[1];
+    if(potSettled>0)g+=chips(cx-34,by+cw*1.4+26,potSettled,'');
+    g+=`<text x="${cx-14}" y="${by+cw*1.4+31}" style="fill:#fff;font:700 19px 'Barlow Condensed'">Pot ${(pot/100).toFixed(1)} bb</text>`;
     [0,1].forEach(seat=>{const top=seat===1,y=top?cy-ry-cw*.95:cy+ry-cw*.45,x0=cx-cw-3;
-      const reveal=seat===0||done&&h.showdown||true;h.holes[seat].forEach((c,i)=>g+=card(c,x0+i*(cw+6),y,cw,reveal));
-      const nm=h.players[seat],nx=x0+2*cw+20,ny=y+cw*.55;
-      g+=`<text x="${nx}" y="${ny}" style="fill:#fff;font:700 17px 'Barlow Condensed'">${esc(nm)}${seat===0?' · button':''}</text><text x="${nx}" y="${ny+18}" style="fill:#cfe3d9;font-size:13px">${(stacks[seat]/100).toFixed(1)} bb behind</text>`;
-      if(bet[seat]){const by=top?cy-ry*.5:cy+ry*.5;g+=`<circle cx="${cx-cw*2.4}" cy="${by}" r="11" fill="#f4f1e8" stroke="#d7263d" stroke-width="4" stroke-dasharray="4 3"/><text x="${cx-cw*2.4+18}" y="${by+5}" style="fill:#fff;font:600 15px Barlow">${(bet[seat]/100).toFixed(1)}</text>`}
-      if(done&&h.winner===seat)g+=`<text x="${x0-12}" y="${y+cw*.8}" text-anchor="end" style="fill:#ffd6dc;font:700 17px 'Barlow Condensed'">wins ${(Math.abs(h.payoff[seat])/100).toFixed(1)} bb</text>`});
+      const nm=h.players[seat],k=NK[nm]||'',bc=BOTC[k]||'#ccc',win=done&&h.winner===seat,acting=last&&last.seat===seat&&last.kind!=='post'&&!done;
+      if(win)g+=`<ellipse cx="${cx}" cy="${y+cw*.7}" rx="${cw*2.2}" ry="${cw*.95}" fill="#ffd166" opacity=".45" filter="url(#glow)"/>`;
+      h.holes[seat].forEach((c,i)=>g+=card(c,x0+i*(cw+6),y,cw,true,fresh&&step<3?'deal':''));
+      const ax=x0-cw*.95,ay=y+cw*.7;
+      g+=`<circle cx="${ax}" cy="${ay}" r="${cw*.56}" fill="#0b2a20" stroke="${bc}" stroke-width="${acting?5:3}"/>${acting?`<circle cx="${ax}" cy="${ay}" r="${cw*.56+7}" fill="none" stroke="${bc}" stroke-opacity=".5" stroke-width="2" class="pulse"/>`:''}<text x="${ax}" y="${ay+cw*.17}" text-anchor="middle" style="fill:${bc};font:700 ${Math.round(cw*.46)}px 'Barlow Condensed'">${esc(initials(nm))}</text>`;
+      const nx=x0+2*cw+20,ny=y+cw*.5;
+      g+=`<text x="${nx}" y="${ny}" style="fill:#fff;font:700 18px 'Barlow Condensed'">${esc(nm)}</text><text x="${nx}" y="${ny+19}" style="fill:#cfe3d9;font-size:13px">${(stacks[seat]/100).toFixed(1)} bb behind</text>`;
+      if(seat===0)g+=`<circle cx="${x0-cw*.95+cw*.62}" cy="${y-6}" r="10" fill="#fff" stroke="#bbb"/><text x="${x0-cw*.95+cw*.62}" y="${y-1.5}" text-anchor="middle" style="font:700 12px Barlow;fill:#15201b">D</text>`;
+      if(bet[seat]){const byy=top?cy-ry*.42:cy+ry*.48;g+=chips(cx+cw*2.9,byy,bet[seat],(bet[seat]/100).toFixed(1))}
+      if(acting){const t=verb(last),tw=t.length*8.2+22,bx2=nx,byb=top?ny+30:y-34;g+=`<g class="pop"><rect x="${bx2}" y="${byb}" width="${tw}" height="26" rx="13" fill="${bc}"/><text x="${bx2+tw/2}" y="${byb+18}" text-anchor="middle" style="fill:#0b1411;font:700 15px Barlow">${esc(t)}</text></g>`}
+      if(win)g+=`<g class="pop"><rect x="${nx}" y="${top?ny+30:y-34}" width="${150}" height="26" rx="13" fill="#ffd166"/><text x="${nx+75}" y="${(top?ny+30:y-34)+18}" text-anchor="middle" style="fill:#3a2a00;font:700 15px Barlow">Wins ${(Math.abs(h.payoff[seat])/100).toFixed(1)} bb</text></g>`});
     svg.innerHTML=g;
-    // log
-    let html=`<b>Hand ${hi+1} of ${pool.length}</b> · ${esc(h.players[0])} vs ${esc(h.players[1])}<br>`;
-    if(last&&last.kind!=='post'){const who=h.players[last.seat];const what=last.kind==='bet'||last.kind==='raise'?`${last.kind}s to ${(last.amount/100).toFixed(1)} bb${last.allin?' (all-in)':''}`:last.kind+(last.kind==='call'?'s':last.kind==='check'?'s':'s');
-      html+=`<b>${esc(who)}</b> ${esc(what)}.`;const n=last.note;
+    // log: street-by-street history, then the reasoning behind the latest action
+    const hist=[];let cur=-1;for(const a of upto){if(a.kind==='post'||a.kind==='deal')continue;if(a.street!==cur){cur=a.street;hist.push({s:a.street,a:[]})}hist[hist.length-1].a.push(a)}
+    let html=`<div class="hhead"><b>Hand ${hi+1} of ${pool.length}</b><span><i style="--c:${BOTC[NK[h.players[0]]]}"></i> ${esc(h.players[0])} vs <i style="--c:${BOTC[NK[h.players[1]]]}"></i> ${esc(h.players[1])}</span></div>`;
+    html+=`<div class="streets">${hist.map(x=>`<span><em>${STREET[x.s]}</em>${x.a.map(a=>`<i style="--c:${BOTC[NK[h.players[a.seat]]]}">${esc(verb(a))}</i>`).join('')}</span>`).join('')||'<span><em>Preflop</em>blinds posted</span>'}</div>`;
+    if(last&&last.kind!=='post'){const who=h.players[last.seat];
+      html+=`<b>${esc(who)}</b>: ${esc(verb(last).toLowerCase())}.`;const n=last.note;
       if(n){if(n.mix){html+=` Solver mix here:<div class="mixbar">${n.mix.map((m,i)=>`<i style="width:${m.p*100}%;background:${actColor(m.action.split(' ')[0]==='raise'||m.action.startsWith('bet')?'r':m.action,i-1)}" title="${esc(m.action)} ${Math.round(m.p*100)}%"></i>`).join('')}</div><span style="font-size:14px">${n.mix.filter(m=>m.p>=.02).map(m=>`${esc(m.action)} ${Math.round(m.p*100)}%`).join(' · ')}${n.strength!=null?` · hand strength ${n.strength}`:''}</span>`}
         else if(n.explanation)html+=` “${esc(n.explanation)}”`;
         else{const bits=[];if(n.equity!=null)bits.push(`equity ${Math.round(n.equity*100)}%`);if(n.pot_odds!=null)bits.push(`needs ${Math.round(n.pot_odds*100)}%`);if(n.hand_pct!=null)bits.push(`top ${Math.round(n.hand_pct*100)}% hand`);if(n.why)bits.push(n.why);if(n.read)bits.push(`read: folds to bets ${Math.round(n.read.fold_to_bet*100)}%, aggression ${Math.round(n.read.aggression*100)}%`);html+=` <span style="font-size:14px">${esc(bits.join(' · '))}</span>`}}}
-    else html+='Blinds posted.';
-    if(done)html+=`<br><b>${h.winner<0?'Split pot':esc(h.players[h.winner])+' wins '+(Math.abs(h.payoff[h.winner])/100).toFixed(1)+' bb'}</b>${h.showdown?` at showdown (${esc(h.hand_names[0])} vs ${esc(h.hand_names[1])})`:''}.`;
+    if(done)html+=`<div style="margin-top:6px"><b>${h.winner<0?'Split pot':esc(h.players[h.winner])+' wins '+(Math.abs(h.payoff[h.winner])/100).toFixed(1)+' bb'}</b>${h.showdown&&h.hand_names[0]?` at showdown (${esc(h.hand_names[0])} vs ${esc(h.hand_names[1])})`:h.showdown?' at showdown':' without a showdown'}.</div>`;
     $('#log').innerHTML=html};
   const adv=()=>{const h=pool[hi];if(!h)return;if(step<h.actions.length-1)step++;else{hi=(hi+1)%pool.length;step=0}render()};
   const loop=()=>{clearInterval(timer);if(playing)timer=setInterval(adv,1300)};
