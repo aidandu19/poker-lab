@@ -4,6 +4,8 @@
 
 *55-second launch film with sound: [docs/media/launch.mp4](docs/media/launch.mp4)*
 
+*78-second site walkthrough, including the live LLM agent results: [docs/media/walkthrough.mp4](docs/media/walkthrough.mp4)*
+
 ## Why I built it
 
 Allocators ask the same question of every fund manager: is this a real edge, or a lucky run?
@@ -12,8 +14,6 @@ watch a record turn from noise into evidence and see how much capital an edge ne
 its own variance.
 
 **A heads-up no-limit hold'em lab that measures poker bots the way an allocator measures managers.**
-
-**Walkthrough video:** [media/walkthrough.mp4](media/walkthrough.mp4) (78 seconds: hand replay, league, skill vs luck, bankroll, strategy explorer, solver, exploiter, LLM agent).
 
 Seven bots play 1.05 million hands of duplicate poker. A counterfactual-regret (CFR) solver, five
 style archetypes, an opponent-modelling exploiter and an LLM agent all play through one engine.
