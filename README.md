@@ -2,6 +2,8 @@
 
 **A heads-up no-limit hold'em lab that measures poker bots the way an allocator measures managers.**
 
+**Walkthrough video:** [media/walkthrough.mp4](media/walkthrough.mp4) (78 seconds: hand replay, league, skill vs luck, bankroll, strategy explorer, solver, exploiter, LLM agent).
+
 Seven bots play 1.05 million hands of duplicate poker. A counterfactual-regret (CFR) solver, five
 style archetypes, an opponent-modelling exploiter and an LLM agent all play through one engine.
 The bots are the test bed. The questions are the ones an allocator asks about a track record:
