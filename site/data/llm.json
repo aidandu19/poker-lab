@@ -1,0 +1,2040 @@
+{
+ "opponent": "TAG",
+ "model": "claude-opus-5-5",
+ "backend": "cli",
+ "give_equity": false,
+ "summary": {
+  "bb100": 282.55,
+  "ci95": 296.9701830682437,
+  "hands": 60,
+  "consistent": 0.8888888888888888,
+  "mae_equity": 0.3287697841726618,
+  "fallback": 0.0,
+  "calls": 139
+ },
+ "headline": "Over 60 hands against the TAG, the LLM's calls and folds were consistent with its own stated numbers (89% of the time), and it ran at +283 bb/100 (\u00b1297). Small sample: treat the win rate as indicative.",
+ "points": [
+  [
+   0.526,
+   0.5
+  ],
+  [
+   0.617,
+   0.5
+  ],
+  [
+   0.562,
+   0.33
+  ],
+  [
+   0.484,
+   0.35
+  ],
+  [
+   0.481,
+   0.42
+  ],
+  [
+   0.359,
+   0.27
+  ],
+  [
+   0.378,
+   0.22
+  ],
+  [
+   0.342,
+   0.34
+  ],
+  [
+   0.67,
+   0.6
+  ],
+  [
+   0.616,
+   0.32
+  ],
+  [
+   0.89,
+   0.6
+  ],
+  [
+   0.4,
+   0.4
+  ],
+  [
+   0.47,
+   0.47
+  ],
+  [
+   0.314,
+   0.33
+  ],
+  [
+   0.577,
+   0.58
+  ],
+  [
+   0.461,
+   0.36
+  ],
+  [
+   0.437,
+   0.3
+  ],
+  [
+   0.348,
+   0.35
+  ],
+  [
+   0.556,
+   0.43
+  ],
+  [
+   0.419,
+   0.33
+  ],
+  [
+   0.489,
+   0.45
+  ],
+  [
+   0.407,
+   0.45
+  ],
+  [
+   0.503,
+   0.49
+  ],
+  [
+   0.333,
+   0.3
+  ],
+  [
+   0.782,
+   0.68
+  ],
+  [
+   0.59,
+   0.54
+  ],
+  [
+   0.387,
+   0.38
+  ],
+  [
+   0.395,
+   0.36
+  ],
+  [
+   0.332,
+   0.18
+  ],
+  [
+   0.334,
+   0.17
+  ],
+  [
+   0.473,
+   0.46
+  ],
+  [
+   0.32,
+   0.22
+  ],
+  [
+   0.577,
+   0.55
+  ],
+  [
+   0.424,
+   0.38
+  ],
+  [
+   0.856,
+   0.7
+  ],
+  [
+   0.464,
+   0.47
+  ],
+  [
+   0.673,
+   0.58
+  ],
+  [
+   0.483,
+   0.47
+  ],
+  [
+   0.438,
+   0.38
+  ],
+  [
+   0.319,
+   0.22
+  ],
+  [
+   0.323,
+   0.24
+  ],
+  [
+   0.426,
+   0.41
+  ],
+  [
+   0.415,
+   0.34
+  ],
+  [
+   0.632,
+   0.32
+  ],
+  [
+   0.574,
+   0.4
+  ],
+  [
+   0.953,
+   0.68
+  ],
+  [
+   0.475,
+   0.47
+  ],
+  [
+   0.432,
+   0.38
+  ],
+  [
+   0.299,
+   0.3
+  ],
+  [
+   0.288,
+   0.32
+  ],
+  [
+   0.237,
+   0.1
+  ],
+  [
+   0.137,
+   0.05
+  ],
+  [
+   0.325,
+   0.32
+  ],
+  [
+   0.58,
+   0.6
+  ],
+  [
+   0.436,
+   0.38
+  ],
+  [
+   0.37,
+   0.33
+  ],
+  [
+   0.367,
+   0.31
+  ],
+  [
+   0.242,
+   0.2
+  ],
+  [
+   0.103,
+   0.08
+  ],
+  [
+   0.465,
+   0.45
+  ],
+  [
+   0.317,
+   0.32
+  ],
+  [
+   0.291,
+   0.18
+  ],
+  [
+   0.533,
+   0.47
+  ],
+  [
+   0.368,
+   0.38
+  ],
+  [
+   0.343,
+   0.36
+  ],
+  [
+   0.51,
+   0.54
+  ],
+  [
+   0.506,
+   0.38
+  ],
+  [
+   0.387,
+   0.27
+  ],
+  [
+   0.432,
+   0.22
+  ],
+  [
+   0.533,
+   0.35
+  ],
+  [
+   0.609,
+   0.6
+  ],
+  [
+   0.597,
+   0.58
+  ],
+  [
+   0.562,
+   0.36
+  ],
+  [
+   0.501,
+   0.24
+  ],
+  [
+   0.532,
+   0.48
+  ],
+  [
+   0.936,
+   0.9
+  ],
+  [
+   0.937,
+   0.85
+  ],
+  [
+   0.952,
+   0.75
+  ],
+  [
+   0.962,
+   0.62
+  ],
+  [
+   0.485,
+   0.49
+  ],
+  [
+   0.4,
+   0.32
+  ],
+  [
+   0.406,
+   0.15
+  ],
+  [
+   0.336,
+   0.2
+  ],
+  [
+   0.484,
+   0.4
+  ],
+  [
+   0.404,
+   0.36
+  ],
+  [
+   0.401,
+   0.36
+  ],
+  [
+   0.401,
+   0.18
+  ],
+  [
+   0.314,
+   0.3
+  ],
+  [
+   0.481,
+   0.48
+  ],
+  [
+   0.43,
+   0.38
+  ],
+  [
+   0.281,
+   0.27
+  ],
+  [
+   0.313,
+   0.25
+  ],
+  [
+   0.421,
+   0.38
+  ],
+  [
+   0.376,
+   0.32
+  ],
+  [
+   0.724,
+   0.72
+  ],
+  [
+   0.351,
+   0.32
+  ],
+  [
+   0.371,
+   0.34
+  ],
+  [
+   0.269,
+   0.28
+  ],
+  [
+   0.504,
+   0.52
+  ],
+  [
+   0.36,
+   35
+  ],
+  [
+   0.215,
+   0.22
+  ],
+  [
+   0.112,
+   0.1
+  ],
+  [
+   0.063,
+   0.02
+  ],
+  [
+   0.467,
+   0.47
+  ],
+  [
+   0.417,
+   0.35
+  ],
+  [
+   0.211,
+   0.22
+  ],
+  [
+   0.185,
+   0.15
+  ],
+  [
+   0.351,
+   0.37
+  ],
+  [
+   0.531,
+   0.54
+  ],
+  [
+   0.416,
+   0.36
+  ],
+  [
+   0.466,
+   0.38
+  ],
+  [
+   0.312,
+   0.3
+  ],
+  [
+   0.414,
+   0.45
+  ],
+  [
+   0.379,
+   0.41
+  ],
+  [
+   0.2,
+   0.25
+  ],
+  [
+   0.11,
+   0.12
+  ],
+  [
+   0.488,
+   0.53
+  ],
+  [
+   0.329,
+   0.32
+  ],
+  [
+   0.276,
+   0.15
+  ],
+  [
+   0.28,
+   0.05
+  ],
+  [
+   0.544,
+   0.44
+  ],
+  [
+   0.425,
+   0.4
+  ],
+  [
+   0.44,
+   0.33
+  ],
+  [
+   0.361,
+   0.3
+  ],
+  [
+   0.368,
+   0.3
+  ],
+  [
+   0.77,
+   0.77
+  ],
+  [
+   0.959,
+   0.9
+  ],
+  [
+   0.505,
+   0.41
+  ],
+  [
+   0.379,
+   0.3
+  ],
+  [
+   0.392,
+   0.27
+  ],
+  [
+   0.42,
+   0.2
+  ],
+  [
+   0.411,
+   0.2
+  ],
+  [
+   0.622,
+   0.3
+  ],
+  [
+   0.638,
+   0.22
+  ],
+  [
+   0.627,
+   0.63
+  ],
+  [
+   0.427,
+   0.36
+  ],
+  [
+   0.617,
+   0.55
+  ],
+  [
+   0.61,
+   0.55
+  ],
+  [
+   0.499,
+   0.4
+  ]
+ ],
+ "examples": [
+  {
+   "cards": "3c Qc",
+   "board": "Ac 3d 6s",
+   "action": "bet to 1.7bb",
+   "explanation": "Bottom pair with a Q kicker and a backdoor club draw has about 50% equity against a big blind checking range on an ace-high board that favours the preflop raiser. A small 1.7 bb bet (about 33% of the 5 bb pot) gets value from worse pairs and draws and denies equity to overcards, and it only needs to work about 25% of the time as a bluff.",
+   "equity_estimate": 0.5,
+   "equity_vs_random": 0.617,
+   "pot_odds": 0.0
+  },
+  {
+   "cards": "3c Qc",
+   "board": "Ac 3d 6s Jh",
+   "action": "check",
+   "explanation": "Bottom pair with a Q kicker has about 33% equity against a range that called 1.7 bb on the flop and is heavy in Ax, Jx and 6x. Betting about 5.5 bb (65% of the 8.4 bb pot) would only be called by better hands and fold out worse ones, so checking back for a free showdown has the higher EV.",
+   "equity_estimate": 0.33,
+   "equity_vs_random": 0.562,
+   "pot_odds": 0.0
+  },
+  {
+   "cards": "3c Qc",
+   "board": "Ac 3d 6s Jh Kd",
+   "action": "check",
+   "explanation": "Bottom pair with a Q kicker has about 35% equity against a range that called the 1.7 bb flop bet and then checked twice. That range is heavy on Ax, Jx and 6x, which won't fold to a bet, so even a small 3 bb bet (about 36% of the 8.4 bb pot) only gets called by better hands. Checking back wins at showdown for free against missed draws and underpairs.",
+   "equity_estimate": 0.35,
+   "equity_vs_random": 0.484,
+   "pot_odds": 0.0
+  },
+  {
+   "cards": "2d Qs",
+   "board": "Ac 3d 6s",
+   "action": "check",
+   "explanation": "Queen-high with only a backdoor wheel draw has about 27% equity against a button range that is strong on this A-high board, so leading into the 5 bb pot gets no value and no folds. Checking costs 0 bb and keeps the hand cheap; if the button bets small, the price decides whether to call.",
+   "equity_estimate": 0.27,
+   "equity_vs_random": 0.359,
+   "pot_odds": 0.0
+  },
+  {
+   "cards": "2d Qs",
+   "board": "Ac 3d 6s",
+   "action": "fold",
+   "explanation": "Calling 3.3 bb into an 8.3 bb pot needs 28% equity, and Q-high with only backdoor straight and diamond draws has about 22% against a button c-betting range on an A-3-6 board. I am behind most of that range and will rarely realize equity out of position, so folding loses less than calling.",
+   "equity_estimate": 0.22,
+   "equity_vs_random": 0.378,
+   "pot_odds": 0.284
+  },
+  {
+   "cards": "4c 3s",
+   "board": "2c 5d 3h",
+   "action": "raise to 10bb",
+   "explanation": "Bottom pair plus an open-ended straight draw (8 clean outs to the A or 6, plus 4s and 3s to improve) gives about 60% equity against a donk-bet range, well above the 28% needed to call. Raising to 10 bb (about 0.8x the 11.6 bb pot) gets value and protection while keeping fold equity against overcards and weaker draws.",
+   "equity_estimate": 0.6,
+   "equity_vs_random": 0.67,
+   "pot_odds": 0.284
+  },
+  {
+   "cards": "4c 3s",
+   "board": "2c 5d 3h 7d",
+   "action": "call",
+   "explanation": "Third pair plus 8 straight outs (any A or 6), with 4s and 3s as extra outs, gives about 32% equity against a range of pairs, sets and draws, which beats the 28% needed (16.5 to win 58). My 4 blocks the made straights A4 and 64, and I'm in position on the river, so calling beats raising to 33+ with a hand that mostly gets called by better.",
+   "equity_estimate": 0.32,
+   "equity_vs_random": 0.616,
+   "pot_odds": 0.284
+  },
+  {
+   "cards": "4c 3s",
+   "board": "2c 5d 3h 7d Ad",
+   "action": "call",
+   "explanation": "I have the wheel (A-2-3-4-5), which beats sets and two pair but loses to any flush on the three-diamond board, and I need only 28% equity to call 38.28 bb into 96.28 bb. Raising to 71 bb all-in is likely only called by flushes and 6-4 straights, so calling captures the value without walking into the better hands.",
+   "equity_estimate": 0.6,
+   "equity_vs_random": 0.89,
+   "pot_odds": 0.284
+  }
+ ],
+ "log": [
+  {
+   "hand": 0,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "Q3s has about 50% equity against a random big blind hand, far above the 25% needed to call, and heads-up button strategy opens almost every suited queen. A 2.5 bb open (2.5x) puts pressure on the 1 bb blind and still costs little if the big blind 3-bets.",
+   "equity_estimate": 0.5,
+   "equity_vs_random": 0.526,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 0,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Bottom pair with a Q kicker and a backdoor club draw has about 50% equity against a big blind checking range on an ace-high board that favours the preflop raiser. A small 1.7 bb bet (about 33% of the 5 bb pot) gets value from worse pairs and draws and denies equity to overcards, and it only needs to work about 25% of the time as a bluff.",
+   "equity_estimate": 0.5,
+   "equity_vs_random": 0.617,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 0,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "Bottom pair with a Q kicker has about 33% equity against a range that called 1.7 bb on the flop and is heavy in Ax, Jx and 6x. Betting about 5.5 bb (65% of the 8.4 bb pot) would only be called by better hands and fold out worse ones, so checking back for a free showdown has the higher EV.",
+   "equity_estimate": 0.33,
+   "equity_vs_random": 0.562,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 0,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "Bottom pair with a Q kicker has about 35% equity against a range that called the 1.7 bb flop bet and then checked twice. That range is heavy on Ax, Jx and 6x, which won't fold to a bet, so even a small 3 bb bet (about 36% of the 8.4 bb pot) only gets called by better hands. Checking back wins at showdown for free against missed draws and underpairs.",
+   "equity_estimate": 0.35,
+   "equity_vs_random": 0.484,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 1,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "Q2o has about 42% equity against a wide button range that opens to 2.5 bb, and calling 1.5 bb into a 3.5 bb pot needs only 30%, so calling is clearly better than folding. A 3-bet would make the hand too weak to play well, so calling is the best option.",
+   "equity_estimate": 0.42,
+   "equity_vs_random": 0.481,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 1,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Queen-high with only a backdoor wheel draw has about 27% equity against a button range that is strong on this A-high board, so leading into the 5 bb pot gets no value and no folds. Checking costs 0 bb and keeps the hand cheap; if the button bets small, the price decides whether to call.",
+   "equity_estimate": 0.27,
+   "equity_vs_random": 0.359,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 1,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Calling 3.3 bb into an 8.3 bb pot needs 28% equity, and Q-high with only backdoor straight and diamond draws has about 22% against a button c-betting range on an A-3-6 board. I am behind most of that range and will rarely realize equity out of position, so folding loses less than calling.",
+   "equity_estimate": 0.22,
+   "equity_vs_random": 0.378,
+   "pot_odds": 0.284,
+   "action": "fold"
+  },
+  {
+   "hand": 2,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "4-3 offsuit has about 34% equity against a random hand, more than the 25% the 0.5 bb call needs, and heads-up button ranges open around 80% of hands. A 2.5 bb open can take the 1.5 bb pot right away and keeps position after the flop, so it beats limping.",
+   "equity_estimate": 0.34,
+   "equity_vs_random": 0.342,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 2,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Bottom pair plus an open-ended straight draw (8 clean outs to the A or 6, plus 4s and 3s to improve) gives about 60% equity against a donk-bet range, well above the 28% needed to call. Raising to 10 bb (about 0.8x the 11.6 bb pot) gets value and protection while keeping fold equity against overcards and weaker draws.",
+   "equity_estimate": 0.6,
+   "equity_vs_random": 0.67,
+   "pot_odds": 0.284,
+   "action": "raise"
+  },
+  {
+   "hand": 2,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "Third pair plus 8 straight outs (any A or 6), with 4s and 3s as extra outs, gives about 32% equity against a range of pairs, sets and draws, which beats the 28% needed (16.5 to win 58). My 4 blocks the made straights A4 and 64, and I'm in position on the river, so calling beats raising to 33+ with a hand that mostly gets called by better.",
+   "equity_estimate": 0.32,
+   "equity_vs_random": 0.616,
+   "pot_odds": 0.284,
+   "action": "call"
+  },
+  {
+   "hand": 2,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "I have the wheel (A-2-3-4-5), which beats sets and two pair but loses to any flush on the three-diamond board, and I need only 28% equity to call 38.28 bb into 96.28 bb. Raising to 71 bb all-in is likely only called by flushes and 6-4 straights, so calling captures the value without walking into the better hands.",
+   "equity_estimate": 0.6,
+   "equity_vs_random": 0.89,
+   "pot_odds": 0.284,
+   "action": "call"
+  },
+  {
+   "hand": 4,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "65o has about 40% equity against a random hand, well above the 25% needed to call, and it plays well in position, so open to 2.5 bb instead of limping. A 2.5 bb open risks 2 bb more to win the 1.5 bb pot, so it only needs folds about 57% of the time to profit immediately, and it keeps equity and position when called.",
+   "equity_estimate": 0.4,
+   "equity_vs_random": 0.4,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 6,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "J6o has about 47% equity against a random hand, well above the 25% needed to call, and sits inside the roughly 80% button opening range heads-up. A 2.5 bb open wins the 1.5 bb pot outright often and plays in position, which beats limping.",
+   "equity_estimate": 0.47,
+   "equity_vs_random": 0.47,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 7,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "2d4h has about 33% raw equity against a wide button range, only just above the 30% pot odds (1.5 bb to win 3.5 bb). Out of position with an offsuit, unconnected low hand, it realises well under that 30%, so calling loses money and folding is better.",
+   "equity_estimate": 0.33,
+   "equity_vs_random": 0.314,
+   "pot_odds": 0.3,
+   "action": "fold"
+  },
+  {
+   "hand": 8,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "K9o has about 58% equity against a random hand, well above the 25% needed to call, and it sits comfortably inside a standard heads-up button opening range. A 2.5 bb open (2.5x) builds the 1.5 bb pot with a hand that plays well in position and wins the blinds outright often enough to beat limping.",
+   "equity_estimate": 0.58,
+   "equity_vs_random": 0.577,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 8,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "K9 has an overcard and a backdoor club draw, so I estimate about 36% equity against the big blind's checking range, and a 1.7 bb bet into the 5 bb pot (34%) only needs to work about 25% of the time to profit. Betting also gets folds from better 9x and weak 7x/5x hands that check here.",
+   "equity_estimate": 0.36,
+   "equity_vs_random": 0.461,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 8,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "K-high with no draw has about 30% equity against a range that called the flop, made up of pairs and club draws. Those hands rarely fold to a bet of around 5.5 bb (65% pot), so I check back in the 8.4 bb pot and keep my showdown value against missed draws.",
+   "equity_estimate": 0.3,
+   "equity_vs_random": 0.437,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 8,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "K-high has roughly 35% equity at showdown in an 8.4 bb pot: it beats missed draws like 64, 86 and the club draws, and loses to any pair. A 4-5 bb bluff needs about 35% folds, but this capped checking range holds a lot of Qx, 5x and A-high that call, so checking keeps the free showdown.",
+   "equity_estimate": 0.35,
+   "equity_vs_random": 0.348,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 9,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "A2o has about 43% equity against a typical button range for a 2.5 bb open, well above the 30% we need to call 1.5 bb into a 3.5 bb pot. The hand plays poorly as a 3-bet bluff to 9 bb against a wide range, so calling is the better choice.",
+   "equity_estimate": 0.43,
+   "equity_vs_random": 0.556,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 9,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "A2 offsuit on 7c5cQs is ace-high with only a backdoor wheel draw, about 33% equity against the button's 2.5 bb opening range. Checking for free into the 5 bb pot is better than betting, because a lead mostly gets better hands to call and worse hands to fold.",
+   "equity_estimate": 0.33,
+   "equity_vs_random": 0.419,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 9,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "My ace-high has about 45% equity against a flop check-back range that has plenty of air and weak pairs, which is enough to show down but too little to bet for value into 5 bb. Checking keeps the pot at 5 bb and gives the opponent room to bluff, and I can call a bet of about half pot, which needs 25% equity.",
+   "equity_estimate": 0.45,
+   "equity_vs_random": 0.489,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 9,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "Ace high has about 45% equity against a button range that checked back both the flop and turn, which is full of weak pairs, missed clubs and other high cards, so it should get to showdown for free in a 5 bb pot. Betting something like 3.5 bb (70% pot) only gets called by the pairs that beat us and folds out the worse hands, so a check has higher EV.",
+   "equity_estimate": 0.45,
+   "equity_vs_random": 0.407,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 10,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "K2o has about 49% equity against a random big blind hand and is a standard button open heads-up, so raising to 2.5 bb beats limping in for 0.5 bb into the 1.5 bb pot. The raise picks up fold equity and lets me play the hand in position.",
+   "equity_estimate": 0.49,
+   "equity_vs_random": 0.503,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 10,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Calling costs 3.3 bb to win 8.3 bb, so I need 28% equity. K-high with one overcard and backdoor diamond and wheel draws has roughly 30% against a small 40%-pot donk range, and being in position helps me realize it.",
+   "equity_estimate": 0.3,
+   "equity_vs_random": 0.333,
+   "pot_odds": 0.284,
+   "action": "call"
+  },
+  {
+   "hand": 10,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "Top pair with a K turned against a flop donk-then-check range full of 6x, 7x and spade draws gives about 68% equity, so a 7.5 bb bet (65% of the 11.6 bb pot) gets value from worse pairs and charges draws. Checking back gives free cards to roughly 9-15 outs on a wet board.",
+   "equity_estimate": 0.68,
+   "equity_vs_random": 0.782,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 11,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "Qd Td has about 54% equity against a wide button opening range, well above the 30% needed to call 1.5 bb into a 3.5 bb pot. Calling keeps the opponent's weaker hands in and keeps a playable suited hand in position-neutral multi-street spots, so I prefer it to a 3-bet to around 10 bb.",
+   "equity_estimate": 0.54,
+   "equity_vs_random": 0.59,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 11,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "QTd has two overcards and a backdoor flush draw, so about 38% equity against the button's 2.5 bb opening range on 7s6s3d. Out of position with a 5 bb pot and no made hand, checking keeps the pot small, and I can continue against a c-bet of about a third of the pot (needing roughly 20% to call) rather than lead into the raiser.",
+   "equity_estimate": 0.38,
+   "equity_vs_random": 0.387,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 11,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Two overcards plus a backdoor diamond flush draw give roughly 36% equity against a 66% pot c-bet range. Calling 3.3 bb into an 8.3 bb pot needs only 28%, so calling is +EV and raising would bloat the pot with a hand that has little fold equity.",
+   "equity_estimate": 0.36,
+   "equity_vs_random": 0.395,
+   "pot_odds": 0.284,
+   "action": "call"
+  },
+  {
+   "hand": 11,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "QTdd on 7s6s3dKh has about 18% equity against a range that c-bet the flop, with only queen and ten outs and no flush or straight draw. Betting into an 11.6 bb pot folds out weaker hands and gets called by better ones, so checking for free is the higher-EV line.",
+   "equity_estimate": 0.18,
+   "equity_vs_random": 0.332,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 11,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "Queen-high with no straight or flush draw has about 17% equity against a second-barrel range: roughly 6 queen or ten outs, and some of those only win against air. Calling needs 28% (7.65 to win 26.9), so the call loses money and folding is correct.",
+   "equity_estimate": 0.17,
+   "equity_vs_random": 0.334,
+   "pot_odds": 0.284,
+   "action": "fold"
+  },
+  {
+   "hand": 12,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "T5s has about 46% equity against a random hand, well above the 25% needed to call, and as a suited hand with position it is a standard button open at 100 bb. A raise to 2.5 bb risks 2 bb to win the 1.5 bb pot, so it profits whenever the big blind folds at least 57% of the time, and it keeps the initiative when called.",
+   "equity_estimate": 0.46,
+   "equity_vs_random": 0.473,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 12,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "T5 is only ten-high here: no pair and no direct draw, with just backdoor straight and spade draws, so about 22% equity against a donk-betting range. That is below the 28% needed to call 3.3 into 8.3, and you are out of position to the flop texture's many better draws, so fold.",
+   "equity_estimate": 0.22,
+   "equity_vs_random": 0.32,
+   "pot_odds": 0.284,
+   "action": "fold"
+  },
+  {
+   "hand": 13,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "K9o has about 55% equity against a wide button min-raise range, well above the 30% needed to call 1.5 bb into a 3.5 bb pot. It is too strong to fold but plays better as a call in position-disadvantaged spots than as a 3-bet to 8 bb.",
+   "equity_estimate": 0.55,
+   "equity_vs_random": 0.577,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 13,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "K9 has about 38% equity against the button's 2.5 bb opening range on 8c Js 6c: king-high with one overcard and only backdoor straight draws. Out of position with 0 bb to call in a 5 bb pot, a free check keeps the button's wider range in and avoids bloating the pot when we are often behind.",
+   "equity_estimate": 0.38,
+   "equity_vs_random": 0.424,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 13,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "Top pair K9 has about 70% equity against a button range that checked back the flop, which is full of weaker Kx, 8x, 6x, draws and floats. A 3.5 bb bet (70% of the 5 bb pot) gets value and charges the club and straight draws, which need roughly 29% pot odds to call.",
+   "equity_estimate": 0.7,
+   "equity_vs_random": 0.856,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 14,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "T6o has about 47% equity against a random hand and the button opens roughly 80% of hands heads-up, so a 2.5 bb open beats a limp or fold. Calling only needs 25% equity, but raising adds fold equity against a big blind that has to defend with 2.5 bb to win a 1.5 bb pot.",
+   "equity_estimate": 0.47,
+   "equity_vs_random": 0.464,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 14,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Second pair on a dry A64 rainbow board has about 58% equity against the big blind's checking range. A small 1.7 bb bet (34% pot) gets value from 4x, 5x and gutshots and denies equity to overcards, while risking little when the big blind holds an ace.",
+   "equity_estimate": 0.58,
+   "equity_vs_random": 0.673,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 16,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "Q3o has about 47% equity against a random hand, far above the 25% needed to call, and heads-up button strategies open roughly 80% of hands. A min-raise to 2.5 bb risks 2 more to win the 1.5 bb pot and wins it outright often enough that raising beats limping.",
+   "equity_estimate": 0.47,
+   "equity_vs_random": 0.483,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 17,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "T5o has about 38% equity against a wide button range that opens 2.5 bb, and calling 1.5 bb into a 3.5 bb pot needs only 30%, so it is a profitable defend. It is too weak to 3-bet for value and plays fine as a call.",
+   "equity_estimate": 0.38,
+   "equity_vs_random": 0.438,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 17,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "T5o has about 22% equity on Qh As 8s against the button's opening range: no pair, no straight draw, and only a backdoor heart draw. Checking costs 0 bb into the 5 bb pot, and a lead would get called or raised by the A-x and Q-x hands that dominate us, so we check and give up to most bets.",
+   "equity_estimate": 0.22,
+   "equity_vs_random": 0.319,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 17,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "T5 offsuit has no pair and no real draw on Qh-As-8s, only backdoor hearts and a backdoor straight, so I estimate about 24% equity against a c-bet range that is strong on this ace-high board. A 3.3 bb bet into 8.3 bb needs 28% to call, and that is higher than my equity, so folding is better than calling.",
+   "equity_estimate": 0.24,
+   "equity_vs_random": 0.323,
+   "pot_odds": 0.284,
+   "action": "fold"
+  },
+  {
+   "hand": 18,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "74s has about 41% equity against a random hand and needs only 25% to call, and heads-up solvers open it from the button. Raising to 2.5 bb risks 2 bb more to take a 1.5 bb pot, and it keeps the initiative with a suited, connected hand that plays well after the flop.",
+   "equity_estimate": 0.41,
+   "equity_vs_random": 0.426,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 18,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "74s has roughly 34% equity against a heads-up 3-bet range, just above the 33% needed to call 5 bb into a 10 bb pot. Being in position with 92.5 bb behind gives good implied odds for flushes and straights, so calling is better than folding.",
+   "equity_estimate": 0.34,
+   "equity_vs_random": 0.415,
+   "pot_odds": 0.333,
+   "action": "call"
+  },
+  {
+   "hand": 18,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Bottom pair with no real draw has about 32% equity against a 3-bet range on 8-4-2. In a 15 bb pot with 92.5 bb behind (SPR about 6), a bet mostly gets called by better hands and folds out worse, so checking back for showdown and pot control is the higher-EV play.",
+   "equity_estimate": 0.32,
+   "equity_vs_random": 0.632,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 18,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "Bottom pair has about 40% equity against a 3-bet range that has checked twice, and that range still holds overpairs. Checking back in a 15 bb pot keeps the pot small and protects my showdown value, instead of betting around 5 bb and getting called by better hands or check-raised off my equity.",
+   "equity_estimate": 0.4,
+   "equity_vs_random": 0.574,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 18,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "Trip fours beat the overpairs and AK in a 3-bet range that checked twice and then bet small (9.9 into 24.9), so I estimate about 68% equity, well above the 28% needed to call. Raising to 26 bb (about 0.75 of the 44.7 bb pot after the call) gets value from overpairs and loses only to boats like 99, 88 or 22.",
+   "equity_estimate": 0.68,
+   "equity_vs_random": 0.953,
+   "pot_odds": 0.284,
+   "action": "raise"
+  },
+  {
+   "hand": 20,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "T7o has about 47% equity against a random hand, well above the 25% needed to call, and in position it plays better as a 2.5 bb open than a limp. A 2.5 bb raise risks 2 bb to win the 1.5 bb pot outright and keeps the initiative when called.",
+   "equity_estimate": 0.47,
+   "equity_vs_random": 0.475,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 21,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "T4o has about 38% equity against a wide button range that opens to 2.5 bb, and calling 1.5 bb into a 3.5 bb pot needs only 30%. It is too weak to 3-bet for value, so calling is the higher-EV play.",
+   "equity_estimate": 0.38,
+   "equity_vs_random": 0.432,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 21,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "T-high with only backdoor straight draws has about 30% equity against a button opening range that hits the J52 flop well, so I check out of position in the 5 bb pot. Leading into the preflop raiser with no pair and no made draw would risk chips for little fold equity.",
+   "equity_estimate": 0.3,
+   "equity_vs_random": 0.299,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 21,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "A 3.3 bb bet into a 5 bb pot gives 3.3/11.6 pot odds, so I need 28% equity. T4o with a backdoor wheel draw and live overcard outs to the 4 and T has about 32% against a wide small c-bet range, so calling is profitable.",
+   "equity_estimate": 0.32,
+   "equity_vs_random": 0.288,
+   "pot_odds": 0.284,
+   "action": "call"
+  },
+  {
+   "hand": 21,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "T-high with no draw has about 10% equity (roughly 5 outs to a pair that may not even win) against a range that bet the flop and called preflop. With 0 to call, checking gets a free card and costs nothing, while betting into an 11.6 bb pot is a bluff that would need about 40% folds at half pot.",
+   "equity_estimate": 0.1,
+   "equity_vs_random": 0.237,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 21,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "T-high has about 5% equity at showdown, so checking almost never wins, and the opponent's turn check-back caps their range at weak pairs and ace-high. A 7.5 bb bet into 11.6 bb risks 7.5 to win 11.6, so it profits if they fold more than 39% of the time.",
+   "equity_estimate": 0.05,
+   "equity_vs_random": 0.137,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 22,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "42o has about 32% raw equity against a random hand, which beats the 25% pot odds on a 0.5 bb call. But it realizes poorly after a 3-bet or a raise to 2 bb, and it is one of the bottom roughly 15% of hands that standard 100 bb heads-up button strategies fold, so I fold and lose only the 0.5 bb small blind.",
+   "equity_estimate": 0.32,
+   "equity_vs_random": 0.325,
+   "pot_odds": 0.25,
+   "action": "fold"
+  },
+  {
+   "hand": 24,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "QJo has about 60% equity against a random hand, far above the 25% needed to call, and it plays well in position. A 2.5 bb open puts 2 bb at risk to win the 1.5 bb pot, so it gets folds now and builds a pot I play in position.",
+   "equity_estimate": 0.6,
+   "equity_vs_random": 0.58,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 25,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "86o has about 38% equity against a wide button opening range, and calling 1.5 bb into a 3.5 bb pot only needs 30%, so this is a profitable defend. A 3-bet to around 9 bb would turn a hand that plays well in position-closed pots into a bluff with weak blockers, so calling is better.",
+   "equity_estimate": 0.38,
+   "equity_vs_random": 0.436,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 25,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "86o on 559 has a gutshot to the 7 (4 outs), a backdoor club draw and 8-high, worth about 33% equity against the button's 2.5 bb opening range. Out of position in a 5 bb pot, checking to the raiser keeps the 97.5 bb stacks shallow-risk and lets me check-raise or call a small c-bet profitably.",
+   "equity_estimate": 0.33,
+   "equity_vs_random": 0.37,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 25,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "A 3.3 bb bet into an 8.3 bb pot means I need 28% equity to call. 8-high with a gutshot to the 9-high straight (four 7s), a backdoor club draw and some live overcard value gives me about 31% against a wide button c-bet range, so calling is +EV and raising is not.",
+   "equity_estimate": 0.31,
+   "equity_vs_random": 0.367,
+   "pot_odds": 0.284,
+   "action": "call"
+  },
+  {
+   "hand": 25,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "8-high with a gutshot (4 sevens, about 9% to hit on the river) plus weak pair outs gives roughly 20% equity against a button range that bet 3.3 bb into 5 bb and keeps a lot of Kx and 9x. A bluff into an 11.6 bb pot is unlikely to fold out enough of that range, so checking keeps the hand cheap and leaves room to check-raise or bluff the river with a 7 or a good runout.",
+   "equity_estimate": 0.2,
+   "equity_vs_random": 0.242,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 25,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "With 8-high I have about 8% equity at showdown, so checking gives up almost all of the 11.6 bb pot, and the turn check-back caps the opponent's range. A 7.5 bb bet (about 65% of pot) needs folds about 39% of the time to profit (7.5 / 19.1), which is plausible against the medium pairs and missed draws that range holds.",
+   "equity_estimate": 0.08,
+   "equity_vs_random": 0.103,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 26,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "J5o has about 45% equity against a random hand, well above the 25% needed to call, and heads-up button ranges open roughly 80% of hands. A 2.5 bb min-raise sized open adds fold equity on 1.5 bb of blinds while keeping the risk small.",
+   "equity_estimate": 0.45,
+   "equity_vs_random": 0.465,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 26,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "J5 offsuit has one overcard and some backdoor straight potential, which gives roughly 32% equity against a wide small lead on Th3s2c. That beats the 28% needed to call 3.3 into 8.3, and being in position helps me realise it, while raising to 6.6+ would mostly fold out worse hands.",
+   "equity_estimate": 0.32,
+   "equity_vs_random": 0.317,
+   "pot_odds": 0.284,
+   "action": "call"
+  },
+  {
+   "hand": 26,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "Jack high on Th3s2c3h has no straight draw (a wheel needs both an ace and a four), so against a double barrel my equity is about 18%. Calling 7.65 into 19.25 needs 28%, so folding is better than calling.",
+   "equity_estimate": 0.18,
+   "equity_vs_random": 0.291,
+   "pot_odds": 0.284,
+   "action": "fold"
+  },
+  {
+   "hand": 27,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "Q8o has about 47% equity against a wide button range that opens to 2.5 bb, well above the 30% needed to call 1.5 into a 3.5 bb pot. It plays poorly as a 3-bet, so calling is the better choice.",
+   "equity_estimate": 0.47,
+   "equity_vs_random": 0.533,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 27,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Q-high with one overcard and a backdoor spade draw has about 38% equity against the button's wide 2.5 bb opening range on this dry T32 board, so I check to the preflop raiser in the 5 bb pot rather than lead. A 0 bb check keeps the pot small and my range protected.",
+   "equity_estimate": 0.38,
+   "equity_vs_random": 0.368,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 27,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "Q-high has about 36% equity against a flop check-back range full of unpaired hands, and checking gives up most of that. A 3 bb probe into 5 bb needs folds only 37.5% of the time (3/8), and many missed hands will fold to it.",
+   "equity_estimate": 0.36,
+   "equity_vs_random": 0.343,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 28,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "Q6o has about 54% equity against a random hand, well above the 25% needed to call, and it is a standard heads-up button open. A 2.5 bb raise puts in 2 bb more to win the 1.5 bb pot, keeps the price small, and plays the hand in position.",
+   "equity_estimate": 0.54,
+   "equity_vs_random": 0.51,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 28,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "Calling 5 bb into a 10 bb pot needs 33% equity, and Q6o has about 38% against a typical 3-bet range. Being in position on the button helps it realize enough of that equity, so a call is slightly profitable and folding gives that up.",
+   "equity_estimate": 0.38,
+   "equity_vs_random": 0.506,
+   "pot_odds": 0.333,
+   "action": "call"
+  },
+  {
+   "hand": 28,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Q-high with only backdoor clubs and a backdoor straight has about 27% equity against a 3-bet range on T-8-5 with two clubs, which is too weak to value bet and too strong to turn into a bluff at about 6 SPR (92.5 bb behind into a 15 bb pot). Checking back in position realises that equity for free instead of risking a check-raise.",
+   "equity_estimate": 0.27,
+   "equity_vs_random": 0.387,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 28,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "I have the Q-high club draw. Nine clubs give about 20% to hit on the river (9/44), plus a little equity against air, for roughly 22% overall. A 10 bb semi-bluff into the 15 bb pot needs 40% folds, and an opponent who 3-bet preflop will rarely fold when the Ac turns, so I take the free card.",
+   "equity_estimate": 0.22,
+   "equity_vs_random": 0.432,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 28,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "Sixes with a queen kicker win roughly 35% at showdown against a 3-bet range that checked every street, since that range still holds hidden pairs from 77 to KK plus some ace-x. Betting into the 15 bb pot only gets called by hands that beat us, and a bluff throws away the showdown value, so checking back for 0 bb is the higher-EV play.",
+   "equity_estimate": 0.35,
+   "equity_vs_random": 0.533,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 29,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "KQo has roughly 60% equity against a wide button opening range, well above the 30% needed to call 1.5 bb into a 3.5 bb pot. A 3-bet to 10 bb (4x the 2.5 bb open) builds the pot with a strong hand while staying in position-neutral sizing.",
+   "equity_estimate": 0.6,
+   "equity_vs_random": 0.609,
+   "pot_odds": 0.3,
+   "action": "raise"
+  },
+  {
+   "hand": 30,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "A5s has about 58% equity against a random hand and roughly 40% against a big blind defending range, well above the 25% needed to call, and it plays well thanks to nut-flush and wheel potential. Raising to 2.5 bb costs 2 bb more to win the 1.5 bb pot, so it profits from folds and still plays a 5 bb pot in position when called.",
+   "equity_estimate": 0.58,
+   "equity_vs_random": 0.597,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 30,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Ace-high with a backdoor club draw has about 36% equity against a small donk-bet range on QQ6, and that beats the 28% we need to call 3.3 into 8.3. Raising bloats the pot with a hand that plays better as a bluff-catcher in position.",
+   "equity_estimate": 0.36,
+   "equity_vs_random": 0.562,
+   "pot_odds": 0.284,
+   "action": "call"
+  },
+  {
+   "hand": 30,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "Ace-high with no flush or straight draw has roughly 24% equity against a range that donk-bet the flop and then bet 7.65 bb (about 66% pot) on the turn. Calling needs 28% (7.65 to win 26.9), so the call loses money.",
+   "equity_estimate": 0.24,
+   "equity_vs_random": 0.501,
+   "pot_odds": 0.284,
+   "action": "fold"
+  },
+  {
+   "hand": 31,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "Q8o has about 48% equity against a wide button opening range at 2.5 bb, well above the 30% needed to call 1.5 into 3.5. It's too weak to 3-bet for value, so calling is the higher-EV play.",
+   "equity_estimate": 0.48,
+   "equity_vs_random": 0.532,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 31,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Trip queens with an 8 kicker have about 90% equity against the button's wide opening range on Qs Qc 6s, and the board leaves him few hands that can call a bet. Checking the 5 bb pot lets him c-bet his air at the usual 33% (about 1.7 bb), so I can check-raise or call and build the pot from there.",
+   "equity_estimate": 0.9,
+   "equity_vs_random": 0.936,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 31,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Trip queens have about 85% equity against a button range that bets small, and only 28% is needed to call the 3.3 bb bet into 8.3 bb. Raising to 11 bb (about 1.3x the 8.3 bb pot) gets value from flush draws, 6x and pairs, and charges the spade draws.",
+   "equity_estimate": 0.85,
+   "equity_vs_random": 0.937,
+   "pot_odds": 0.284,
+   "action": "raise"
+  },
+  {
+   "hand": 31,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "Trip queens with an 8 kicker have about 75% equity against a range that called the flop raise, which is mostly spade draws, 6x, pocket pairs and some better Qx. A 18 bb bet (two-thirds of the 27 bb pot) gets value from worse hands and charges the flush draws, which have about 18% equity, more than the 26% pot odds they need allow.",
+   "equity_estimate": 0.75,
+   "equity_vs_random": 0.952,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 31,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "My trip queens with an 8 kicker have about 62% equity against a range that called twice: I beat Kx (which just made two pair), 6x, weaker Qx and pocket pairs, and I lose to AQ, KQ, QJ, QT, Q9 and boats. A 21 bb bet (one third of the 63 bb pot) gets called by those worse hands while risking little when a better queen is there.",
+   "equity_estimate": 0.62,
+   "equity_vs_random": 0.962,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 32,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "Q2o has about 49% equity against a random hand, well above the 25% needed to call, and the button opens around 80% of hands heads-up. A 2.5 bb open plays it in position and picks up the 1.5 bb pot whenever the big blind folds.",
+   "equity_estimate": 0.49,
+   "equity_vs_random": 0.485,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 32,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "A 3.3 bb bet into 8.3 bb means I need 28% equity, and Q-high with an overcard on a dry JJ5 board has roughly 32% against a donk-lead range full of underpairs and air. Being in position helps me realise that equity, so calling beats folding.",
+   "equity_estimate": 0.32,
+   "equity_vs_random": 0.4,
+   "pot_odds": 0.284,
+   "action": "call"
+  },
+  {
+   "hand": 32,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "Queen high has about 15% equity and almost no showdown value. The opponent checked after betting the flop and the ace is a good scare card, so a 6.5 bb bet into 11.6 bb is profitable if they fold more than 6.5/18.1 = 36% of the time.",
+   "equity_estimate": 0.15,
+   "equity_vs_random": 0.406,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 32,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "Queen-high on a paired board has about 20% equity against a range that called the turn, and that range now holds plenty of Ax and completed club flushes. A bluff of about 16 bb into 24.6 bb needs roughly 40% folds, which is unlikely here, so I check and take showdown value against missed 87, 43 and 34 draws.",
+   "equity_estimate": 0.2,
+   "equity_vs_random": 0.336,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 33,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "Q4o has about 40% equity against a wide button opening range, well above the 30% needed to call 1.5 bb into a 3.5 bb pot. It plays poorly as a 3-bet, so calling beats raising.",
+   "equity_estimate": 0.4,
+   "equity_vs_random": 0.484,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 33,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Q4o with a backdoor diamond draw has about 36% equity against the button's 2.5 bb opening range on JJ5, and the paired board favours the raiser, so leading into the 5 bb pot is a losing bet. Checking keeps the pot small and lets me realise equity for free, then call a small c-bet (around 33% pot gives 20% pot odds) and fold to large sizing.",
+   "equity_estimate": 0.36,
+   "equity_vs_random": 0.404,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 33,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Calling 3.3 into 8.3 needs 28% equity, and Q-high with a backdoor diamond draw has about 36% against a button that c-bets wide on a dry J-J-5 board. A raise would only fold out worse hands, so calling is the best-EV line.",
+   "equity_estimate": 0.36,
+   "equity_vs_random": 0.401,
+   "pot_odds": 0.284,
+   "action": "call"
+  },
+  {
+   "hand": 33,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "Q-high on Jd Jh 5c Ac has about 18% equity against a button range that bet the flop, and the ace turn helps that range more than ours. Betting into an 11.6 bb pot with 94.2 bb behind only folds out hands we already beat, so checking keeps the pot small and gives us a free river.",
+   "equity_estimate": 0.18,
+   "equity_vs_random": 0.401,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 33,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "Queen-high has about 30% equity against a turn check-back range that holds many weak pairs (5x, 6x, small Ax), and those will call. A 7.5 bb bluff into 11.6 bb needs about 39% folds, which that range is unlikely to give, so checking for a free showdown is the better EV play.",
+   "equity_estimate": 0.3,
+   "equity_vs_random": 0.314,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 34,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "Q3o has about 48% equity against a random hand, well above the 25% needed to call 0.5 bb into a 1.5 bb pot, and heads-up button ranges open around 80% of hands. A min-raise-plus to 2.5 bb gives fold equity and the positional edge, which beats limping.",
+   "equity_estimate": 0.48,
+   "equity_vs_random": 0.481,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 35,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "T4o has about 38% equity against a wide button range that opens to 2.5 bb. That beats the 30% we need to call 1.5 into a 3.5 bb pot, and the hand plays poorly as a 3-bet, so call.",
+   "equity_estimate": 0.38,
+   "equity_vs_random": 0.43,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 35,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Ten high with only backdoor straight draws has about 27% equity against the button's 2.5 bb opening range on J76, so a bet would mostly fold out worse hands and get called by better ones. Checking costs 0 bb in a 5 bb pot and lets us realise that equity for free.",
+   "equity_estimate": 0.27,
+   "equity_vs_random": 0.281,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 35,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Ten-high with only backdoor draws (8-9, 5-8 straights and a backdoor heart flush) has about 25% equity against the button's continuation range. Calling 3.3 bb into an 8.3 bb pot needs 28%, so the call loses a little and folding is slightly better.",
+   "equity_estimate": 0.25,
+   "equity_vs_random": 0.313,
+   "pot_odds": 0.284,
+   "action": "fold"
+  },
+  {
+   "hand": 36,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "54s has about 38% equity against a random hand, well above the 25% needed to call 0.5 into 1.5, and it plays well after the flop in position. A 2.5 bb open wins the 1.5 bb pot outright often enough and keeps the hand rather than limping.",
+   "equity_estimate": 0.38,
+   "equity_vs_random": 0.421,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 38,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "62s has about 32% equity against a random hand, above the 25% needed to call 0.5 into 1.5, and heads-up button ranges open around 80% of hands, which includes suited trash like this. A 2.5 bb open puts fold pressure on the big blind and gives the hand position and playability after the flop.",
+   "equity_estimate": 0.32,
+   "equity_vs_random": 0.376,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 40,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "99 has about 72% equity against a random hand, far above the 25% needed to call 0.5 bb into a 1.5 bb pot, so it is a clear open. A 2.5 bb raise builds the pot in position and keeps weaker hands in.",
+   "equity_estimate": 0.72,
+   "equity_vs_random": 0.724,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 41,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "Calling 1.5 bb into a 5 bb pot needs 30% equity, and 62o has only about 32% raw equity against a wide button range. Out of position, with no flush draws and weak straight potential, it will realize well under 30%, so folding is the higher-EV play.",
+   "equity_estimate": 0.32,
+   "equity_vs_random": 0.351,
+   "pot_odds": 0.3,
+   "action": "fold"
+  },
+  {
+   "hand": 42,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "8h2s has about 34% raw equity against a random big blind hand, which is above the 25% needed to complete 0.5 into a 1.5 bb pot, and I keep position after the flop. It is too weak to open-raise to 2.5 bb profitably, so I limp rather than fold.",
+   "equity_estimate": 0.34,
+   "equity_vs_random": 0.371,
+   "pot_odds": 0.25,
+   "action": "call"
+  },
+  {
+   "hand": 42,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "With 8-high and only a backdoor heart draw, I have about 28% equity against the big blind's checking range, but a QQ6 paired board hits their wide limped range rarely. A 1 bb stab (50% of the 2 bb pot) only needs folds 33% of the time to profit, which is better than checking back with almost no showdown value.",
+   "equity_estimate": 0.28,
+   "equity_vs_random": 0.269,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 44,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "J5s has about 52% equity against a random hand, well above the 25% the 0.5 bb call needs, and suited hands are standard button opens heads-up. Raising to 2.5 bb picks up the 1.5 bb pot often enough on its own and keeps the initiative when called.",
+   "equity_estimate": 0.52,
+   "equity_vs_random": 0.504,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 45,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "63o has about 35% equity against a wide button range of 2.5 bb. I only need 30% to call 1.5 bb into a 3.5 bb pot, so calling beats folding, while a 3-bet would make it too thin.",
+   "equity_estimate": 35,
+   "equity_vs_random": 0.36,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 45,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "On an A-K-9 board that heavily favours the button's 2.5 bb opening range, 6-high with only a backdoor heart draw has about 22% equity. Betting into a 5 bb pot gets little fold equity against the button's strong range, so checking keeps the free card with nothing to call.",
+   "equity_estimate": 0.22,
+   "equity_vs_random": 0.215,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 45,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "I have a gutshot (any of 4 eights makes 5-9), which gives about 10% equity against a button range that checked back the A-K-9 flop and is often weak. A half-pot bet of 2.5 bb into 5 bb only has to win the pot 33% of the time (2.5/7.5) to break even, and the gutshot adds a little when called.",
+   "equity_estimate": 0.1,
+   "equity_vs_random": 0.112,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 45,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "Six-high has about 2% equity at showdown, so checking gives up nearly all of the 10 bb pot. A 7 bb bluff (70% pot) needs opponent to fold more than 41% (7/17), which is reasonable against a range that checked back the flop and only called a 2.5 bb turn bet, with many weak pairs and missed heart/diamond draws, since our line can represent the Ace or a straight with QT, T8 or 8x.",
+   "equity_estimate": 0.02,
+   "equity_vs_random": 0.063,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 46,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "87s has about 47% equity against a random hand, well above the 25% the 0.5 bb call needs, and it plays well in position. A 2.5 bb open puts in 2 bb to win the 1.5 bb pot, so it profits from folds as well as from equity when called.",
+   "equity_estimate": 0.47,
+   "equity_vs_random": 0.467,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 47,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "75o has about 35% equity against a wide button range that opens to 2.5 bb, which beats the 30% needed (1.5 to win 3.5). Reraising this hand isn't worth it, so a call is the best EV play.",
+   "equity_estimate": 0.35,
+   "equity_vs_random": 0.417,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 47,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "75o has about 22% equity against the button's 2.5 bb opening range on A92 with two clubs, holding only backdoor straight draws and no club. Checking is free with 0 bb to call, and leading into a 5 bb pot on a board that favours the raiser's range loses EV.",
+   "equity_estimate": 0.22,
+   "equity_vs_random": 0.211,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 47,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "With 7-high I have about 15% equity and almost no showdown value, and the button's flop check-back range is capped. A half-pot probe of 2.5 bb into 5 bb only needs about 33% folds (2.5/7.5) to profit.",
+   "equity_estimate": 0.15,
+   "equity_vs_random": 0.185,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 48,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "43o has about 37% equity against a random hand, well above the 25% needed to call 0.5 bb into 1.5 bb, and heads-up button opening ranges are wide enough to include it. A min-raise to 2.5 bb plays better than a limp because it wins the 1.5 bb pot immediately when the big blind folds and keeps position on later streets.",
+   "equity_estimate": 0.37,
+   "equity_vs_random": 0.351,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 50,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "33 has about 54% equity against a random hand and well over the 25% needed at 0.5 into 1.5, so it is a clear open from the button. A 2.5 bb raise risks 2 more bb to win the 1.5 bb pot and keeps position, with 100 bb stacks giving set-mining implied odds if called.",
+   "equity_estimate": 0.54,
+   "equity_vs_random": 0.531,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 51,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "65o has about 36% equity against a wide button min-raise range, and that clears the 30% needed (1.5 bb to win a 5 bb pot). Folding gives up a profitable defend, and 3-betting a hand this weak is unnecessary at 100 bb.",
+   "equity_estimate": 0.36,
+   "equity_vs_random": 0.416,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 51,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Bottom pair with no spade has roughly 38% equity against the button's 2.5 bb opening range on a monotone J96 board, which is too thin to bet into a 5 bb pot out of position. Checking keeps the pot small, and I can call a small bet of about 1.7-2.5 bb, since that needs only 25-33% equity.",
+   "equity_estimate": 0.38,
+   "equity_vs_random": 0.466,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 51,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "Third pair with no spade on a four-spade board has about 30% equity against a flop check-back range, and much of that range holds a spade. Betting into the 5 bb pot only gets called by better hands, so I check and keep the pot small.",
+   "equity_estimate": 0.3,
+   "equity_vs_random": 0.312,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 51,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "The board is a five-card spade flush (A-Q-J-9-6), so I'm playing the board, which chops the 5 bb pot unless villain holds Ks, Ts, 8s or 7s (roughly 15% of hands), for about 45% equity. A bet of any size only gets called by the hands that beat me or chop, so checking is the EV-maximising play.",
+   "equity_estimate": 0.45,
+   "equity_vs_random": 0.414,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 52,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "3c4c has about 41% equity against a random hand, well above the 25% the 0.5 bb call needs, and it gains from position and fold equity. Opening to 2.5 bb into the 1.5 bb pot beats limping because the big blind will fold a lot of hands.",
+   "equity_estimate": 0.41,
+   "equity_vs_random": 0.379,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 52,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "4-high with backdoor clubs and backdoor straight draws has about 25% equity against the big blind's checking range, and this K-J-x board favours my preflop raising range. A 1.7 bb bet into 5 bb (34% pot) only needs folds about 25% of the time (1.7/6.7) to profit, before counting the equity it keeps when called.",
+   "equity_estimate": 0.25,
+   "equity_vs_random": 0.2,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 52,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "With 3-high and no draw I have about 12% equity, so checking back rarely wins, but the paired K turn favours my preflop-raiser range. A 5.5 bb bet into 8.4 bb (about 65% pot) needs folds only about 40% of the time (5.5/13.9), which is plausible against a range that called a small flop bet with many weak Jx, 5x and floats.",
+   "equity_estimate": 0.12,
+   "equity_vs_random": 0.11,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 54,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "T8o has about 53% equity against a random hand, well above the 25% needed to call, and it plays in position, so opening beats limping. A 2.5 bb open risks 2 bb more to win the 1.5 bb pot outright, and the hand still has good equity when called.",
+   "equity_estimate": 0.53,
+   "equity_vs_random": 0.488,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 54,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "T8 has about 32% equity against a 3.3 bb donk bet into 5 bb (two live overcards to the 6 and 2, plus backdoor straight draws), which beats the 28% the pot odds require. Calling in position keeps the opponent's bluffs and weaker pairs in, while raising to 6.6 bb or more would mostly fold out hands we beat.",
+   "equity_estimate": 0.32,
+   "equity_vs_random": 0.329,
+   "pot_odds": 0.284,
+   "action": "call"
+  },
+  {
+   "hand": 54,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "Ten-high with no draw has about 15% equity against a range that led the flop and then checked, so checking back mostly wins only when a T or 8 hits. The ace turn suits my preflop raise, and a 7.5 bb bet into 11.6 bb needs folds just 39% of the time (7.5/19.1) to profit against the Jx and weak pairs that led the flop.",
+   "equity_estimate": 0.15,
+   "equity_vs_random": 0.276,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 54,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "Ten-high has about 5% equity at showdown, so checking wins almost nothing. An 18 bb bet into 26.6 bb (about 2/3 pot) needs folds only 18/44.6 = 40% of the time, and holding the Td blocks KT, the straight that would never fold.",
+   "equity_estimate": 0.05,
+   "equity_vs_random": 0.28,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 55,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "K8o has about 44% equity against a typical button open range. Calling 1.5 bb into a 3.5 bb pot only needs 30%, so it's a clear call, but the hand is too weak to 3-bet for value.",
+   "equity_estimate": 0.44,
+   "equity_vs_random": 0.544,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 55,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "K8o on J62 rainbow has about 40% equity against the button's opening range, with only one overcard and a backdoor heart draw, so leading into the preflop raiser in a 5 bb pot builds nothing and gets called or raised by better hands. Checking costs 0 bb and keeps the pot small, so I can call a small c-bet of about 1.7 bb (25% pot odds) and give up against larger bets.",
+   "equity_estimate": 0.4,
+   "equity_vs_random": 0.425,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 55,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "King high has about 33% equity against the button's flop check-back range, and the turn ace hits that range harder than mine, so a 2 bb (40% pot) stab would need about 29% folds that it is unlikely to get. Checking keeps the 5 bb pot small and lets me realise my equity for free, at 0 bb to call.",
+   "equity_estimate": 0.33,
+   "equity_vs_random": 0.44,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 55,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "K-high has about 30% equity against a range that checked back twice, which still holds many weak pairs (Ax, Jx, 6x) that call a bluff but also missed hands that King-high beats. A bluff of about 3.5 bb into 5 bb needs roughly 41% folds, which is unlikely on an ace-high board, so checking and taking the free showdown has the higher EV.",
+   "equity_estimate": 0.3,
+   "equity_vs_random": 0.361,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 55,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "The opponent checked back the flop and turn, so their range is capped. This small 3.3 bb bet into 8.3 bb (about 40% pot) includes many missed draws like T9, 98, 87 and 54 that K-high beats, and our king blocks KT, which makes the broadway straight. I estimate about 30% equity against that range, above the 28% the price requires (3.3 to win 11.6), so calling is +EV.",
+   "equity_estimate": 0.3,
+   "equity_vs_random": 0.368,
+   "pot_odds": 0.284,
+   "action": "call"
+  },
+  {
+   "hand": 56,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "JJ has about 77% equity against a random hand and about 60% against a typical big blind defending range, far above the 25% needed to call, so it should be raised for value. A 2.5 bb open makes the pot 3.5 bb and leaves 97.5 bb behind, which keeps worse hands calling and lets me 4-bet if they 3-bet.",
+   "equity_estimate": 0.77,
+   "equity_vs_random": 0.77,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 56,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Middle set has about 90% equity against a big-blind check-calling range on Ah5cJd, so I bet 2.5 bb into 5 bb (half pot). That sizing gets called by Ax, 5x, draws and pairs while charging wheel draws.",
+   "equity_estimate": 0.9,
+   "equity_vs_random": 0.959,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 57,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "T7s has about 41% equity against a wide 2.5 bb button range, well above the 30% needed to call 1.5 bb into a 3.5 bb pot. It plays well postflop but is too weak to 3-bet for value, so calling beats folding or raising.",
+   "equity_estimate": 0.41,
+   "equity_vs_random": 0.505,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 57,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "T-high with only a backdoor diamond flush draw has about 30% equity against the button's 2.5 bb opening range on an ace-high board that favours the raiser. With 0 bb to call there is no price to beat, so checking the 5 bb pot keeps the hand cheap and avoids bloating it out of position.",
+   "equity_estimate": 0.3,
+   "equity_vs_random": 0.379,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 57,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Against a wide small c-bet (3.3 bb into 5 bb), T7 with a backdoor flush draw and ten-high has about 27% equity. The price needs 28% (3.3 to win 11.6), and the backdoor draws and chances to take the pot away later make up the small shortfall, so calling is slightly +EV.",
+   "equity_estimate": 0.27,
+   "equity_vs_random": 0.392,
+   "pot_odds": 0.284,
+   "action": "call"
+  },
+  {
+   "hand": 57,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "With the diamond flush draw I have 9 outs, about 20% equity on the river. Against a range that bet the flop on an ace-high board, a lead into 11.6 bb would get called mostly by better hands, so I check and keep the option to call a sensible bet.",
+   "equity_estimate": 0.2,
+   "equity_vs_random": 0.42,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 57,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "I have 9 diamond outs, so about 20% equity (9/44) against the 28% the price needs. Calling 7.65 bb is still profitable if I win about 11.4 bb more on the river when the flush comes in, which is likely with roughly 86 bb behind.",
+   "equity_estimate": 0.2,
+   "equity_vs_random": 0.411,
+   "pot_odds": 0.284,
+   "action": "call"
+  },
+  {
+   "hand": 57,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "The river 7 gives us only middle pair, which wins about 30% against a range that bet flop and turn (3.3 bb, then 7.65 bb). A bet into 26.9 bb gets called by better hands and folds out worse ones, so checking is the higher-EV play.",
+   "equity_estimate": 0.3,
+   "equity_vs_random": 0.622,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 57,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "Calling 17.75 into 44.65 needs 28% equity. A third barrel at 40% pot on A-J-5-6-7 is mostly Ax, Jx and straights (34, 48, 89), and my Td removes some missed diamond bluffs, so I give my pair of sevens about 22% and fold.",
+   "equity_estimate": 0.22,
+   "equity_vs_random": 0.638,
+   "pot_odds": 0.284,
+   "action": "fold"
+  },
+  {
+   "hand": 58,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "KQs has about 63% equity against a random hand, far above the 25% needed to call, and it is a standard button open. A 2.5 bb raise builds the pot with position while only risking 2 bb to win the 1.5 bb already in it.",
+   "equity_estimate": 0.63,
+   "equity_vs_random": 0.627,
+   "pot_odds": 0.25,
+   "action": "raise"
+  },
+  {
+   "hand": 59,
+   "street": 0,
+   "agent": "LLM (Claude)",
+   "explanation": "Against a wide button range of 2.5 bb, 95o has about 36% equity, above the 30% needed (1.5 bb to call into a 5 bb final pot). Calling beats folding, but it is too weak to 3-bet, so call.",
+   "equity_estimate": 0.36,
+   "equity_vs_random": 0.427,
+   "pot_odds": 0.3,
+   "action": "call"
+  },
+  {
+   "hand": 59,
+   "street": 1,
+   "agent": "LLM (Claude)",
+   "explanation": "Middle pair of fives has about 55% equity against the button's wide 2.5 bb opening range, but this A-2-5 board favours the raiser's many Ax hands, so I check the 5 bb pot rather than lead. Checking keeps the 97.5 bb stacks shallow-risk and leaves room to call a small c-bet of around 1.7 to 2.5 bb, which needs only 25 to 33% equity.",
+   "equity_estimate": 0.55,
+   "equity_vs_random": 0.617,
+   "pot_odds": 0.0,
+   "action": "check"
+  },
+  {
+   "hand": 59,
+   "street": 2,
+   "agent": "LLM (Claude)",
+   "explanation": "Middle pair with 5s has about 55% equity against a button range that checked back the flop and is weighted toward weaker hands without an ace, so a half-pot bet of 2.5 bb into 5 bb gets value from worse pairs and 2-x hands. It also charges overcards and gutshots, which need only 33% fold equity at this sizing for the bet to break even.",
+   "equity_estimate": 0.55,
+   "equity_vs_random": 0.61,
+   "pot_odds": 0.0,
+   "action": "raise"
+  },
+  {
+   "hand": 59,
+   "street": 3,
+   "agent": "LLM (Claude)",
+   "explanation": "Middle pair of fives has about 40% equity against a range that called 2.5 bb into 5 bb on the turn: it is full of Ax, Jx and 4x, which made a straight on the 3. A value bet into the 10 bb pot only gets called by hands that beat me, so I check for showdown.",
+   "equity_estimate": 0.4,
+   "equity_vs_random": 0.499,
+   "pot_odds": 0.0,
+   "action": "check"
+  }
+ ]
+}
