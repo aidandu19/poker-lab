@@ -88,6 +88,8 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .table-box svg .pulse{animation:pulse 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{50%{opacity:.1;transform:scale(1.12)}}
+.rangebar{display:flex;width:100%;height:14px;border-radius:7px;overflow:hidden;margin-bottom:4px}
+.rangebar i{display:block;height:100%}
 .roster{display:grid;gap:5px}
 .roster div{display:grid;grid-template-columns:44px minmax(0,8.5em) minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:14px}
 .roster .av{width:38px;height:38px;border-radius:50%;border:3px solid var(--c);display:grid;place-items:center;font:700 14px 'Barlow Condensed';color:var(--c);background:#0b2a20}
@@ -174,7 +176,7 @@ footer{border-top:1px solid var(--rule)}
   <div class="seg" id="modes" style="margin-bottom:10px"></div>
   <div id="stackrow" class="ctrls" style="margin:0 0 8px"><label for="stack" style="font-weight:600;white-space:nowrap">Stack <span id="stackv">10</span>bb</label><input id="stack" type="range" min="2" max="25" value="10" style="max-width:320px"></div>
   <div class="grid2">
-    <div><div class="hgrid" id="hgrid"></div><div class="legend" id="hlegend" style="margin-top:10px"></div></div>
+    <div><div class="hgrid" id="hgrid"></div><div class="legend" id="hlegend" style="margin-top:10px;max-width:560px"></div></div>
     <div class="panel" style="background:var(--bg)"><h3 id="cell-title">AKs</h3><p class="muted" id="cell-sub" style="font-size:14px"></p><div class="bars" id="cell-ev"></div><p class="muted" id="cell-note" style="font-size:14px;margin-top:10px"></p></div>
   </div>
 </div></section>
@@ -230,7 +232,7 @@ const fmt=(x,d=1)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d);
 const nf=n=>n==null?'never':n>=1e6?(n/1e6).toFixed(1)+'m':n>=1e4?Math.round(n/1e3)+'k':n>=1e3?(n/1e3).toFixed(1)+'k':String(Math.round(n));
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const ACOL={fold:'#8a9a93',check:'#2e8b57',call:'#2e8b57',small:'#f08a4b',mid:'#e0533d',big:'#d7263d',allin:'#7a0c1e'};
-const actColor=(a,i,n)=>{if(a==='fold')return ACOL.fold;if(a==='check'||a==='call')return ACOL.call;if(a==='all-in')return ACOL.allin;return [ACOL.small,ACOL.mid,ACOL.big][Math.min(i,2)]};
+const actColor=(a,i,n)=>{if(a==='fold')return ACOL.fold;if(a==='check'||a==='call'||a==='limp')return ACOL.call;if(a==='all-in')return ACOL.allin;return [ACOL.small,ACOL.mid,ACOL.big][Math.min(i,2)]};
 const observe=(el,fn)=>{const ro=new ResizeObserver(()=>fn());ro.observe(el);return ro};
 const D={};
 const NK={};
@@ -276,7 +278,7 @@ function league(L){
     const step=niceStep(hi-lo,W<520?4:7);
     for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)g+=`<text x="${x(v)}" y="${H-12}" text-anchor="middle" class="muted" style="fill:var(--muted)">${Math.round(v)}</text><line x1="${x(v)}" x2="${x(v)}" y1="${mt}" y2="${H-mb}" stroke="var(--rule)"/>`;
     B.forEach((b,i)=>{const y=mt+rh*(i+.5),c=b.bb100-b.ci95>0?'var(--win)':b.bb100+b.ci95<0?'var(--loss)':'var(--muted)';
-      g+=`<text x="${ml-10}" y="${y+5}" text-anchor="end" style="font-weight:600">${esc(W<520?b.name.split(' ')[0]:b.name)}</text><line x1="${x(b.bb100-b.ci95)}" x2="${x(b.bb100+b.ci95)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="${Math.max(6,rh*.32)}" stroke-linecap="round" opacity=".35"/><circle cx="${x(b.bb100)}" cy="${y}" r="6" fill="${c}"/><text class="lbl" x="${x(b.bb100)}" y="${y-rh*.26-2}" text-anchor="middle">${fmt(b.bb100)}</text>`});
+      g+=`<circle cx="${ml-6}" cy="${y}" r="4" fill="${BOTC[b.key]}"/><text x="${ml-16}" y="${y+5}" text-anchor="end" style="font-weight:600">${esc(W<520?b.name.split(' ')[0]:b.name)}</text><line x1="${x(b.bb100-b.ci95)}" x2="${x(b.bb100+b.ci95)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="${Math.max(6,rh*.32)}" stroke-linecap="round" opacity=".35"/><circle cx="${x(b.bb100)}" cy="${y}" r="6" fill="${c}"/><text class="lbl" x="${x(b.bb100)}" y="${y-rh*.26-2}" text-anchor="middle">${fmt(b.bb100)}</text>`});
     s.innerHTML=g+`<text x="${W-mr}" y="${H-12}" text-anchor="end" style="fill:var(--muted)">bb/100</text>`};
   observe(box,draw);
   // matrix
@@ -299,15 +301,15 @@ function luck(L){
     const n=d.n,lo=Math.max(-400,Math.min(...d.est.map((e,i)=>e-d.band[i]))),hi=Math.min(400,Math.max(...d.est.map((e,i)=>e+d.band[i])));
     const lx=v=>ml+(Math.log(v)-Math.log(n[0]))/(Math.log(n[n.length-1])-Math.log(n[0]))*(W-ml-mr),y=v=>mt+(hi-Math.max(lo,Math.min(hi,v)))/(hi-lo)*(H-mt-mb);
     const up=n.map((v,i)=>`${lx(v)},${y(d.est[i]+d.band[i])}`),dn=n.map((v,i)=>`${lx(v)},${y(d.est[i]-d.band[i])}`).reverse();
-    let g=`<polygon points="${up.concat(dn).join(' ')}" fill="var(--red)" opacity=".14"/><line x1="${ml}" x2="${W-mr}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".5"/>`;
-    g+=`<polyline points="${n.map((v,i)=>`${lx(v)},${y(d.est[i])}`).join(' ')}" fill="none" stroke="var(--red)" stroke-width="2.5"/>`;
-    [100,1000,10000,40000].filter(v=>v>=n[0]&&v<=n[n.length-1]).forEach(v=>g+=`<text x="${lx(v)}" y="${H-12}" text-anchor="middle" style="fill:var(--muted)">${nf(v)} hands</text>`);
+    const bc=BOTC[k];let g=`<polygon points="${up.concat(dn).join(' ')}" fill="${bc}" opacity=".16"/><line x1="${ml}" x2="${W-mr}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".5"/>`;
+    g+=`<polyline points="${n.map((v,i)=>`${lx(v)},${y(d.est[i])}`).join(' ')}" fill="none" stroke="${bc}" stroke-width="2.5"/>`;
+    [100,1000,10000,40000].filter(v=>v>=n[0]&&v<=n[n.length-1]).forEach((v,i,a)=>g+=`<text x="${lx(v)}" y="${H-12}" text-anchor="${i===a.length-1?'end':'middle'}" style="fill:var(--muted)">${nf(v)} hands</text>`);
     const st=niceStep(hi-lo,5);for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)g+=`<text x="${ml-8}" y="${y(v)+5}" text-anchor="end" style="fill:var(--muted)">${Math.round(v)}</text>`;
     const last=d.est[d.est.length-1];g+=`<text class="lbl" x="${W-mr}" y="${y(last)-10}" text-anchor="end" style="font-weight:600">${fmt(last)} bb/100</text>`;
     s.innerHTML=g};
   sel.onchange=draw;observe(box,draw);
   const B=L.leaderboard.filter(b=>b.hands_needed_dup);const mx=Math.max(...B.map(b=>Math.log10(b.hands_needed_plain||1)));
-  $('#needed').innerHTML=B.map(b=>`<div><span>${esc(short(b.name))}</span><span class="track"><i style="left:0;width:${Math.log10(b.hands_needed_plain)/mx*100}%;background:var(--muted);opacity:.35"></i><i style="left:0;width:${Math.log10(b.hands_needed_dup)/mx*100}%;background:var(--red)"></i></span><b>${nf(b.hands_needed_dup)}</b></div>`).join('')+`<div class="legend" style="display:flex;margin-top:6px"><span style="--c:var(--red)">duplicate</span><span style="--c:color-mix(in srgb,var(--muted) 35%,transparent)">plain dealing</span><span class="muted">log scale</span></div>`;
+  $('#needed').innerHTML=B.map(b=>`<div><span>${esc(short(b.name))}</span><span class="track"><i style="left:0;width:${Math.log10(b.hands_needed_plain)/mx*100}%;background:var(--muted);opacity:.35"></i><i style="left:0;width:${Math.log10(b.hands_needed_dup)/mx*100}%;background:${BOTC[b.key]}"></i></span><b>${nf(b.hands_needed_dup)}</b></div>`).join('')+`<div class="legend" style="display:flex;margin-top:6px"><span style="--c:var(--ink)">duplicate (bar in the bot's colour)</span><span style="--c:color-mix(in srgb,var(--muted) 35%,transparent)">plain dealing</span><span class="muted">log scale</span></div>`;
   const sv=L.leaderboard[0];$('#luck-title').textContent=`${sv.name} needs ${nf(sv.hands_needed_dup)} hands before its record proves skill`;
 }
 
@@ -321,7 +323,7 @@ function bank(L){
       const area=(a,c)=>`<polygon points="${a.map((v,i)=>`${x(i)},${y(v)}`).concat(c.map((v,i)=>`${x(i)},${y(v)}`).reverse()).join(' ')}"`;
       let g=area(q[0],q[4])+` fill="var(--felt2)" opacity=".18"/>`+area(q[1],q[3])+` fill="var(--felt2)" opacity=".32"/>`;
       g+=d.examples.map(p=>`<polyline points="${p.map((v,i)=>`${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="var(--muted)" stroke-width="1" opacity=".6"/>`).join('');
-      g+=`<polyline points="${q[2].map((v,i)=>`${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="var(--red)" stroke-width="2.5"/><line x1="${ml}" x2="${W-mr}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".5"/>`;
+      g+=`<polyline points="${q[2].map((v,i)=>`${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="${BOTC[k]}" stroke-width="3"/><line x1="${ml}" x2="${W-mr}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".5"/>`;
       const st=niceStep(hi-lo,5);for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)g+=`<text x="${ml-8}" y="${y(v)+5}" text-anchor="end" style="fill:var(--muted)">${Math.round(v)}</text>`;
       g+=`<text x="${ml}" y="${H-12}" style="fill:var(--muted)">0</text><text x="${W-mr}" y="${H-12}" text-anchor="end" style="fill:var(--muted)">20k hands</text><text class="lbl" x="${W-mr}" y="${y(q[2][q[2].length-1])-10}" text-anchor="end" style="font-weight:600">median ${fmt(q[2][q[2].length-1],0)} bb</text>`;
       fs.innerHTML=g}
@@ -428,18 +430,21 @@ function explorer(){
   const names=PF.names;
   const grid=$('#hgrid');grid.innerHTML=names.map((n,i)=>`<button data-i="${i}" aria-label="${esc(n)}"><span>${esc(n)}</span></button>`).join('');
   grid.onclick=e=>{const b=e.target.closest('button');if(!b)return;cell=+b.dataset.i;draw()};
+  grid.onmouseover=e=>{const b=e.target.closest('button');if(!b||+b.dataset.i===cell)return;cell=+b.dataset.i;draw()};
+  const combos=names.map(n=>n.length===2?6:n.endsWith('s')?4:12);
   function spec(){
     if(mode.startsWith('pf')){const S=PF.stacks[$('#stack').value],sb=mode==='pf_sb';
       return{actions:sb?['all-in','fold']:['call','fold'],mix:names.map((_,i)=>sb?[S.shove[i],1-S.shove[i]]:[S.call[i],1-S.call[i]]),
         ev:names.map((_,i)=>sb?[S.ev_shove[i],-0.5]:[S.ev_call[i],-1]),se:null,
         sub:sb?`Button shoves ${Math.round(S.shove_share*100)}% of hands at ${$('#stack').value}bb. Exploitability ${S.exploitability_mbb.toFixed(3)} mbb/hand.`:`Big blind calls ${Math.round(S.call_share*100)}% of hands facing a ${$('#stack').value}bb shove.`,
         note:sb?'EV in big blinds for the whole hand, against the big blind\'s equilibrium calls. Folding the button costs the 0.5bb blind.':'EV in big blinds against the button\'s equilibrium shoving range. Folding costs the 1bb blind.'}}
-    const c=SV.charts[mode.slice(3)];return{actions:c.actions,mix:c.mix,ev:c.ev,se:c.se,sub:c.title+'. Mix from the CFR average strategy.',note:'EV in big blinds for the rest of the hand, from sampled playouts with both sides on the solver strategy (±1 standard error). Equilibrium play mixes between actions whose EVs are close.'}}
+    const c=SV.charts[mode.slice(3)];return{actions:c.actions.map(a=>mode==='sv_sb_open'&&a==='call'?'limp':a),mix:c.mix,ev:c.ev,se:c.se,sub:c.title+'. Mix from the CFR average strategy.',note:'EV in big blinds for the rest of the hand, from sampled playouts with both sides on the solver strategy (±1 standard error). Equilibrium play mixes between actions whose EVs are close.'}}
   function draw(){
     $('#stackrow').style.display=mode.startsWith('pf')?'flex':'none';
-    const sp=spec();const cols=sp.actions.map((a,i)=>actColor(a,i-(sp.actions.indexOf(sp.actions.find(x=>x!=='fold'&&x!=='call'&&x!=='check'))||0),sp.actions.length));
+    const sp=spec();const cols=sp.actions.map((a,i)=>actColor(a,i-(sp.actions.indexOf(sp.actions.find(x=>x!=='fold'&&x!=='call'&&x!=='check'&&x!=='limp'))||0),sp.actions.length));
     [...grid.children].forEach((b,i)=>{let acc=0;const m=sp.mix[i];b.style.background=`linear-gradient(90deg,${m.map((p,j)=>{const s=acc;acc+=p*100;return`${cols[j]} ${s}%,${cols[j]} ${acc}%`}).join(',')})`;b.classList.toggle('sel',i===cell)});
-    $('#hlegend').innerHTML=sp.actions.map((a,i)=>`<span style="--c:${cols[i]}">${esc(a)}</span>`).join('');
+    const tot=sp.actions.map((_,j)=>sp.mix.reduce((acc,m,i)=>acc+m[j]*combos[i],0)/1326);
+    $('#hlegend').innerHTML=`<div class="rangebar">${tot.map((t,j)=>`<i style="width:${t*100}%;background:${cols[j]}"></i>`).join('')}</div>`+sp.actions.map((a,i)=>`<span style="--c:${cols[i]}">${esc(a)} <b>${Math.round(tot[i]*100)}%</b></span>`).join('')+`<span class="muted" style="--c:transparent">of all 1,326 starting combos</span>`;
     $('#cell-title').textContent=names[cell];$('#cell-sub').textContent=sp.sub;
     const ev=sp.ev[cell],mn=Math.min(0,...ev),mx=Math.max(0,...ev),span=(mx-mn)||1,z=(0-mn)/span*100;
     $('#cell-ev').innerHTML=sp.actions.map((a,j)=>{const v=ev[j],l=Math.min(z,(v-mn)/span*100),w=Math.abs(v)/span*100;return`<div><span>${esc(a)}<br><small class="muted">${Math.round(sp.mix[cell][j]*100)}% of the time</small></span><span class="track"><i style="left:${l}%;width:${w}%;background:${cols[j]}"></i><span class="zero" style="left:${z}%"></span></span><b>${fmt(v,2)}${sp.se?`<br><small class="muted">±${sp.se[cell][j].toFixed(2)}</small>`:''}</b></div>`}).join('');
@@ -477,7 +482,7 @@ function logChart(box,s,pts,xl,yl,dots,logy){
     else{const st=niceStep(y1-y0,4);for(let v=0;v<=y1;v+=st)g+=`<line x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${ml-8}" y="${y(v)+5}" text-anchor="end" style="fill:var(--muted)">${Math.round(v).toLocaleString()}</text>`}
     g+=`<polyline points="${xs.map((v,i)=>`${x(v)},${y(ys[i])}`).join(' ')}" fill="none" stroke="var(--red)" stroke-width="2.5"/>`;
     if(dots)g+=xs.map((v,i)=>`<circle cx="${x(v)}" cy="${y(ys[i])}" r="5" fill="var(--red)"/>`).join('');
-    g+=`<text x="${W-mr}" y="${H-mb-8}" text-anchor="end" style="fill:var(--muted)">${xl} (log scale) →</text><text x="${W-mr}" y="${mt+4}" text-anchor="end" style="fill:var(--muted)">${yl}</text>`;s.innerHTML=g};
+    g+=`<text x="${ml+8}" y="${H-mb-8}" style="fill:var(--muted)">${xl} (log scale) →</text><text x="${W-mr}" y="${mt+4}" text-anchor="end" style="fill:var(--muted)">${yl}</text>`;s.innerHTML=g};
   observe(box,draw)}
 
 /* ---------- exploiter ---------- */
@@ -490,7 +495,7 @@ function adapt(L){
     let g=`<line x1="${ml}" x2="${W-mr}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".5"/>`;
     const st=niceStep(hi-lo,5);for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)g+=`<text x="${ml-8}" y="${y(v)+5}" text-anchor="end" style="fill:var(--muted)">${Math.round(v)}</text>`;
     const ends=keys.map(k=>({k,v:E[k][n-1]})).sort((a,b)=>b.v-a.v);let lastY=-99;
-    ends.forEach(({k,v})=>{const c=k===best?'var(--red)':'var(--muted)';g+=`<polyline points="${E[k].map((p,i)=>`${x(i)},${y(p)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${k===best?3:1.6}"/>`;let ly=Math.max(y(v)+5,lastY+16);lastY=ly;g+=`<text x="${W-mr+6}" y="${ly}" style="font-size:13px;${k===best?'font-weight:600':''}">${esc(short(L.bots[k].name))}</text>`});
+    ends.forEach(({k,v})=>{const c=BOTC[k];g+=`<polyline points="${E[k].map((p,i)=>`${x(i)},${y(p)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${k===best?3.5:2}" opacity="${k===best?1:.8}"/>`;let ly=Math.max(y(v)+5,lastY+16);lastY=ly;g+=`<text x="${W-mr+6}" y="${ly}" style="font-size:13px;fill:${c};font-weight:${k===best?700:600}">${esc(short(L.bots[k].name))}</text>`});
     g+=`<text x="${ml}" y="${H-12}" style="fill:var(--muted)">0</text><text x="${W-mr}" y="${H-12}" text-anchor="end" style="fill:var(--muted)">5,000 hands</text><text x="${ml+6}" y="${mt+12}" style="fill:var(--muted)">cumulative bb</text>`;s.innerHTML=g};
   observe(box,draw)}
 
@@ -499,12 +504,16 @@ function llm(){
   const J=D.llm,el=$('#llmbody');
   if(!J){el.innerHTML=`<p>The LLM agent plays through the same interface as the bots: each decision is one Claude call that returns an action, a size, its own equity estimate and a two-sentence explanation. The lab then audits the explanation against the maths: is the stated equity close to the true one, and does the action follow from the agent's own numbers (no calling below its own pot odds)?</p><p class="muted">This run has no LLM matches yet. They need Claude credentials on the machine that runs <code>scripts/run_llm.py</code>.</p>`;return}
   const s=J.summary;
-  el.innerHTML=`<div class="grid2"><div><p>${esc(J.headline)}</p><div class="figs" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[[fmt(s.bb100),`bb/100 vs ${esc(J.opponent)} over ${s.hands} hands (±${s.ci95.toFixed(0)})`],[Math.round(s.consistent*100)+'%','of calls and folds agree with its own stated equity and the pot odds'],[s.mae_equity.toFixed(2),'mean gap between stated and true equity vs a random hand'],[Math.round(s.fallback*100)+'%','decisions that fell back to rules (errors)']].map(([n,t])=>`<div style="background:var(--panel);border-color:var(--rule)"><span class="fig-n">${n}</span><small style="color:var(--muted)">${t}</small></div>`).join('')}</div></div>
-  <div class="fig" id="calib"><svg></svg></div></div><h3 style="margin-top:20px">In its own words</h3>${J.examples.map(e=>`<div class="quote"><b>${esc(e.cards)}</b> on ${esc(e.board||'preflop')}, ${esc(e.action)}. “${esc(e.explanation)}” <span class="muted">Stated equity ${Math.round(e.equity_estimate*100)}%, true vs random ${Math.round(e.equity_vs_random*100)}%, pot odds ${Math.round(e.pot_odds*100)}%.</span></div>`).join('')}`;
+  el.innerHTML=`<div class="grid2"><div><p>${esc(J.headline)}</p><div class="figs" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[[fmt(s.bb100),`bb/100 vs ${esc(J.opponent)} over ${s.hands} hands (±${s.ci95.toFixed(0)})`],[Math.round(s.consistent*100)+'%','of calls and folds agree with its own stated equity and the pot odds'],[s.mae_equity.toFixed(2),'mean gap between stated equity and computed equity vs a random hand'],[Math.round(s.fallback*100)+'%','decisions that fell back to rules (errors)']].map(([n,t])=>`<div style="background:var(--panel);border-color:var(--rule)"><span class="fig-n">${n}</span><small style="color:var(--muted)">${t}</small></div>`).join('')}</div></div>
+  <div class="fig" id="calib"><svg></svg></div></div><h3 style="margin-top:20px">In its own words</h3>${J.examples.map(e=>`<div class="quote"><b>${esc(e.cards)}</b> on ${esc(e.board||'preflop')}, ${esc(e.action)}. “${esc(e.explanation)}” <span class="muted">Stated equity ${Math.round(e.equity_estimate*100)}%, computed vs random ${Math.round(e.equity_vs_random*100)}%, pot odds ${Math.round(e.pot_odds*100)}%.</span></div>`).join('')}`;
   const box=$('#calib'),sv=box.querySelector('svg');
-  observe(box,()=>{const W=box.clientWidth,H=box.clientHeight,m=40,x=v=>m+v*(W-m-12),y=v=>H-m-v*(H-m-12);let g=`<line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
-    J.points.forEach(p=>g+=`<circle cx="${x(p[0])}" cy="${y(Math.min(1,Math.max(0,p[1])))}" r="4" fill="var(--red)" opacity=".55"/>`);
-    g+=`<text x="${W-12}" y="${H-10}" text-anchor="end" style="fill:var(--muted)">true equity</text><text x="${m}" y="16" style="fill:var(--muted)">stated equity</text>`;sv.innerHTML=g})
+  const AC={fold:'#8a9a93',check:'#2e8b57',call:'#3a7bd5',bet:'#ee8a3c',raise:'#e63950'};
+  observe(box,()=>{const W=box.clientWidth,H=box.clientHeight,ml=46,mb=40,mt=26,mr=12,x=v=>ml+v*(W-ml-mr),y=v=>mt+(1-v)*(H-mt-mb);
+    let g='';[0,.25,.5,.75,1].forEach(v=>g+=`<line x1="${x(0)}" x2="${x(1)}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><line x1="${x(v)}" x2="${x(v)}" y1="${y(0)}" y2="${y(1)}" stroke="var(--rule)"/><text x="${ml-8}" y="${y(v)+5}" text-anchor="end" style="fill:var(--muted);font-size:13px">${v*100}%</text><text x="${x(v)}" y="${H-mb+18}" text-anchor="${v===1?'end':v===0?'start':'middle'}" style="fill:var(--muted);font-size:13px">${v*100}%</text>`);
+    g+=`<line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="var(--muted)" stroke-dasharray="4 4"/><text class="lbl" x="${x(.97)}" y="${y(.97)+18}" text-anchor="end" style="fill:var(--muted);font-size:13px">stated = computed</text>`;
+    J.points.forEach((p,i)=>{const a=(J.log[i]||{}).action||'call';g+=`<circle cx="${x(p[0])}" cy="${y(Math.min(1,Math.max(0,p[1])))}" r="5" fill="${AC[a]||'#888'}" opacity=".7" stroke="var(--bg)"><title>${esc(a)}: stated ${Math.round(p[1]*100)}%, vs random ${Math.round(p[0]*100)}%</title></circle>`});
+    g+=`<text x="${x(1)}" y="${H-4}" text-anchor="end" style="fill:var(--muted);font-size:13px">equity vs a random hand (computed) →</text><text x="${ml}" y="14" style="fill:var(--muted);font-size:13px">LLM's stated equity vs the opponent's range ↑</text>`;sv.innerHTML=g});
+  const used=[...new Set(J.log.map(l=>l.action))];box.insertAdjacentHTML('afterend',`<div class="legend" style="margin-top:6px">${used.map(a=>`<span style="--c:${AC[a]||'#888'}">${esc(a)}</span>`).join('')}<span class="muted" style="--c:transparent">Most points sit below the line: the LLM discounts its hand against the opponent's likely range, not a random hand.</span></div>`);
 }
 }
 </script>
