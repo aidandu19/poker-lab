@@ -1,5 +1,7 @@
 # Poker Lab
 
+**Live site: [aidandu19.github.io/poker-lab](https://aidandu19.github.io/poker-lab/)**: animated hand replays, the league tearsheet, the strategy explorer and the LLM audit.
+
 ![Poker Lab launch film](docs/media/launch.gif)
 
 *55-second launch film with sound: [docs/media/launch.mp4](docs/media/launch.mp4)*
