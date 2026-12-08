@@ -124,17 +124,17 @@ cache = mccfr.DATA / "cache"
 curve = []
 for f in sorted(cache.glob("policy_*.npz"), key=lambda p: int(p.stem.split("_")[1])):
     tr, p, _, it = mccfr.load(f)
-    m, e = exploitability_lower_bound(tr, p, lib, iters=6_000_000, eval_hands=4_000_000)
+    m, e = exploitability_lower_bound(tr, p, lib, iters=4_000_000, eval_hands=4_000_000)
     curve.append({"iterations": int(f.stem.split("_")[1]), "mbb": round(m, 1), "se": round(e, 1)})
     print("BR", curve[-1], flush=True)
-m, e = exploitability_lower_bound(tree, pol, lib, iters=6_000_000, eval_hands=4_000_000)
+m, e = exploitability_lower_bound(tree, pol, lib, iters=4_000_000, eval_hands=4_000_000)
 curve.append({"iterations": iters, "mbb": round(m, 1), "se": round(e, 1), "final": True})
 print("BR final", curve[-1], flush=True)
 uni = np.zeros_like(pol)
 for n in np.where(tree.kind == DECISION)[0]:
     b0 = tree.info_base[n]
     uni[b0:b0 + mccfr.BUCKETS[tree.street[n]], :tree.nact[n]] = 1 / tree.nact[n]
-mu, eu = exploitability_lower_bound(tree, uni, lib, iters=6_000_000, eval_hands=4_000_000)
+mu, eu = exploitability_lower_bound(tree, uni, lib, iters=4_000_000, eval_hands=4_000_000)
 
 train = json.load(open(mccfr.DATA / "hunl_training.json"))
 json.dump({"names": [class_name(i) for i in range(169)], "charts": charts,

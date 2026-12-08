@@ -82,7 +82,7 @@ def main():
         edge = float(np.mean(means))
         ci = float(math.sqrt(sum(c * c for c in cis)) / len(cis))
         # per-hand results vs the field, interleaved from every matchup
-        hands = np.concatenate([sgn * r.hand_bb for r, sgn in rows])
+        hands = np.stack([sgn * r.hand_bb for r, sgn in rows], 1).ravel()  # interleaved by hand
         mu, sd = hands.mean(), hands.std(ddof=1)
         pairs = np.concatenate([sgn * r.pair_bb for r, sgn in rows])
         sd_dup = pairs.std(ddof=1) / math.sqrt(2)

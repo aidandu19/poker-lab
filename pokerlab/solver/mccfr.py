@@ -39,7 +39,7 @@ def _strategy(regret, I, na, out):
             out[a] = 1.0 / na
 
 
-@njit(cache=True)
+@njit
 def traverse(node, trav, bk, sd, kind, player, street, nact, child, t0, t1, folder,
              info_base, regret, ssum, w):
     k = kind[node]
@@ -85,7 +85,7 @@ def traverse(node, trav, bk, sd, kind, player, street, nact, child, t0, t1, fold
                     t0, t1, folder, info_base, regret, ssum, w)
 
 
-@njit(parallel=True, cache=True)
+@njit(parallel=True)
 def run_batch(n_threads, iters_per_thread, t_start, seed, buckets, signs, kind, player,
               street, nact, child, t0, t1, folder, info_base, regret, ssum):
     total = np.zeros(n_threads)

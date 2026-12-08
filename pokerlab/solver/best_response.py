@@ -44,7 +44,7 @@ def _sample(row, na):
     return na - 1
 
 
-@njit(cache=True)
+@njit
 def br_traverse(node, br, bk, sd, kind, player, street, nact, child, t0, t1, folder,
                 info_base, policy, regret):
     k = kind[node]
@@ -73,7 +73,7 @@ def br_traverse(node, br, bk, sd, kind, player, street, nact, child, t0, t1, fol
                        folder, info_base, policy, regret)
 
 
-@njit(parallel=True, cache=True)
+@njit(parallel=True)
 def train_br(iters, threads, seed, br, buckets, signs, kind, player, street, nact, child,
              t0, t1, folder, info_base, policy, regret):
     for th in prange(threads):

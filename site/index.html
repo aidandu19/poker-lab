@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poker Lab</title>
+<meta name="claude:search" content="A heads-up no-limit hold'em research lab: a CFR solver, five style bots, an exploitative bot and an LLM agent play duplicate matches, measured like fund managers. Watch animated hand replays with each bot's reasoning, compare win rates with confidence intervals, see how many hands it takes to tell skill from luck, size a bankroll by risk of ruin, and explore solver range heatmaps and EV by action. Looks like a felt-green poker table over a fund tearsheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a research tearsheet, graphics-desk calm with a casino's materials
+   IDEA a fund manager tearsheet printed on the felt: bots are managers, hands are returns
+   PICTURE the animated table replay, each decision with the bot's own reasoning
+   COLOUR felt green band, white paper, card red accent, chip tones for actions
+   TYPE Barlow Condensed for figures and titles, Barlow for text
+   LAYOUT felt band: title over table (left) and tearsheet figures (right); phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1411);--ink:light-dark(#10201a,#e7efea);--muted:light-dark(#56685f,#9fb3a9);--rule:light-dark(#dfe6e2,#22322b);--panel:light-dark(#f3f6f4,#111e19);--felt:light-dark(#0f4a38,#0b3326);--felt2:light-dark(#13604a,#104536);--red:#d7263d;--win:light-dark(#18794e,#3fbf86);--loss:light-dark(#c62238,#ff5c6f);--chip:#f4f1e8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-n{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;line-height:1.05}
+h1{font-size:clamp(32px,4.6vw,52px);margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);margin:0 0 8px;text-wrap:balance}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.felt{background:radial-gradient(120% 90% at 30% 20%,var(--felt2),var(--felt));color:#eef6f1}
+.felt .muted{color:#b7d3c6}
+.muted{color:var(--muted)}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+nav.scroll a{flex:none;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel)}
+.hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.figs div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:12px 14px}
+.fig-n{font-size:clamp(28px,3.4vw,40px);font-weight:700;display:block;white-space:nowrap}
+.figs small{display:block;font-size:14px;color:#cfe3d9;line-height:1.3}
+.table-box{position:relative;height:clamp(330px,38vw,440px)}
+.table-box svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+button,select{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.felt button,.felt select{background:rgba(0,0,0,.25);color:#fff;border-color:rgba(255,255,255,.25)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.felt button[aria-pressed=true]{background:#fff;color:#0f4a38}
+.log{margin-top:10px;background:rgba(0,0,0,.22);border-radius:10px;padding:12px 14px;min-height:116px;font-size:15px}
+.log b{font-weight:600}
+.mixbar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:6px 0 4px;background:rgba(255,255,255,.1)}
+.mixbar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.grid3{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px Barlow,sans-serif;fill:var(--ink)}
+svg .lbl{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:14px;vertical-align:bottom;white-space:normal}
+td.num{font-variant-numeric:tabular-nums}
+.pos{color:var(--win)}.neg{color:var(--loss)}
+.matrix td{text-align:center;font-variant-numeric:tabular-nums;border:2px solid var(--bg);border-radius:4px;font-weight:600}
+.panel{background:var(--panel);border-radius:12px;padding:16px}
+.hgrid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;max-width:560px}
+.hgrid button{min-height:0;aspect-ratio:1;padding:0;border:0;border-radius:3px;font:600 clamp(9px,1.3vw,13px) "Barlow Condensed",sans-serif;color:#fff;position:relative;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.hgrid button span{position:relative}
+.hgrid button.sel{outline:3px solid var(--ink);outline-offset:1px;z-index:1}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.bars .track{height:18px;background:var(--panel);border-radius:4px;position:relative}
+.bars .track i{position:absolute;top:0;bottom:0;border-radius:4px}
+.bars .track .zero{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--red);min-height:44px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.quote{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:10px 0}
+footer{border-top:1px solid var(--rule)}
+@media(max-width:900px){.hero,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.figs small{font-size:13px}.bars div{grid-template-columns:6em minmax(0,1fr) 4.5em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<section class="band felt" id="top">
+  <div class="wrap">
+    <h1 id="headline">Seven poker bots, measured like fund managers</h1>
+    <p class="muted" id="dek">Loading the league results…</p>
+    <div class="hero">
+      <div>
+        <div class="table-box"><svg id="table" role="img" aria-label="Animated replay of one hand"></svg></div>
+        <div class="ctrls">
+          <button id="play" aria-pressed="true">Pause</button>
+          <button id="step">Step</button>
+          <button id="next">Next hand</button>
+          <select id="match" aria-label="Choose a matchup"></select>
+        </div>
+        <div class="log" id="log" aria-live="polite"></div>
+      </div>
+      <div>
+        <div class="figs" id="figs"></div>
+        <p class="muted" style="margin-top:14px;font-size:14px">Heads-up no-limit hold'em, 100bb stacks, blinds 0.5/1. Every deck is played twice with the seats swapped (duplicate), so card luck mostly cancels. Win rates are big blinds per 100 hands with 95% intervals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<nav class="scroll" aria-label="Sections">
+  <a href="#league">League</a><a href="#luck">Skill or luck</a><a href="#bankroll">Bankroll</a><a href="#ranges">Strategy explorer</a><a href="#solver">Solver</a><a href="#adapt">Exploiter</a><a href="#llm">LLM agent</a><a href="#method">Method</a>
+</nav>
+
+<section class="band" id="league"><div class="wrap">
+  <h2 id="lg-title">Who wins, and by how much</h2>
+  <p class="muted">Each bot against the whole field, equal weight per opponent. Bars are 95% confidence intervals; a bar that crosses zero has not proved anything yet.</p>
+  <div class="grid3">
+    <div class="fig" id="forest" style="min-height:360px"><svg></svg></div>
+    <div><h3>Head to head, bb/100 for the row bot</h3><div class="scroll"><table class="matrix" id="matrix"></table></div><p class="muted" style="font-size:14px;margin-top:8px">Green: the row bot wins. Red: it loses. Pale cells are inside their own noise.</p></div>
+  </div>
+  <h3 style="margin-top:28px">Tearsheet</h3>
+  <div class="scroll"><table id="sheet"></table></div>
+</div></section>
+
+<section class="band" id="luck" style="background:var(--panel)"><div class="wrap">
+  <h2 id="luck-title">How many hands before a record means anything</h2>
+  <p>A win rate is a noisy estimate, like a fund's first two years of returns. The band below is the 95% interval around a bot's running win rate. It narrows with the square root of hands, so halving the noise takes four times the record.</p>
+  <div class="ctrls" style="margin-bottom:6px"><select id="luckbot" aria-label="Bot"></select></div>
+  <div class="grid2">
+    <div class="fig" id="running"><svg></svg></div>
+    <div><h3>Hands needed to call the result</h3><div class="bars" id="needed"></div><p class="muted" style="font-size:14px">Hands until the 95% interval excludes zero at each bot's measured edge. Duplicate dealing cancels part of the card luck, which shortens the record needed.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="bankroll"><div class="wrap">
+  <h2 id="bk-title">Bankroll: what an edge needs to survive its variance</h2>
+  <p>Twenty thousand hands, resampled 400 times from the bot's own results. The fan shows the 5th to 95th percentile of outcomes; the right chart is the chance of ever going broke for a given starting bankroll, in 100bb buy-ins.</p>
+  <div class="ctrls" style="margin-bottom:6px"><select id="bkbot" aria-label="Bot"></select></div>
+  <div class="grid2">
+    <div><h3>Possible 20,000-hand futures, bb won</h3><div class="fig" id="fan"><svg></svg></div></div>
+    <div><h3>Chance of ever going broke, by starting buy-ins</h3><div class="fig" id="ruin"><svg></svg></div></div>
+  </div>
+  <p class="muted" id="bk-note" style="margin-top:10px"></p>
+</div></section>
+
+<section class="band" id="ranges" style="background:var(--panel)"><div class="wrap">
+  <h2>Strategy explorer</h2>
+  <p>Every starting hand on a 13×13 grid (pairs on the diagonal, suited above, offsuit below). Colour shows how often the strategy takes each action. Pick a hand to see the expected value of every option.</p>
+  <div class="seg" id="modes" style="margin-bottom:10px"></div>
+  <div id="stackrow" class="ctrls" style="margin:0 0 8px"><label for="stack" style="font-weight:600;white-space:nowrap">Stack <span id="stackv">10</span>bb</label><input id="stack" type="range" min="2" max="25" value="10" style="max-width:320px"></div>
+  <div class="grid2">
+    <div><div class="hgrid" id="hgrid"></div><div class="legend" id="hlegend" style="margin-top:10px"></div></div>
+    <div class="panel" style="background:var(--bg)"><h3 id="cell-title">AKs</h3><p class="muted" id="cell-sub" style="font-size:14px"></p><div class="bars" id="cell-ev"></div><p class="muted" id="cell-note" style="font-size:14px;margin-top:10px"></p></div>
+  </div>
+</div></section>
+
+<section class="band" id="solver"><div class="wrap">
+  <h2 id="sv-title">The solver gets harder to beat as it trains</h2>
+  <div class="grid2">
+    <div><h3>Full game: what a trained best response wins</h3><div class="fig" id="expl"><svg></svg></div><p class="muted" style="font-size:14px" id="expl-note"></p></div>
+    <div><h3>Push/fold game: exact exploitability</h3><div class="fig" id="pfcurve"><svg></svg></div><p class="muted" style="font-size:14px">Short-stack shove-or-fold is small enough to solve exactly: a perfect adversary's edge falls from about 100 to under 0.01 milli-big-blinds per hand.</p></div>
+  </div>
+  <h3 style="margin-top:28px" id="flop-title">How flop betting changes with hand strength</h3>
+  <p class="muted" id="flop-sub"></p>
+  <div class="seg" id="flopmode" style="margin-bottom:8px"><button data-k="flop_ip" aria-pressed="true">Button, checked to</button><button data-k="flop_bb" aria-pressed="false">Big blind, first to act</button></div>
+  <div class="fig" id="flop" style="min-height:260px"><svg></svg></div>
+  <div class="legend" id="floplegend"></div>
+</div></section>
+
+<section class="band" id="adapt" style="background:var(--panel)"><div class="wrap">
+  <h2 id="ad-title">The exploiter learns each opponent's leaks</h2>
+  <p>Cumulative winnings over the first 5,000 hands of each match. Against predictable styles the line bends upward as the read sharpens; against the solver there is little to read.</p>
+  <div class="fig" id="learn" style="min-height:360px"><svg></svg></div>
+</div></section>
+
+<section class="band" id="llm"><div class="wrap">
+  <h2>The LLM agent: does the explanation match the maths?</h2>
+  <div id="llmbody"></div>
+</div></section>
+
+<section class="band" id="method" style="background:var(--panel)"><div class="wrap">
+  <h2>Method, limits and prior art</h2>
+  <div class="grid2">
+    <div>
+      <p><b>Engine.</b> Heads-up no-limit hold'em with full min-raise rules. A numba hand evaluator checked against eval7 on random hands.</p>
+      <p><b>Solver.</b> External-sampling Monte Carlo CFR with regret-matching+ and linear averaging, on an abstract game: 2.5bb opens, 3x re-raises, 1/3 and 3/4 pot bets, all-in, at most four raises a street. Cards: 169 preflop classes, 50 EHS² buckets per later street. Real bets are mapped onto the menu with pseudo-harmonic translation.</p>
+      <p><b>Exploitability.</b> Exact for push/fold. For the full game the figure is a lower bound: what a best response trained inside the abstraction wins. A stronger adversary could win more.</p>
+      <p><b>Style bots</b> are archetypes from public strategy writing (tight-aggressive, loose-aggressive, nit, calling station, maniac), not imitations of real players.</p>
+      <p><b>Scope.</b> Simulation and research only. No real-money play, no poker sites.</p>
+    </div>
+    <div>
+      <p><b>Prior art this builds on.</b> CFR and CFR+ from the Alberta computer poker group; Libratus and Pluribus at CMU; the <a href="https://arxiv.org/html/2603.23660">GTO Wizard benchmark</a> showing frontier LLMs losing 16 to 20 bb/100 to a strong solver; <a href="https://neurips.cc/virtual/2025/122372">Husky Hold'em</a>, where LLMs write bots; student competitions such as MIT Pokerbots and this year's No Limit tournament run by OpenAI, Sequoia and Citadel Securities.</p>
+      <p><b>What is different here.</b> The bots are the test bed. The lab asks allocator questions: how long a record must be before it proves skill, how much capital an edge needs to survive its own variance, and whether an agent's stated reasons match the expected value of what it does.</p>
+      <p class="muted" id="runinfo" style="font-size:14px"></p>
+    </div>
+  </div>
+</div></section>
+<footer class="band"><div class="wrap muted" style="font-size:14px">Poker Lab. Every number on this page comes from the simulation files in the repository and is regenerated by its scripts.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(x,d=1)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d);
+const nf=n=>n==null?'never':n>=1e6?(n/1e6).toFixed(1)+'m':n>=1e4?Math.round(n/1e3)+'k':n>=1e3?(n/1e3).toFixed(1)+'k':String(Math.round(n));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const ACOL={fold:'#8a9a93',check:'#2e8b57',call:'#2e8b57',small:'#f08a4b',mid:'#e0533d',big:'#d7263d',allin:'#7a0c1e'};
+const actColor=(a,i,n)=>{if(a==='fold')return ACOL.fold;if(a==='check'||a==='call')return ACOL.call;if(a==='all-in')return ACOL.allin;return [ACOL.small,ACOL.mid,ACOL.big][Math.min(i,2)]};
+const observe=(el,fn)=>{const ro=new ResizeObserver(()=>fn());ro.observe(el);return ro};
+const D={};
+const files=['league','risk','hands_league','pushfold','solver','llm'];
+let loaded=0;
+Promise.all(files.map(f=>fetch('data/'+f+'.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{D[f]=j;loaded++;$('#dek').textContent=`Loading results… ${loaded}/${files.length} files`;}))).then(start);
+
+function start(){
+  const L=D.league;
+  if(!L){$('#dek').textContent='No league results found. Run scripts/run_league.py.';return}
+  const B=L.leaderboard, name=k=>L.bots[k].name;
+  const top=B[0], sv=B.find(b=>b.key==='solver');
+  const unbeaten=L.order.find(k=>L.order.every(o=>o===k||L.matrix[k+'|'+o].bb100>0));
+  $('#headline').textContent=unbeaten&&unbeaten!==top.key?`The ${name(unbeaten)} beats every bot head to head. The ${top.name} earns the most, by feeding on the weak ones`:`${top.name} tops the league at ${fmt(top.bb100)} bb/100, and it takes ${nf(top.hands_needed_dup)} hands to prove it`;
+  $('#dek').textContent=`${(L.hands_total/1e6).toFixed(2)} million hands across ${B.length} bots, every pairing dealt in duplicate. The bots are the test bed; the questions are an allocator's: is the edge real, and what capital does it need?`;
+  $('#figs').innerHTML=[
+    [`${fmt(top.bb100)}`,`${esc(top.name)}, bb/100 vs the field (±${top.ci95.toFixed(1)})`],
+    [nf(top.hands_needed_dup),'hands before that edge clears its 95% interval'],
+    [sv?`${fmt(sv.bb100)}`:'–',`Solver (CFR) vs the field (±${sv?sv.ci95.toFixed(1):'–'})`],
+    [top.bankroll_bb_5pct?`${Math.round(top.bankroll_bb_5pct/100)}`:'–',`buy-ins for ${esc(top.name)} to keep ruin risk under 5%`],
+    [(L.hands_total/1e6).toFixed(2)+'m','hands simulated'],
+    [D.solver?nf(D.solver.training.iterations):'–','CFR training iterations']
+  ].map(([n,s])=>`<div><span class="fig-n">${esc(n)}</span><small>${s}</small></div>`).join('');
+  league(L);luck(L);bank(L);replay(L);explorer();solver();adapt(L);llm();
+  if(D.solver)$('#runinfo').textContent=`This run: ${L.pairs_per_match.toLocaleString()} duplicate pairs per matchup; solver trained for ${D.solver.training.iterations.toLocaleString()} iterations over ${D.solver.tree.infosets.toLocaleString()} information sets.`;
+}
+
+/* ---------- league ---------- */
+function league(L){
+  const B=L.leaderboard,k=L.order,name=c=>L.bots[c].name;
+  const leader=B[0];
+  const losers=B.filter(b=>b.bb100+b.ci95<0).map(b=>b.name);
+  $('#lg-title').textContent=`${leader.name} leads; ${losers.length} of ${B.length} bots lose money with confidence`;
+  const box=$('#forest'),s=box.querySelector('svg');
+  const draw=()=>{const W=box.clientWidth,H=box.clientHeight,ml=Math.min(130,W*.32),mr=24,mt=18,mb=34;
+    const lo=Math.min(...B.map(b=>b.bb100-b.ci95))*1.08,hi=Math.max(...B.map(b=>b.bb100+b.ci95))*1.08;
+    const x=v=>ml+(v-lo)/(hi-lo)*(W-ml-mr),rh=(H-mt-mb)/B.length;
+    let g=`<line x1="${x(0)}" x2="${x(0)}" y1="${mt-6}" y2="${H-mb}" stroke="currentColor" stroke-opacity=".5"/>`;
+    const step=niceStep(hi-lo,W<520?4:7);
+    for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)g+=`<text x="${x(v)}" y="${H-12}" text-anchor="middle" class="muted" style="fill:var(--muted)">${Math.round(v)}</text><line x1="${x(v)}" x2="${x(v)}" y1="${mt}" y2="${H-mb}" stroke="var(--rule)"/>`;
+    B.forEach((b,i)=>{const y=mt+rh*(i+.5),c=b.bb100-b.ci95>0?'var(--win)':b.bb100+b.ci95<0?'var(--loss)':'var(--muted)';
+      g+=`<text x="${ml-10}" y="${y+5}" text-anchor="end" style="font-weight:600">${esc(W<520?b.name.split(' ')[0]:b.name)}</text><line x1="${x(b.bb100-b.ci95)}" x2="${x(b.bb100+b.ci95)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="${Math.max(6,rh*.32)}" stroke-linecap="round" opacity=".35"/><circle cx="${x(b.bb100)}" cy="${y}" r="6" fill="${c}"/><text class="lbl" x="${x(b.bb100)}" y="${y-rh*.26-2}" text-anchor="middle">${fmt(b.bb100)}</text>`});
+    s.innerHTML=g+`<text x="${W-mr}" y="${H-12}" text-anchor="end" style="fill:var(--muted)">bb/100</text>`};
+  observe(box,draw);
+  // matrix
+  const M=L.matrix;let h='<tr><th></th>'+k.map(c=>`<th title="${esc(name(c))}">${esc(short(name(c)))}</th>`).join('')+'</tr>';
+  h+=k.map(r=>'<tr><th style="text-align:left">'+esc(name(r))+'</th>'+k.map(c=>{if(r===c)return'<td style="background:var(--panel)"></td>';const m=M[r+'|'+c];const sig=Math.abs(m.bb100)>m.ci95;const a=Math.min(1,Math.abs(m.bb100)/150)*(sig?.85:.25)+.08;const col=m.bb100>0?`rgba(24,121,78,${a})`:`rgba(198,34,56,${a})`;return`<td style="background:${col}" title="${esc(name(r))} vs ${esc(name(c))}: ${fmt(m.bb100)} ± ${m.ci95.toFixed(1)}">${Math.round(m.bb100)}</td>`}).join('')+'</tr>').join('');
+  $('#matrix').innerHTML=h;
+  $('#sheet').innerHTML='<thead><tr><th>Bot</th><th>bb/100</th><th>±95%</th><th>SD per hand, bb</th><th>Sharpe per 1k hands</th><th>Hands to prove, plain</th><th>Hands to prove, duplicate</th><th>Bankroll for 5% ruin, buy-ins</th></tr></thead><tbody>'+
+    B.map(b=>`<tr><td><b>${esc(b.name)}</b><br><span class="muted" style="white-space:normal;font-size:13px">${esc(b.blurb)}</span></td><td class="num ${b.bb100>0?'pos':'neg'}">${fmt(b.bb100)}</td><td class="num">${b.ci95.toFixed(1)}</td><td class="num">${b.sd_hand.toFixed(1)}</td><td class="num">${b.sharpe_1k.toFixed(2)}</td><td class="num">${nf(b.hands_needed_plain)}</td><td class="num">${nf(b.hands_needed_dup)}</td><td class="num">${b.bankroll_bb_5pct?Math.round(b.bankroll_bb_5pct/100):'n/a'}</td></tr>`).join('')+'</tbody>';
+}
+const short=n=>({'Solver (CFR)':'Solver','Calling station':'Station','Exploiter':'Exploit'}[n]||n);
+function niceStep(range,n){const r=range/n,p=10**Math.floor(Math.log10(r)),f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function fillSel(sel,L,def){sel.innerHTML=L.order.map(k=>`<option value="${esc(k)}">${esc(L.bots[k].name)}</option>`).join('');sel.value=def}
+
+/* ---------- skill vs luck ---------- */
+function luck(L){
+  const R=D.risk;if(!R)return;const sel=$('#luckbot');fillSel(sel,L,L.order[0]);
+  const box=$('#running'),s=box.querySelector('svg');
+  const draw=()=>{const k=sel.value,d=R.running[k],W=box.clientWidth,H=box.clientHeight,ml=52,mr=16,mt=14,mb=34;
+    const n=d.n,lo=Math.max(-400,Math.min(...d.est.map((e,i)=>e-d.band[i]))),hi=Math.min(400,Math.max(...d.est.map((e,i)=>e+d.band[i])));
+    const lx=v=>ml+(Math.log(v)-Math.log(n[0]))/(Math.log(n[n.length-1])-Math.log(n[0]))*(W-ml-mr),y=v=>mt+(hi-Math.max(lo,Math.min(hi,v)))/(hi-lo)*(H-mt-mb);
+    const up=n.map((v,i)=>`${lx(v)},${y(d.est[i]+d.band[i])}`),dn=n.map((v,i)=>`${lx(v)},${y(d.est[i]-d.band[i])}`).reverse();
+    let g=`<polygon points="${up.concat(dn).join(' ')}" fill="var(--red)" opacity=".14"/><line x1="${ml}" x2="${W-mr}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".5"/>`;
+    g+=`<polyline points="${n.map((v,i)=>`${lx(v)},${y(d.est[i])}`).join(' ')}" fill="none" stroke="var(--red)" stroke-width="2.5"/>`;
+    [100,1000,10000,40000].filter(v=>v>=n[0]&&v<=n[n.length-1]).forEach(v=>g+=`<text x="${lx(v)}" y="${H-12}" text-anchor="middle" style="fill:var(--muted)">${nf(v)} hands</text>`);
+    const st=niceStep(hi-lo,5);for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)g+=`<text x="${ml-8}" y="${y(v)+5}" text-anchor="end" style="fill:var(--muted)">${Math.round(v)}</text>`;
+    const last=d.est[d.est.length-1];g+=`<text class="lbl" x="${W-mr}" y="${y(last)-10}" text-anchor="end" style="font-weight:600">${fmt(last)} bb/100</text>`;
+    s.innerHTML=g};
+  sel.onchange=draw;observe(box,draw);
+  const B=L.leaderboard.filter(b=>b.hands_needed_dup);const mx=Math.max(...B.map(b=>Math.log10(b.hands_needed_plain||1)));
+  $('#needed').innerHTML=B.map(b=>`<div><span>${esc(short(b.name))}</span><span class="track"><i style="left:0;width:${Math.log10(b.hands_needed_plain)/mx*100}%;background:var(--muted);opacity:.35"></i><i style="left:0;width:${Math.log10(b.hands_needed_dup)/mx*100}%;background:var(--red)"></i></span><b>${nf(b.hands_needed_dup)}</b></div>`).join('')+`<div class="legend" style="display:flex;margin-top:6px"><span style="--c:var(--red)">duplicate</span><span style="--c:color-mix(in srgb,var(--muted) 35%,transparent)">plain dealing</span><span class="muted">log scale</span></div>`;
+  const sv=L.leaderboard[0];$('#luck-title').textContent=`${sv.name} needs ${nf(sv.hands_needed_dup)} hands before its record proves skill`;
+}
+
+/* ---------- bankroll ---------- */
+function bank(L){
+  const R=D.risk;if(!R)return;const sel=$('#bkbot');fillSel(sel,L,L.order[0]);
+  const fb=$('#fan'),fs=fb.querySelector('svg'),rb=$('#ruin'),rs=rb.querySelector('svg');
+  const draw=()=>{const k=sel.value,d=R.bankroll[k],b=L.leaderboard.find(x=>x.key===k);
+    {const W=fb.clientWidth,H=fb.clientHeight,ml=56,mr=16,mt=14,mb=34,q=d.q,h=d.hands;
+      const lo=Math.min(...q[0],0),hi=Math.max(...q[4],0),x=i=>ml+i/(h.length-1)*(W-ml-mr),y=v=>mt+(hi-v)/(hi-lo)*(H-mt-mb);
+      const area=(a,c)=>`<polygon points="${a.map((v,i)=>`${x(i)},${y(v)}`).concat(c.map((v,i)=>`${x(i)},${y(v)}`).reverse()).join(' ')}"`;
+      let g=area(q[0],q[4])+` fill="var(--felt2)" opacity=".18"/>`+area(q[1],q[3])+` fill="var(--felt2)" opacity=".32"/>`;
+      g+=d.examples.map(p=>`<polyline points="${p.map((v,i)=>`${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="var(--muted)" stroke-width="1" opacity=".6"/>`).join('');
+      g+=`<polyline points="${q[2].map((v,i)=>`${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="var(--red)" stroke-width="2.5"/><line x1="${ml}" x2="${W-mr}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".5"/>`;
+      const st=niceStep(hi-lo,5);for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)g+=`<text x="${ml-8}" y="${y(v)+5}" text-anchor="end" style="fill:var(--muted)">${Math.round(v)}</text>`;
+      g+=`<text x="${ml}" y="${H-12}" style="fill:var(--muted)">0</text><text x="${W-mr}" y="${H-12}" text-anchor="end" style="fill:var(--muted)">20k hands</text><text class="lbl" x="${W-mr}" y="${y(q[2][q[2].length-1])-10}" text-anchor="end" style="font-weight:600">median ${fmt(q[2][q[2].length-1],0)} bb</text>`;
+      fs.innerHTML=g}
+    {const W=rb.clientWidth,H=rb.clientHeight,ml=52,mr=16,mt=14,mb=34,r=d.ruin;
+      const x=v=>ml+(v-r[0].buyins)/(r[r.length-1].buyins-r[0].buyins)*(W-ml-mr),y=v=>mt+(1-v)*(H-mt-mb);
+      let g='';[0,.25,.5,.75,1].forEach(v=>g+=`<line x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${ml-8}" y="${y(v)+5}" text-anchor="end" style="fill:var(--muted)">${v*100}%</text>`);
+      g+=`<line x1="${ml}" x2="${W-mr}" y1="${y(.05)}" y2="${y(.05)}" stroke="var(--red)" stroke-dasharray="4 4"/><text class="lbl" x="${W-mr}" y="${y(.05)-6}" text-anchor="end" style="fill:var(--red)">5% ruin</text>`;
+      g+=`<polyline points="${r.map(p=>`${x(p.buyins)},${y(p.ruin)}`).join(' ')}" fill="none" stroke="var(--felt2)" stroke-width="3"/>`+r.map(p=>`<circle cx="${x(p.buyins)}" cy="${y(p.ruin)}" r="4" fill="var(--felt2)"/>`).join('');
+      r.filter((p,i)=>W>=520||i%2===0).forEach(p=>g+=`<text x="${x(p.buyins)}" y="${H-12}" text-anchor="middle" style="fill:var(--muted)">${p.buyins}</text>`);
+      rs.innerHTML=g}
+    $('#bk-note').textContent=b.bb100<=0?`${b.name} has no edge here, so any bankroll is eventually lost: the fan drifts down and ruin is certain.`:`${b.name}: median 20k-hand result ${fmt(d.q[2][d.q[2].length-1],0)} bb, median worst drawdown ${Math.round(d.drawdown_p50)} bb (95th percentile ${Math.round(d.drawdown_p95)} bb). Keeping ruin under 5% takes about ${Math.round(b.bankroll_bb_5pct/100)} buy-ins; under 1% about ${Math.round(b.bankroll_bb_1pct/100)}.`;
+  };
+  sel.onchange=draw;observe(fb,draw);observe(rb,draw);
+  const t=L.leaderboard[0];if(t.bankroll_bb_5pct)$('#bk-title').textContent=`${t.name}'s edge needs ${Math.round(t.bankroll_bb_5pct/100)} buy-ins to keep ruin risk under 5%`;
+}
+
+/* ---------- replay ---------- */
+const SUIT={c:'♣',d:'♦',h:'♥',s:'♠'};
+function replay(L){
+  const H=(D.hands_league||[]).filter(h=>h.actions.filter(a=>['fold','check','call','bet','raise'].includes(a.kind)).length>=3);
+  if(!H.length){$('#log').textContent='No sample hands in this run.';return}
+  const pairs=[...new Set(H.map(h=>h.match.join('|')))];
+  const sel=$('#match');sel.innerHTML='<option value="">All matchups</option>'+pairs.map(p=>{const [a,b]=p.split('|');return`<option value="${esc(p)}">${esc(L.bots[a].name)} vs ${esc(L.bots[b].name)}</option>`}).join('');
+  const pref=pairs.find(p=>p.includes('solver'));if(pref)sel.value=pref;
+  let pool=[],hi=0,step=0,timer=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const box=$('#table').parentNode,svg=$('#table');
+  const setPool=()=>{pool=H.filter(h=>!sel.value||h.match.join('|')===sel.value);pool.sort((a,b)=>Math.abs(b.payoff[0])-Math.abs(a.payoff[0]));hi=0;step=0;render()};
+  const card=(c,x,y,w,up)=>{const h=w*1.4;if(!up)return`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*.12}" fill="#7a0c1e" stroke="#fff" stroke-width="2"/><rect x="${x+w*.14}" y="${y+w*.14}" width="${w*.72}" height="${h-w*.28}" rx="${w*.08}" fill="none" stroke="#f3b5bf" stroke-opacity=".6"/></g>`;
+    const red=c[1]==='h'||c[1]==='d';return`<g><rect x="${x+2}" y="${y+3}" width="${w}" height="${h}" rx="${w*.12}" fill="#000" opacity=".25"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*.12}" fill="#fff"/><text x="${x+w*.5}" y="${y+h*.46}" text-anchor="middle" style="font:700 ${w*.46}px 'Barlow Condensed';fill:${red?'#d7263d':'#111'}">${c[0]==='T'?'10':c[0]}</text><text x="${x+w*.5}" y="${y+h*.86}" text-anchor="middle" style="font:${w*.42}px serif;fill:${red?'#d7263d':'#111'}">${SUIT[c[1]]}</text></g>`};
+  const render=()=>{
+    const h=pool[hi];if(!h)return;const W=box.clientWidth,Ht=box.clientHeight;
+    const acts=h.actions;const upto=acts.slice(0,step+1);const done=step>=acts.length-1;
+    let pot=0,stacks=[10000,10000],bet=[0,0],board=[],last=null;
+    for(const a of upto){if(a.kind==='deal'){board=a.board;bet=[0,0];}else{if(a.kind==='post'){bet[a.seat]=a.amount;stacks[a.seat]-=a.amount}else if(a.stacks){const pay=(stacks[a.seat]-a.stacks[a.seat]);bet[a.seat]+=pay;stacks=a.stacks.slice()}last=a}pot=a.pot??pot}
+    const cx=W/2,cy=Ht/2,rx=Math.min(W*.47,420),ry=Math.min(Ht*.40,170),cw=Math.max(30,Math.min(48,W*.07));
+    let g=`<defs><radialGradient id="fg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#1c7a5b"/><stop offset="1" stop-color="#0c4433"/></radialGradient></defs>`;
+    g+=`<ellipse cx="${cx}" cy="${cy+8}" rx="${rx+14}" ry="${ry+14}" fill="#000" opacity=".3"/><ellipse cx="${cx}" cy="${cy}" rx="${rx+12}" ry="${ry+12}" fill="#3b2418"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#fg)" stroke="#e7d8b0" stroke-opacity=".35" stroke-width="2"/>`;
+    const bw=cw*5+16;board.forEach((c,i)=>g+=card(c,cx-bw/2+i*(cw+4),cy-cw*.7,cw,true));
+    g+=`<text x="${cx}" y="${cy+cw*1.0+10}" text-anchor="middle" style="fill:#fff;font:700 18px 'Barlow Condensed'">Pot ${(pot/100).toFixed(1)} bb</text>`;
+    [0,1].forEach(seat=>{const top=seat===1,y=top?cy-ry-cw*.95:cy+ry-cw*.45,x0=cx-cw-3;
+      const reveal=seat===0||done&&h.showdown||true;h.holes[seat].forEach((c,i)=>g+=card(c,x0+i*(cw+6),y,cw,reveal));
+      const nm=h.players[seat],nx=x0+2*cw+20,ny=y+cw*.55;
+      g+=`<text x="${nx}" y="${ny}" style="fill:#fff;font:700 17px 'Barlow Condensed'">${esc(nm)}${seat===0?' · button':''}</text><text x="${nx}" y="${ny+18}" style="fill:#cfe3d9;font-size:13px">${(stacks[seat]/100).toFixed(1)} bb behind</text>`;
+      if(bet[seat]){const by=top?cy-ry*.5:cy+ry*.5;g+=`<circle cx="${cx-cw*2.4}" cy="${by}" r="11" fill="#f4f1e8" stroke="#d7263d" stroke-width="4" stroke-dasharray="4 3"/><text x="${cx-cw*2.4+18}" y="${by+5}" style="fill:#fff;font:600 15px Barlow">${(bet[seat]/100).toFixed(1)}</text>`}
+      if(done&&h.winner===seat)g+=`<text x="${x0-12}" y="${y+cw*.8}" text-anchor="end" style="fill:#ffd6dc;font:700 17px 'Barlow Condensed'">wins ${(Math.abs(h.payoff[seat])/100).toFixed(1)} bb</text>`});
+    svg.innerHTML=g;
+    // log
+    let html=`<b>Hand ${hi+1} of ${pool.length}</b> · ${esc(h.players[0])} vs ${esc(h.players[1])}<br>`;
+    if(last&&last.kind!=='post'){const who=h.players[last.seat];const what=last.kind==='bet'||last.kind==='raise'?`${last.kind}s to ${(last.amount/100).toFixed(1)} bb${last.allin?' (all-in)':''}`:last.kind+(last.kind==='call'?'s':last.kind==='check'?'s':'s');
+      html+=`<b>${esc(who)}</b> ${esc(what)}.`;const n=last.note;
+      if(n){if(n.mix){html+=` Solver mix here:<div class="mixbar">${n.mix.map((m,i)=>`<i style="width:${m.p*100}%;background:${actColor(m.action.split(' ')[0]==='raise'||m.action.startsWith('bet')?'r':m.action,i-1)}" title="${esc(m.action)} ${Math.round(m.p*100)}%"></i>`).join('')}</div><span style="font-size:14px">${n.mix.filter(m=>m.p>=.02).map(m=>`${esc(m.action)} ${Math.round(m.p*100)}%`).join(' · ')}${n.strength!=null?` · hand strength ${n.strength}`:''}</span>`}
+        else if(n.explanation)html+=` “${esc(n.explanation)}”`;
+        else{const bits=[];if(n.equity!=null)bits.push(`equity ${Math.round(n.equity*100)}%`);if(n.pot_odds!=null)bits.push(`needs ${Math.round(n.pot_odds*100)}%`);if(n.hand_pct!=null)bits.push(`top ${Math.round(n.hand_pct*100)}% hand`);if(n.why)bits.push(n.why);if(n.read)bits.push(`read: folds to bets ${Math.round(n.read.fold_to_bet*100)}%, aggression ${Math.round(n.read.aggression*100)}%`);html+=` <span style="font-size:14px">${esc(bits.join(' · '))}</span>`}}}
+    else html+='Blinds posted.';
+    if(done)html+=`<br><b>${h.winner<0?'Split pot':esc(h.players[h.winner])+' wins '+(Math.abs(h.payoff[h.winner])/100).toFixed(1)+' bb'}</b>${h.showdown?` at showdown (${esc(h.hand_names[0])} vs ${esc(h.hand_names[1])})`:''}.`;
+    $('#log').innerHTML=html};
+  const adv=()=>{const h=pool[hi];if(!h)return;if(step<h.actions.length-1)step++;else{hi=(hi+1)%pool.length;step=0}render()};
+  const loop=()=>{clearInterval(timer);if(playing)timer=setInterval(adv,1300)};
+  $('#play').onclick=()=>{playing=!playing;$('#play').textContent=playing?'Pause':'Play';$('#play').setAttribute('aria-pressed',playing);loop()};
+  $('#play').textContent=playing?'Pause':'Play';$('#play').setAttribute('aria-pressed',playing);
+  $('#step').onclick=()=>{playing=false;$('#play').textContent='Play';$('#play').setAttribute('aria-pressed','false');clearInterval(timer);adv()};
+  $('#next').onclick=()=>{hi=(hi+1)%pool.length;step=0;render()};
+  sel.onchange=setPool;observe(box,render);setPool();loop();
+}
+
+/* ---------- strategy explorer ---------- */
+function explorer(){
+  const PF=D.pushfold,SV=D.solver;if(!PF)return;
+  const modes=[['pf_sb','Push/fold: button shoves'],['pf_bb','Push/fold: big blind calls']];
+  if(SV)Object.entries(SV.charts).forEach(([k,c])=>modes.push(['sv_'+k,'Solver: '+c.title]));
+  let mode=SV?'sv_sb_open':'pf_sb',cell=1;
+  $('#modes').innerHTML=modes.map(([k,t])=>`<button data-m="${k}" aria-pressed="${k===mode}">${esc(t)}</button>`).join('');
+  $('#modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;[...$('#modes').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+  $('#stack').oninput=()=>{$('#stackv').textContent=$('#stack').value;draw()};
+  const names=PF.names;
+  const grid=$('#hgrid');grid.innerHTML=names.map((n,i)=>`<button data-i="${i}" aria-label="${esc(n)}"><span>${esc(n)}</span></button>`).join('');
+  grid.onclick=e=>{const b=e.target.closest('button');if(!b)return;cell=+b.dataset.i;draw()};
+  function spec(){
+    if(mode.startsWith('pf')){const S=PF.stacks[$('#stack').value],sb=mode==='pf_sb';
+      return{actions:sb?['all-in','fold']:['call','fold'],mix:names.map((_,i)=>sb?[S.shove[i],1-S.shove[i]]:[S.call[i],1-S.call[i]]),
+        ev:names.map((_,i)=>sb?[S.ev_shove[i],-0.5]:[S.ev_call[i],-1]),se:null,
+        sub:sb?`Button shoves ${Math.round(S.shove_share*100)}% of hands at ${$('#stack').value}bb. Exploitability ${S.exploitability_mbb.toFixed(3)} mbb/hand.`:`Big blind calls ${Math.round(S.call_share*100)}% of hands facing a ${$('#stack').value}bb shove.`,
+        note:sb?'EV in big blinds for the whole hand, against the big blind\'s equilibrium calls. Folding the button costs the 0.5bb blind.':'EV in big blinds against the button\'s equilibrium shoving range. Folding costs the 1bb blind.'}}
+    const c=SV.charts[mode.slice(3)];return{actions:c.actions,mix:c.mix,ev:c.ev,se:c.se,sub:c.title+'. Mix from the CFR average strategy.',note:'EV in big blinds for the rest of the hand, from sampled playouts with both sides on the solver strategy (±1 standard error). Equilibrium play mixes between actions whose EVs are close.'}}
+  function draw(){
+    $('#stackrow').style.display=mode.startsWith('pf')?'flex':'none';
+    const sp=spec();const cols=sp.actions.map((a,i)=>actColor(a,i-(sp.actions.indexOf(sp.actions.find(x=>x!=='fold'&&x!=='call'&&x!=='check'))||0),sp.actions.length));
+    [...grid.children].forEach((b,i)=>{let acc=0;const m=sp.mix[i];b.style.background=`linear-gradient(90deg,${m.map((p,j)=>{const s=acc;acc+=p*100;return`${cols[j]} ${s}%,${cols[j]} ${acc}%`}).join(',')})`;b.classList.toggle('sel',i===cell)});
+    $('#hlegend').innerHTML=sp.actions.map((a,i)=>`<span style="--c:${cols[i]}">${esc(a)}</span>`).join('');
+    $('#cell-title').textContent=names[cell];$('#cell-sub').textContent=sp.sub;
+    const ev=sp.ev[cell],mn=Math.min(0,...ev),mx=Math.max(0,...ev),span=(mx-mn)||1,z=(0-mn)/span*100;
+    $('#cell-ev').innerHTML=sp.actions.map((a,j)=>{const v=ev[j],l=Math.min(z,(v-mn)/span*100),w=Math.abs(v)/span*100;return`<div><span>${esc(a)}<br><small class="muted">${Math.round(sp.mix[cell][j]*100)}% of the time</small></span><span class="track"><i style="left:${l}%;width:${w}%;background:${cols[j]}"></i><span class="zero" style="left:${z}%"></span></span><b>${fmt(v,2)}${sp.se?`<br><small class="muted">±${sp.se[cell][j].toFixed(2)}</small>`:''}</b></div>`}).join('');
+    $('#cell-note').textContent=sp.note}
+  draw();
+}
+
+/* ---------- solver ---------- */
+function solver(){
+  const SV=D.solver,PF=D.pushfold;
+  if(SV){const E=SV.exploitability,box=$('#expl'),s=box.querySelector('svg');
+    const fin=E[E.length-1];$('#sv-title').textContent=`Training cut a best response's edge from ${Math.round(E[0].mbb).toLocaleString()} to ${Math.round(fin.mbb).toLocaleString()} mbb/hand`;
+    $('#expl-note').textContent=`Lower bound on exploitability inside the abstraction (milli-big-blinds per hand, ±1 SE). A uniformly random strategy concedes ${Math.round(SV.uniform_mbb).toLocaleString()}. Not comparable to full-game figures for commercial solvers, which face a stronger adversary.`;
+    logChart(box,s,E.map(e=>[e.iterations,e.mbb]),'iterations','mbb/hand',true);
+    let fk='flop_ip';const fb=$('#flop'),fs=fb.querySelector('svg');
+    const fd=()=>{const F=SV[fk],cols=F.actions.map((a,i)=>actColor(a,i-1,F.actions.length)),bet=m=>m.slice(1).reduce((a,b)=>a+b,0),n=F.mix.length;
+      const avg=a=>Math.round(a.reduce((x,m)=>x+bet(m),0)/a.length*100),lo=avg(F.mix.slice(0,10)),mid=avg(F.mix.slice(20,30)),hi=avg(F.mix.slice(-10));
+      $('#flop-title').textContent=`${F.title}: bets ${hi}% with its strongest hands, ${mid}% in the middle, ${lo}% with its weakest`;
+      $('#flop-sub').textContent=fk==='flop_ip'?'After the big blind checks, the button bets more as its hand gets stronger and still stabs with some of its weakest hands, the bluffs that keep its bets credible. Buckets are EHS² percentiles, weakest left.':'Out of position, the big blind checks most hands to the preflop raiser and leads mainly with strength. Buckets are EHS² percentiles, weakest left.';
+      $('#floplegend').innerHTML=F.actions.map((a,i)=>`<span style="--c:${cols[i]}">${esc(a)}</span>`).join('');
+      const W=fb.clientWidth,H=fb.clientHeight,ml=8,mr=8,mt=8,mb=30,bw=(W-ml-mr)/n;let g='';
+      F.mix.forEach((m,i)=>{let y=H-mb;m.forEach((p,j)=>{const h=p*(H-mt-mb);y-=h;g+=`<rect x="${ml+i*bw}" y="${y}" width="${Math.max(1,bw-1)}" height="${h}" fill="${cols[j]}"/>`})});
+      g+=`<text x="${ml}" y="${H-8}" style="fill:var(--muted)">weakest hands</text><text x="${W-mr}" y="${H-8}" text-anchor="end" style="fill:var(--muted)">strongest</text>`;fs.innerHTML=g};
+    $('#flopmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;fk=b.dataset.k;[...$('#flopmode').children].forEach(x=>x.setAttribute('aria-pressed',x===b));fd()};
+    observe(fb,fd)}
+  if(PF&&PF.curve){const box=$('#pfcurve');logChart(box,box.querySelector('svg'),PF.curve.map(c=>[c[0],Math.max(c[1],1e-4)]),'iterations','mbb/hand',false,true)}
+}
+function logChart(box,s,pts,xl,yl,dots,logy){
+  const draw=()=>{const W=box.clientWidth,H=box.clientHeight,ml=60,mr=20,mt=16,mb=36;
+    const xs=pts.map(p=>Math.log10(p[0])),ys=pts.map(p=>logy?Math.log10(p[1]):p[1]);
+    const x0=Math.min(...xs),x1=Math.max(...xs),y0=logy?Math.min(...ys):0,y1=Math.max(...ys)*(logy?1:1.1);
+    const x=v=>ml+(v-x0)/(x1-x0||1)*(W-ml-mr),y=v=>mt+(y1-v)/(y1-y0||1)*(H-mt-mb);
+    let g='';for(let e=Math.ceil(x0);e<=Math.floor(x1);e++)if(W>=520||e%2===0)g+=`<text x="${x(e)}" y="${H-12}" text-anchor="middle" style="fill:var(--muted)">${nf(10**e)}</text>`;
+    if(logy){for(let e=Math.ceil(y0);e<=Math.floor(y1);e++)g+=`<line x1="${ml}" x2="${W-mr}" y1="${y(e)}" y2="${y(e)}" stroke="var(--rule)"/><text x="${ml-8}" y="${y(e)+5}" text-anchor="end" style="fill:var(--muted)">${10**e>=1?(10**e).toLocaleString():(10**e).toString()}</text>`}
+    else{const st=niceStep(y1-y0,4);for(let v=0;v<=y1;v+=st)g+=`<line x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${ml-8}" y="${y(v)+5}" text-anchor="end" style="fill:var(--muted)">${Math.round(v).toLocaleString()}</text>`}
+    g+=`<polyline points="${xs.map((v,i)=>`${x(v)},${y(ys[i])}`).join(' ')}" fill="none" stroke="var(--red)" stroke-width="2.5"/>`;
+    if(dots)g+=xs.map((v,i)=>`<circle cx="${x(v)}" cy="${y(ys[i])}" r="5" fill="var(--red)"/>`).join('');
+    g+=`<text x="${W-mr}" y="${H-mb-8}" text-anchor="end" style="fill:var(--muted)">${xl} (log scale) →</text><text x="${W-mr}" y="${mt+4}" text-anchor="end" style="fill:var(--muted)">${yl}</text>`;s.innerHTML=g};
+  observe(box,draw)}
+
+/* ---------- exploiter ---------- */
+function adapt(L){
+  const R=D.risk;if(!R||!R.exploiter)return;const E=R.exploiter,keys=Object.keys(E),box=$('#learn'),s=box.querySelector('svg');
+  const best=keys.reduce((a,b)=>E[a][E[a].length-1]>E[b][E[b].length-1]?a:b);
+  $('#ad-title').textContent=`The exploiter's best target is the ${L.bots[best].name}: +${Math.round(E[best][E[best].length-1]).toLocaleString()} bb over 5,000 hands`;
+  const draw=()=>{const W=box.clientWidth,H=box.clientHeight,ml=56,mr=W<520?70:120,mt=14,mb=34,n=E[keys[0]].length;
+    const all=keys.flatMap(k=>E[k]),lo=Math.min(0,...all),hi=Math.max(0,...all),x=i=>ml+i/(n-1)*(W-ml-mr),y=v=>mt+(hi-v)/(hi-lo)*(H-mt-mb);
+    let g=`<line x1="${ml}" x2="${W-mr}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".5"/>`;
+    const st=niceStep(hi-lo,5);for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)g+=`<text x="${ml-8}" y="${y(v)+5}" text-anchor="end" style="fill:var(--muted)">${Math.round(v)}</text>`;
+    const ends=keys.map(k=>({k,v:E[k][n-1]})).sort((a,b)=>b.v-a.v);let lastY=-99;
+    ends.forEach(({k,v})=>{const c=k===best?'var(--red)':'var(--muted)';g+=`<polyline points="${E[k].map((p,i)=>`${x(i)},${y(p)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${k===best?3:1.6}"/>`;let ly=Math.max(y(v)+5,lastY+16);lastY=ly;g+=`<text x="${W-mr+6}" y="${ly}" style="font-size:13px;${k===best?'font-weight:600':''}">${esc(short(L.bots[k].name))}</text>`});
+    g+=`<text x="${ml}" y="${H-12}" style="fill:var(--muted)">0</text><text x="${W-mr}" y="${H-12}" text-anchor="end" style="fill:var(--muted)">5,000 hands</text><text x="${ml+6}" y="${mt+12}" style="fill:var(--muted)">cumulative bb</text>`;s.innerHTML=g};
+  observe(box,draw)}
+
+/* ---------- LLM ---------- */
+function llm(){
+  const J=D.llm,el=$('#llmbody');
+  if(!J){el.innerHTML=`<p>The LLM agent plays through the same interface as the bots: each decision is one Claude call that returns an action, a size, its own equity estimate and a two-sentence explanation. The lab then audits the explanation against the maths: is the stated equity close to the true one, and does the action follow from the agent's own numbers (no calling below its own pot odds)?</p><p class="muted">This run has no LLM matches yet. They need Claude credentials on the machine that runs <code>scripts/run_llm.py</code>.</p>`;return}
+  const s=J.summary;
+  el.innerHTML=`<div class="grid2"><div><p>${esc(J.headline)}</p><div class="figs" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[[fmt(s.bb100),`bb/100 vs ${esc(J.opponent)} over ${s.hands} hands (±${s.ci95.toFixed(0)})`],[Math.round(s.consistent*100)+'%','of calls and folds agree with its own stated equity and the pot odds'],[s.mae_equity.toFixed(2),'mean gap between stated and true equity vs a random hand'],[Math.round(s.fallback*100)+'%','decisions that fell back to rules (errors)']].map(([n,t])=>`<div style="background:var(--panel);border-color:var(--rule)"><span class="fig-n">${n}</span><small style="color:var(--muted)">${t}</small></div>`).join('')}</div></div>
+  <div class="fig" id="calib"><svg></svg></div></div><h3 style="margin-top:20px">In its own words</h3>${J.examples.map(e=>`<div class="quote"><b>${esc(e.cards)}</b> on ${esc(e.board||'preflop')}, ${esc(e.action)}. “${esc(e.explanation)}” <span class="muted">Stated equity ${Math.round(e.equity_estimate*100)}%, true vs random ${Math.round(e.equity_vs_random*100)}%, pot odds ${Math.round(e.pot_odds*100)}%.</span></div>`).join('')}`;
+  const box=$('#calib'),sv=box.querySelector('svg');
+  observe(box,()=>{const W=box.clientWidth,H=box.clientHeight,m=40,x=v=>m+v*(W-m-12),y=v=>H-m-v*(H-m-12);let g=`<line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
+    J.points.forEach(p=>g+=`<circle cx="${x(p[0])}" cy="${y(Math.min(1,Math.max(0,p[1])))}" r="4" fill="var(--red)" opacity=".55"/>`);
+    g+=`<text x="${W-12}" y="${H-10}" text-anchor="end" style="fill:var(--muted)">true equity</text><text x="${m}" y="16" style="fill:var(--muted)">stated equity</text>`;sv.innerHTML=g})
+}
+}
+</script>
+</body>
+</html>
