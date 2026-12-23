@@ -1,12 +1,10 @@
 # Poker Lab
 
-**Live site: [aidandu19.github.io/poker-lab](https://aidandu19.github.io/poker-lab/)**: animated hand replays, the league tearsheet, the strategy explorer and the LLM audit.
+**Seven poker bots, judged the way an allocator judges fund managers.** They play 1.05 million hands of no-limit hold'em. The lab then asks whether each edge is real, how long a record it takes to prove it, and how much capital it needs to survive.
 
-![Poker Lab launch film](docs/media/launch.gif)
+<a href="https://aidandu19.github.io/poker-lab/"><img alt="It takes 983 hands to prove the top bot isn't just lucky. A replayed hand on the table beside the league results." src="docs/img/hero.png"></a>
 
-*55-second launch film with sound: [docs/media/launch.mp4](docs/media/launch.mp4)*
-
-*78-second site walkthrough, including the live LLM agent results: [docs/media/walkthrough.mp4](docs/media/walkthrough.mp4)*
+**[Open the live lab](https://aidandu19.github.io/poker-lab/)** · [Results](#results-this-run) · [How the AI player is prompted](#how-the-ai-player-is-prompted) · [Run it](#run-it) · [55-second film](docs/media/launch.mp4) · [Walkthrough](docs/media/walkthrough.mp4)
 
 ## Why I built it
 
@@ -15,11 +13,8 @@ Poker makes that measurable. Every hand is a return and every bot is a manager, 
 watch a record turn from noise into evidence and see how much capital an edge needs to survive
 its own variance.
 
-**A heads-up no-limit hold'em lab that measures poker bots the way an allocator measures managers.**
-
-Seven bots play 1.05 million hands of duplicate poker. A counterfactual-regret (CFR) solver, five
-style archetypes, an opponent-modelling exploiter and an LLM agent all play through one engine.
-The bots are the test bed. The questions are the ones an allocator asks about a track record:
+A counterfactual-regret (CFR) solver, five style archetypes, an opponent-modelling exploiter and an
+LLM agent all play through one engine. The questions are the ones an allocator asks about a track record:
 
 1. **Is the edge real?** Win rates come with 95% confidence intervals, plus the number of hands
    needed before the interval clears zero. That is the track-record-length problem in fund
@@ -55,6 +50,22 @@ Simulation and research only: no real-money play, no poker-site connections or s
   adversary could win more.
 - **Push/fold is solved exactly.** Exploitability falls below 0.01 mbb/hand. At 10bb the button
   shoves 58% of hands and the big blind calls 37%, in line with published Nash charts.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/luck-dark.png">
+  <img alt="How a win rate narrows as hands are played, and how many hands each bot needs" src="docs/img/luck-light.png">
+</picture>
+
+## How the AI player is prompted
+
+The Claude agent is there to be audited, so its prompt is built to be checkable.
+
+| Technique | Where | Why |
+|---|---|---|
+| **Structured output** | `Decision` in `pokerlab/agents/llm_agent.py` | Every move returns an action, a size, an equity estimate and a two-sentence reason, so the reason can be tested. |
+| **Tool-computed facts in context** | `describe()` | Pot odds and legal raise sizes are worked out by code and handed over, so the model spends its effort on judgement. |
+| **Say the numbers you used** | `SYSTEM` | The explanation has to name equity, pot odds and sizing. The lab compares them with the real figures. |
+| **Marked fallbacks** | `llm_agent.py` | A failed call becomes a rule-based move and is counted as such, never as a model decision. |
 
 ## How it works
 
