@@ -8,7 +8,7 @@
   "ci95": 296.9701830682437,
   "hands": 60,
   "consistent": 0.8888888888888888,
-  "mae_equity": 0.3287697841726618,
+  "mae_equity": 0.07963309352517986,
   "fallback": 0.0,
   "calls": 139
  },
@@ -412,7 +412,7 @@
   ],
   [
    0.36,
-   35
+   0.35
   ],
   [
    0.215,
@@ -1641,7 +1641,7 @@
    "street": 0,
    "agent": "LLM (Claude)",
    "explanation": "63o has about 35% equity against a wide button range of 2.5 bb. I only need 30% to call 1.5 bb into a 3.5 bb pot, so calling beats folding, while a 3-bet would make it too thin.",
-   "equity_estimate": 35,
+   "equity_estimate": 0.35,
    "equity_vs_random": 0.36,
    "pot_odds": 0.3,
    "action": "call"

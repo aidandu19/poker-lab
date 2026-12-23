@@ -137,6 +137,8 @@ class LLMAgent:
             a = self.fallback.act(v)
             a.note = {"agent": self.name, "fallback": True, "error": str(e)[:200]}
             return a
+        if d["equity_estimate"] > 1:  # written as a percentage: 35 means 0.35
+            d["equity_estimate"] /= 100
         true_eq = float(equity_vs_random(v.hole[0], v.hole[1], np.array(v.board, np.int64), 4000))
         note = {"agent": self.name, "explanation": d["explanation"],
                 "equity_estimate": d["equity_estimate"], "equity_vs_random": round(true_eq, 3),

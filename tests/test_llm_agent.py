@@ -35,3 +35,14 @@ def test_failure_falls_back_and_is_marked():
     a = Broken()
     duplicate_match(lambda: a, lambda: StyleAgent("nit", seed=1), pairs=5, seed=3)
     assert a.failures == a.calls > 0
+
+
+def test_equity_written_as_a_percentage_is_read_as_one():
+    class Percent(Stub):
+        def _ask_cli(self, prompt):
+            return {**super()._ask_cli(prompt), "equity_estimate": 35}
+        _ask_api = _ask_cli
+
+    log = []
+    duplicate_match(lambda: Percent(log=log), lambda: StyleAgent("tag", seed=1), 2, seed=3)
+    assert log and all(d["equity_estimate"] == 0.35 for d in log)
