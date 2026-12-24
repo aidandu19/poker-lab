@@ -70,7 +70,7 @@ class Guarded:
 
     def act(self, view):
         self.decisions += 1
-        if self.spent > TIME_BANK_MS / 1000 * max(self.decisions, 200):
+        if self.spent > TIME_BANK_MS / 1000 * max(self.decisions, 50):
             self.timeouts += 1
             return Action("c" if view.to_call == 0 else "f")
         t = time.perf_counter()
@@ -94,11 +94,13 @@ class Guarded:
             holes = list(rec.holes)
             holes[1 - seat] = None
             r.holes = tuple(holes)
+        t = time.perf_counter()
         try:
             hook(r, seat)
         except Exception as e:  # noqa: BLE001
             self.errors += 1
             self.first_error = self.first_error or f"hand_over {type(e).__name__}: {e}"[:200]
+        self.spent += time.perf_counter() - t   # hand_over counts against the time bank too
 
     def stats(self) -> dict:
         return {"decisions": self.decisions, "errors": self.errors, "timeouts": self.timeouts,

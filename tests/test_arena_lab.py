@@ -40,6 +40,9 @@ CHEATS = {
     "gc": "import gc\nclass Bot:\n    def act(self, v): pass\n",
     "frame attr": "class Bot:\n    def act(self, v):\n        g = (x for x in []); g.gi_frame\n",
     "no bot": "def act(v): pass\n",
+    "numba re-export": "from pokerlab.cards import njit\nclass Bot:\n    def act(self, v): pass\n",
+    "dealer re-export": "import pokerlab.engine\nclass Bot:\n    def act(self, v):\n        pokerlab.engine.play_hand\n",
+    "star import": "from pokerlab.cards import *\nclass Bot:\n    def act(self, v): pass\n",
 }
 
 

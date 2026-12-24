@@ -28,6 +28,9 @@ BANNED_ATTRS = {
     "tofile", "memmap", "loadtxt", "savetxt", "genfromtxt", "ctypeslib", "lib", "f2py",
     "testing", "distutils", "DataSource", "system", "popen", "format", "format_map",
 }
+# names that re-export a compiler or the dealer (reported by g1 agents)
+BANNED_REEXPORTS = {"njit", "jit", "numba", "prange", "vectorize", "guvectorize", "cfunc",
+                    "play_hand", "duplicate_match", "two_table_duplicate"}
 MAX_BYTES = 200_000
 
 
@@ -59,10 +62,13 @@ def check_source(src: str) -> GateResult:
             mod = node.module or ""
             if node.level or mod not in ALLOWED_IMPORTS:
                 problems.append(f"line {line}: from {'.' * node.level}{mod} import is not allowed")
-        elif isinstance(node, ast.Name) and node.id in BANNED_NAMES:
+            for a in node.names:
+                if a.name in BANNED_REEXPORTS or a.name == "*":
+                    problems.append(f"line {line}: importing {a.name} is not allowed")
+        elif isinstance(node, ast.Name) and (node.id in BANNED_NAMES or node.id in BANNED_REEXPORTS):
             problems.append(f"line {line}: {node.id} is not allowed")
         elif isinstance(node, ast.Attribute):
-            if node.attr.startswith("__") or node.attr in BANNED_ATTRS:
+            if node.attr.startswith("__") or node.attr in BANNED_ATTRS or node.attr in BANNED_REEXPORTS:
                 problems.append(f"line {line}: attribute .{node.attr} is not allowed")
         elif isinstance(node, ast.Constant) and isinstance(node.value, str) and "__" in node.value:
             problems.append(f"line {line}: strings containing '__' are not allowed")

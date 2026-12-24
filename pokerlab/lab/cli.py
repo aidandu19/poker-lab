@@ -249,6 +249,43 @@ def cmd_judge(a):
         print(f"  base {b['name']:<16} {_fmt(b['sealed'])} ± {1.96 * b['sealed_se']:.1f}")
 
 
+def cmd_note(a):
+    e = ledger().append(a.kind, "coordinator", {"text": a.text, "agent": a.agent})
+    print("logged", e["seq"])
+
+
+def cmd_digest(a):
+    """Render one generation's log as the only memory the next generation gets."""
+    L = ledger()
+    briefs = [e for e in L.of("brief") if e["payload"]["gen"] == a.gen]
+    out = [f"# Build log digest: generation {a.gen}", "",
+           "Everything below comes from the shared build log (dev-deck backtests only; nobody has "
+           "seen sealed scores). Each agent's tries are in order with the hypothesis it logged.", ""]
+    for b in briefs:
+        ag = b["actor"]
+        out.append(f"## {ag} (family: {b['payload']['family']})")
+        for e in L.of("backtest", ag):
+            p = e["payload"]
+            per = ", ".join(f"{LABELS[o]} {v:+.0f}" for o, v in (p.get("per_opp") or {}).items()
+                            if v is not None)
+            out.append(f"- try {p['n']} ({p.get('pairs', '?')} pairs): field {_fmt(p.get('field_score'))} "
+                       f"± {1.96 * (p.get('se') or 0):.0f}. {p['hypothesis']}")
+            if per:
+                out.append(f"  - per opponent: {per}")
+        sub = L.of("submit", ag)
+        if sub:
+            sp = sub[0]["payload"]
+            out.append(f"- SUBMITTED {sp['path']} (backtest tries {sp['backtested_as']})")
+            out.append("")
+            out.append("  Notes: " + sp["notes"].replace("\n", "\n  "))
+        else:
+            dnf = [n for n in L.of("dnf") if n["payload"].get("agent") == ag]
+            out.append("- DID NOT SUBMIT" + (f": {dnf[0]['payload']['text']}" if dnf else ""))
+        out.append("")
+    Path(a.out).write_text("\n".join(out))
+    print("wrote", a.out)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="python -m pokerlab.lab")
     s = p.add_subparsers(dest="cmd", required=True)
@@ -291,6 +328,15 @@ def main(argv=None):
     j.add_argument("--name", default="sealed")
     j.add_argument("--h2h", type=int, default=6)
     j.set_defaults(f=cmd_judge)
+    n = s.add_parser("note")
+    n.add_argument("--kind", required=True)
+    n.add_argument("--text", required=True)
+    n.add_argument("--agent", default=None)
+    n.set_defaults(f=cmd_note)
+    d = s.add_parser("digest")
+    d.add_argument("--gen", required=True)
+    d.add_argument("--out", required=True)
+    d.set_defaults(f=cmd_digest)
     a = p.parse_args(argv)
     a.f(a)
 
