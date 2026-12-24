@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poker Lab Arena: AI agents build poker bots, then face sealed decks</title>
+<meta name="description" content="Claude agents each build a poker bot for a variant they have never seen. Every try goes into a hash-chained build log. Then the bots play decks nobody could see in advance.">
+<link rel="stylesheet" href="house.css">
+<style>
+:root{--field:light-dark(#0f5b3a,#0b3f29);--on-field:#fff;--accent:light-dark(#c2261c,#ff8a73);
+  --dev:light-dark(#6b6b66,#9a9993);--up:light-dark(#0b6b3a,#63d297);--down:light-dark(#b3201a,#ff8a80)}
+.hs-field h1{max-width:20ch}
+.kick{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;font-size:15px}
+.kick div b{display:block;font-size:28px;font-weight:700;font-stretch:108%;line-height:1.1}
+.btn{appearance:none;border:2px solid currentColor;background:transparent;color:inherit;font:600 16px var(--sans);
+  padding:10px 18px;border-radius:999px;min-height:44px;cursor:pointer;transition:transform .12s cubic-bezier(.23,1,.32,1)}
+.btn:active{transform:scale(.97)}
+.btn.fill{background:var(--on-field);color:var(--field);border-color:var(--on-field)}
+.hs-field .btn{margin-top:28px}
+.worked{background:var(--raise);border-radius:12px;padding:16px 18px;margin-top:20px;max-width:900px;margin-inline:0!important}
+.worked:empty{display:none}
+.tip{margin-inline:0!important}
+.worked p{margin:0}
+.lanes{margin-top:24px;display:grid;gap:6px}
+.lane{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:12px;align-items:center;border-top:1px solid var(--rule);padding-top:6px}
+.lane .who b{display:block;font-weight:650}
+.lane .who span{font-size:14px;color:var(--mute)}
+.lane svg{width:100%;height:84px;display:block;overflow:visible}
+.lane.sel{background:var(--raise);border-radius:8px}
+.axis{font-size:14px;color:var(--mute)}
+.tip{margin-top:14px;min-height:96px;border-left:0;background:var(--raise);border-radius:12px;padding:14px 16px;max-width:900px}
+.tip b{font-weight:650}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin-top:16px}
+table.t th,table.t td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t th{font-weight:600;color:var(--mute)}
+.tape{margin-top:16px;max-height:560px;overflow:auto;border:1px solid var(--rule);border-radius:12px;font-size:14px}
+.tape ol{list-style:none;margin:0;padding:0}
+.tape li{display:grid;grid-template-columns:44px 132px minmax(0,1fr);gap:10px;padding:8px 12px;border-bottom:1px solid var(--rule)}
+.tape li:nth-child(odd){background:var(--raise)}
+.tape .h{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.tape .k{font-weight:600}
+.tape .y{color:var(--mute);display:block}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.filters button{appearance:none;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font:500 14px var(--sans);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 48px;margin-top:16px}
+.two p{margin:.4em 0 0;max-width:var(--measure)}
+.note{font-size:14px;color:var(--mute)}
+.pending{color:var(--mute);font-style:italic}
+@media(max-width:620px){.lane{grid-template-columns:1fr}.lane svg{height:76px}.tape li{grid-template-columns:38px 1fr}.tape li .h{grid-column:2}.tape li>span:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body class="hs">
+<header class="hs-bar"><b>Poker Lab Arena</b><nav><a href="index.html">The lab</a><a href="https://github.com/aidandu19/poker-lab">Source</a></nav><span>Aidan Du Preez</span></header>
+
+<section class="hs-field"><div>
+  <h1 id="headline">AI agents built poker bots for a game they had never seen. Then the cards changed.</h1>
+  <p class="hs-lede" id="lede">Loading the build log.</p>
+  <div class="kick" id="kick"></div>
+  <button class="btn fill" id="reveal" type="button" hidden>Deal the sealed decks</button>
+</div></section>
+
+<section class="hs-band" id="reveal-sec">
+  <h2 id="reveal-title">Backtest, then the sealed decks</h2>
+  <p class="hs-lede">Each row is one agent. Grey dots are its backtests in order, on the same practice decks every agent could use (the bar shows the 95% range). The ringed dot is the version it chose to submit. The last dot is that bot on decks drawn from a secret fixed before any agent started, and the line from the ring shows how far it moved.</p>
+  <div class="worked" id="worked"></div>
+  <div class="legend"><span><i style="background:var(--dev)"></i>backtest on practice decks</span><span><i style="background:transparent;border:2px solid var(--ink)"></i>submitted version</span><span><i style="background:var(--up)"></i>sealed, held or rose</span><span><i style="background:var(--down)"></i>sealed, fell</span><span id="bl-legend"></span></div>
+  <div class="lanes" id="lanes"></div>
+  <div class="tip" id="tip" aria-live="polite">Tap or hover a dot to read the hypothesis the agent logged before it ran that try.</div>
+</section>
+
+<section class="hs-band">
+  <h2 id="exp-title">Does reading the log make the next agent better?</h2>
+  <p class="hs-lede">A second generation of agents got the same brief. Half also got the first generation's build log: every hypothesis, score and note. The other half started fresh. Paired by strategy family, scored on the same sealed decks.</p>
+  <div id="exp"></div>
+</section>
+
+<section class="hs-band">
+  <h2>Full table</h2>
+  <p class="hs-lede">Score is the average bb/100 (big blinds won per 100 hands) against the eight-bot field, each matchup played in duplicate. "Luck allowance" is how much the best of an agent's tries would sit above its true level by chance alone, given how many it ran.</p>
+  <div class="hs-scroll"><table class="t" id="table"></table></div>
+  <p class="note" id="tnote"></p>
+</section>
+
+<section class="hs-band">
+  <h2>The build log</h2>
+  <p class="hs-lede">The memory that outlives every agent. Each entry carries the hash of the one before it, so changing any past entry breaks every hash after it. The sealed-deck secret was committed as entry 0, and the scoring seed is that secret mixed with the log's state at the final freeze, so nobody, the coordinator included, could choose or know the decks in advance.</p>
+  <p id="verify" class="note"></p>
+  <div class="filters" id="filters"></div>
+  <div class="tape"><ol id="tape"></ol></div>
+</section>
+
+<section class="hs-band">
+  <h2>Who this is for</h2>
+  <div class="two">
+    <div><h3>Anyone about to back an AI-built strategy</h3><p>A quant research lead or an allocator gets a strategy with a great backtest. The questions are the same here: how many tries did it take, how much of the edge survives data it never saw, and can I trust the record of how it was built? The arena answers all three with one file you can audit.</p></div>
+    <div><h3>People who run bot competitions</h3><p>No Limit 2026 (Sequoia, Citadel Securities and OpenAI) gave student teams 60 minutes to build a bot for an unseen variant. With agents now entering, organisers need sealed decks, a gate that stops bots peeking at the dealer, and a log that shows every try. This is a working version of all three.</p></div>
+  </div>
+</section>
+
+<section class="hs-band">
+  <h2>How it works and what it cannot say</h2>
+  <div class="two">
+    <div>
+      <p><b>The game.</b> Ante Up: heads-up hold'em with 30 big-blind stacks, a half big-blind ante each and pot-limit betting. It was picked so that prepared work goes stale: the lab's 100bb no-limit solver plays in the field as a strong player in the wrong game.</p>
+      <p><b>Fair play.</b> Bots are single Python files checked before they run: a short list of allowed imports, no files, no introspection. The tests plant 18 cheating bots and the gate stops each one. Each side plays on two tables so no bot sees a deck twice, and folded cards stay hidden.</p>
+      <p><b>Scoring.</b> Every bot meets each opponent on the same decks, so two bots can be compared hand-pair by hand-pair. Wins over the best baseline are corrected for the number of bots tested (Holm).</p>
+    </div>
+    <div>
+      <p><b>Limits.</b> One run of each agent: a different run of the same agent could build a different bot. Five or six pairs cannot settle whether the log helps; read the experiment as a first sign. The field is fixed bots, so in-match learning pays more here than against people. All agents were the same model (Claude Opus 5.5). Agents shared one machine and could in principle read each other's folders; they were told not to, and the sealed seed could not be known whatever they read.</p>
+      <p><b>Simulation only.</b> No real money, no poker sites, no real players' names.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="hs-foot"><div><p>Poker Lab Arena. Data: <code>arena/ledger.jsonl</code> and <code>arena/results/</code> in the repository. Built with Claude Code.</p></div></footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const fmt = (x, d = 0) => x == null ? "n/a" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d);
+let D, revealed = false, filterAgent = null;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ARM = {first: "first generation", log: "read the log", fresh: "started fresh"};
+
+fetch("data/arena.json").then(r => r.json()).then(d => { D = d; init(); });
+
+function sub(a) { return a.submitted ? a.tries.find(t => t.n === a.submitted[a.submitted.length - 1]) : null; }
+
+function init() {
+  const ag = D.agents, subs = ag.filter(a => a.submitted), tries = ag.reduce((s, a) => s + a.tries.length, 0);
+  const hands = D.pairs ? (subs.length + D.baselines.length) * 8 * D.pairs * 2 : null;
+  $("#kick").innerHTML = [
+    [ag.length, "agents"], [tries, "backtests logged"], [subs.length, "bots submitted"],
+    [hands ? (hands / 1e6).toFixed(1) + "M" : "pending", "sealed hands"]
+  ].map(([v, l]) => `<div><b>${v}</b>${l}</div>`).join("");
+  if (D.sealed) {
+    $("#reveal").hidden = false;
+    $("#reveal").onclick = () => { revealed = true; $("#reveal").hidden = true; draw(true); story(); };
+  }
+  story(); draw(false); table(); exp(); tape();
+}
+
+function worked() {
+  const a = D.agents.filter(a => a.submitted && a.sealed != null).sort((x, y) => y.sealed - x.sealed)[0];
+  if (!a || !revealed) { $("#worked").innerHTML = ""; return; }
+  const s = sub(a);
+  $("#worked").innerHTML = `<p><b>How to read a row, using ${a.id}:</b> it ran ${a.tries.length} backtests. It submitted try ${s.n}, which scored ${fmt(s.score, 0)} bb/100 on the practice decks. On sealed decks the same file scored ${fmt(a.sealed, 0)} ± ${(1.96 * a.sealed_se).toFixed(0)}, a change of ${fmt(a.sealed - s.score, 0)}. Picking the best of ${a.tries.length} noisy tries would by luck alone flatter it by about ${a.allowance == null ? "n/a" : a.allowance.toFixed(0)}.</p>`;
+}
+
+function story() {
+  worked();
+  const subs = D.agents.filter(a => a.submitted && a.sealed != null);
+  if (!D.sealed || !subs.length) {
+    $("#lede").textContent = "Each agent had 12 backtests on shared practice decks and one submission. Sealed scoring has not run yet.";
+    return;
+  }
+  const drops = subs.map(a => a.sealed - sub(a).score);
+  const mean = drops.reduce((s, x) => s + x, 0) / drops.length;
+  const best = subs.reduce((m, a) => a.sealed > m.sealed ? a : m);
+  const bestBase = D.baselines[0];
+  if (!revealed) {
+    $("#lede").textContent = `${subs.length} bots, picked by their makers from ${subs.reduce((s, a) => s + a.tries.length, 0)} logged tries on practice decks. Their scores on decks nobody could see in advance are below. Press to deal them.`;
+    return;
+  }
+  $("#headline").textContent = mean < 0
+    ? `On sealed decks the agents' chosen bots lost ${Math.abs(mean).toFixed(0)} bb/100 of their backtest edge on average.`
+    : `On sealed decks the agents' chosen bots held their backtest edge (average change ${fmt(mean, 0)} bb/100).`;
+  const beat = subs.filter(a => a.vs_best != null && a.vs_best > 0 && a.p_holm < 0.05).length;
+  $("#lede").textContent = `Best on sealed decks: ${best.id} at ${fmt(best.sealed, 0)} bb/100. The best fixed baseline, ${bestBase.name}, scored ${fmt(bestBase.sealed, 0)}. ${beat} of ${subs.length} agent bots beat it by more than chance allows after correcting for the number of bots tested.`;
+}
+
+function draw(animate) {
+  const ag = D.agents, all = [];
+  ag.forEach(a => { a.tries.forEach(t => t.score != null && all.push(t.score - 1.96 * (t.se || 0), t.score + 1.96 * (t.se || 0))); if (a.sealed != null) all.push(a.sealed - 1.96 * a.sealed_se, a.sealed + 1.96 * a.sealed_se); });
+  const bl = D.baselines[0]; if (bl) all.push(bl.sealed);
+  const lo = Math.floor(Math.min(0, ...all) / 50) * 50, hi = Math.ceil(Math.max(...all) / 50) * 50;
+  $("#bl-legend").innerHTML = bl ? `<i style="background:var(--accent)"></i>dashed line: best fixed baseline (${bl.name}) on sealed decks` : "";
+  const W = 1000, H = 84, x = n => 20 + (n - 1) * 62, xs = x(12) + 110, y = v => H - 8 - (v - lo) / (hi - lo) * (H - 16);
+  $("#lanes").innerHTML = ag.map((a, i) => {
+    const s = sub(a), pts = a.tries.filter(t => t.score != null);
+    let g = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${a.id}: ${pts.length} backtests${a.sealed != null ? ", sealed " + fmt(a.sealed, 0) : ""}">`;
+    g += `<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--rule)"/>`;
+    if (bl) g += `<line x1="0" x2="${W}" y1="${y(bl.sealed)}" y2="${y(bl.sealed)}" stroke="var(--accent)" stroke-dasharray="4 5" opacity=".7"/>`;
+    g += `<polyline fill="none" stroke="var(--dev)" stroke-width="1.5" opacity=".5" points="${pts.map(t => x(t.n) + "," + y(t.score)).join(" ")}"/>`;
+    pts.forEach(t => {
+      g += `<line x1="${x(t.n)}" x2="${x(t.n)}" y1="${y(t.score - 1.96 * t.se)}" y2="${y(t.score + 1.96 * t.se)}" stroke="var(--dev)" opacity=".45"/>`;
+      g += `<circle data-a="${i}" data-n="${t.n}" cx="${x(t.n)}" cy="${y(t.score)}" r="${s && s.n === t.n ? 7 : 5}" fill="${s && s.n === t.n ? "var(--paper)" : "var(--dev)"}" stroke="${s && s.n === t.n ? "var(--ink)" : "none"}" stroke-width="2.5" style="cursor:pointer"/>`;
+    });
+    if (a.dnf) g += `<text x="${xs}" y="${H / 2 + 5}" fill="var(--mute)" font-size="15" text-anchor="middle">did not finish</text>`;
+    if (s && a.sealed != null && revealed) {
+      const up = a.sealed >= s.score, c = up ? "var(--up)" : "var(--down)";
+      g += `<g class="sd" style="${animate && !reduce ? `opacity:0;transform:translateY(-14px);transition:opacity .5s ${i * 70}ms,transform .7s cubic-bezier(.23,1,.32,1) ${i * 70}ms` : ""}">`;
+      g += `<line x1="${x(s.n)}" y1="${y(s.score)}" x2="${xs}" y2="${y(a.sealed)}" stroke="${c}" stroke-width="2"/>`;
+      g += `<line x1="${xs}" x2="${xs}" y1="${y(a.sealed - 1.96 * a.sealed_se)}" y2="${y(a.sealed + 1.96 * a.sealed_se)}" stroke="${c}" stroke-width="2"/>`;
+      g += `<circle data-a="${i}" data-n="sealed" cx="${xs}" cy="${y(a.sealed)}" r="8" fill="${c}" style="cursor:pointer"/>`;
+      g += `<text x="${xs + 16}" y="${y(a.sealed) + 5}" font-size="16" font-weight="650" fill="${c}">${fmt(a.sealed - s.score, 0)}</text></g>`;
+    } else if (s && D.sealed) {
+      g += `<rect x="${xs - 9}" y="${H / 2 - 9}" width="18" height="18" rx="3" fill="none" stroke="var(--mute)" stroke-dasharray="3 3"/>`;
+    }
+    g += `</svg>`;
+    return `<div class="lane${filterAgent === a.id ? " sel" : ""}"><div class="who"><b>${a.id}</b><span>${a.family}, ${ARM[a.arm] || a.arm}</span></div>${g}</div>`;
+  }).join("") + `<div class="lane" aria-hidden="true"><div></div><div class="axis" style="display:flex;justify-content:space-between"><span>try 1</span><span>try 12</span><span>sealed decks</span></div></div>`
+    + `<p class="note">Vertical scale ${fmt(lo)} to ${fmt(hi)} bb/100, the same in every row.</p>`;
+  if (animate && !reduce) requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".sd").forEach(e => { e.style.opacity = 1; e.style.transform = "none"; })));
+  $("#lanes").onmouseover = $("#lanes").onclick = ev => {
+    const c = ev.target.closest("circle"); if (!c) return;
+    const a = D.agents[+c.dataset.a];
+    if (c.dataset.n === "sealed") {
+      $("#tip").innerHTML = `<b>${a.id} on sealed decks: ${fmt(a.sealed, 1)} ± ${(1.96 * a.sealed_se).toFixed(1)} bb/100</b><br>Against: ${Object.entries(a.sealed_per || {}).map(([k, v]) => `${D.labels[k]} ${fmt(v, 0)}`).join(", ")}.<br>Backtest of the same file: ${fmt(a.dev, 1)}. ${a.tries.length} tries; luck allowance ${a.allowance == null ? "n/a" : "±" + a.allowance.toFixed(1)}.`;
+    } else {
+      const t = a.tries.find(t => t.n === +c.dataset.n);
+      $("#tip").innerHTML = `<b>${a.id}, try ${t.n}: ${fmt(t.score, 1)} ± ${(1.96 * t.se).toFixed(1)} bb/100</b> (${t.pairs} pairs, log entry ${t.seq}, hash ${t.hash})<br>${esc(t.hyp)}`;
+    }
+  };
+}
+
+function esc(s) { return (s || "").replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c])); }
+
+function table() {
+  const rows = D.agents.filter(a => a.submitted || a.dnf);
+  const hd = `<tr><th>Agent</th><th>Family</th><th>Tries</th><th>Backtest</th><th>Sealed</th><th>± 95%</th><th>Change</th><th>Luck allowance</th><th>vs ${D.best_baseline || "best baseline"}</th><th>Holm p</th><th>ms/decision</th></tr>`;
+  const body = rows.sort((a, b) => (b.sealed ?? -1e9) - (a.sealed ?? -1e9)).map(a => {
+    const s = sub(a);
+    return `<tr><td>${a.id}</td><td>${a.family}</td><td>${a.tries.length}</td><td>${s ? fmt(s.score, 1) : "n/a"}</td><td>${a.sealed == null ? (a.dnf ? "did not finish" : '<span class="pending">pending</span>') : fmt(a.sealed, 1)}</td><td>${a.sealed_se == null ? "" : (1.96 * a.sealed_se).toFixed(1)}</td><td>${a.sealed == null || !s ? "" : fmt(a.sealed - s.score, 1)}</td><td>${a.allowance == null ? "" : a.allowance.toFixed(1)}</td><td>${a.vs_best == null ? "" : fmt(a.vs_best, 1)}</td><td>${a.p_holm == null ? "" : a.p_holm < 0.0001 ? "<0.0001" : a.p_holm.toFixed(4)}</td><td>${a.ms ?? ""}</td></tr>`;
+  }).join("");
+  const base = D.baselines.map(b => `<tr><td>${b.name}</td><td>fixed baseline</td><td></td><td></td><td>${fmt(b.sealed, 1)}</td><td>${(1.96 * b.sealed_se).toFixed(1)}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("");
+  $("#table").innerHTML = hd + body + base;
+  $("#tnote").textContent = D.sealed ? `${D.variant}. ${D.pairs.toLocaleString()} duplicate pairs (two hands each) per opponent per bot on sealed decks.` : "Sealed scores appear here after the final freeze.";
+}
+
+function exp() {
+  const e = D.experiment.filter(r => r.log != null && r.fresh != null);
+  if (!e.length) { $("#exp").innerHTML = `<p class="pending">Generation 2 has not been scored yet.</p>`; return; }
+  const d = e.map(r => r.log - r.fresh), m = d.reduce((s, x) => s + x, 0) / d.length;
+  const sd = Math.sqrt(d.reduce((s, x) => s + (x - m) ** 2, 0) / Math.max(d.length - 1, 1)), se = sd / Math.sqrt(d.length);
+  const wins = d.filter(x => x > 0).length;
+  const verdict = Math.abs(m) < 2 * se ? `No clear answer: the agents that read the log averaged ${fmt(m, 0)} bb/100 against their fresh twins (± ${(1.96 * se).toFixed(0)} at 95%, ${wins} of ${d.length} families ahead). Read it as a tie.`
+    : m > 0 ? `The agents that read the log beat their fresh twins by ${fmt(m, 0)} bb/100 on average (± ${(1.96 * se).toFixed(0)}, ${wins} of ${d.length} families ahead).`
+      : `The agents that read the log did worse than their fresh twins by ${Math.abs(m).toFixed(0)} bb/100 (± ${(1.96 * se).toFixed(0)}, ${wins} of ${d.length} families ahead).`;
+  $("#exp-title").textContent = verdict.split(":")[0].split(" by ")[0].replace(/\.$/, "") + ".";
+  $("#exp").innerHTML = `<p class="hs-lede">${verdict}</p><div class="hs-scroll"><table class="t"><tr><th>Family</th><th>Read the log</th><th>Started fresh</th><th>Difference</th></tr>${e.map(r => `<tr><td>${r.family}</td><td>${fmt(r.log, 1)}</td><td>${fmt(r.fresh, 1)}</td><td>${fmt(r.log - r.fresh, 1)}</td></tr>`).join("")}</table></div>`;
+}
+
+function tape() {
+  $("#verify").textContent = `Check run when this page was built: ${D.verify}. Run python -m pokerlab.lab verify to check it yourself.` + (D.secret ? ` Revealed secret: ${D.secret.slice(0, 16)}…, which hashes to the commitment in entry 0.` : "");
+  const actors = [...new Set(D.ledger.map(e => e.actor))];
+  $("#filters").innerHTML = [null, ...actors].map(a => `<button type="button" aria-pressed="${a === filterAgent}" data-a="${a ?? ""}">${a ?? "everything"}</button>`).join("");
+  $("#filters").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; filterAgent = b.dataset.a || null; tape(); draw(false); };
+  $("#tape").innerHTML = D.ledger.filter(e => !filterAgent || e.actor === filterAgent).slice().reverse().map(e =>
+    `<li><span class="h">#${e.seq}</span><span class="h">${e.hash}<br>← ${e.prev}</span><span><span class="k">${e.actor}</span> ${esc(e.text)}${e.hyp ? `<span class="y">${esc(e.hyp)}</span>` : ""}</span></li>`).join("");
+}
+</script>
+</body>
+</html>
