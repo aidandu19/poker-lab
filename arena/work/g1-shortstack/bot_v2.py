@@ -1,0 +1,298 @@
+"""g1-shortstack v2: shallow-stack (30bb, ante, pot-limit) commitment bot.
+
+Core ideas
+- Antes make the pot 2.5bb before action: open wide from the button, defend wide.
+- Pot-limit preflop: open = pot (4bb), 3-bet = pot (13bb), 4-bet = all in.
+  After a 3-bet SPR is ~0.6, so a hand worth 3-betting/calling is committed.
+- Postflop decisions keyed off stack-to-pot ratio (SPR). Equity is measured
+  against the opponent's *estimated preflop range* (not a random hand): we
+  count how often the opponent folds/calls/raises at each preflop spot and
+  read their action as a slice of the percentile ranking.
+- Low SPR + equity beats the all-in price -> get it in. Higher SPR -> bet pot
+  with value so the money goes in by the river; bluff only vs folders.
+"""
+import random
+
+import numpy as np
+
+from pokerlab.cards import evaluate
+from pokerlab.engine import Action
+from pokerlab.lab.api import preflop_percentile
+
+PCT = np.ones((52, 52))
+for _a in range(52):
+    for _b in range(52):
+        if _a != _b:
+            PCT[_a, _b] = preflop_percentile((_a, _b))
+PCT_L = PCT.tolist()
+
+
+def clamp(x, lo, hi):
+    return lo if x < lo else hi if x > hi else x
+
+
+# Prior action counts (fold, call, raise) per preflop node (seat, raises, facing)
+PRIORS = {
+    (0, 0, True): [1.0, 1.0, 3.0],    # SB first in
+    (1, 0, False): [0.0, 3.5, 1.5],   # BB vs limp
+    (1, 1, True): [2.0, 2.5, 0.5],    # BB vs open
+    (0, 1, True): [2.0, 2.0, 1.0],    # SB vs iso
+    (0, 2, True): [2.0, 1.0, 0.6],    # SB vs 3-bet
+    (1, 2, True): [2.0, 1.0, 0.6],
+}
+
+
+class Bot:
+    name = "g1-shortstack"
+
+    def __init__(self):
+        self.nodes = {k: list(v) for k, v in PRIORS.items()}
+        self.opp_post_acts = 6.0
+        self.opp_post_aggr = 2.0
+        self.opp_faced_bet = 6.0
+        self.opp_fold_bet = 2.4
+        self.rng = random.Random(12345)
+        self._cache_key = None
+        self._cache_range = (0.0, 1.0)
+
+    # ---------------------------------------------------------------- stats
+    def _node(self, key):
+        if key not in self.nodes:
+            self.nodes[key] = [1.0, 1.0, 0.5]
+        return self.nodes[key]
+
+    def hand_over(self, record, seat):
+        opp = 1 - seat
+        raises = 0
+        committed = [50, 100]
+        facing = False
+        for a in record.actions:
+            s = a.get("seat")
+            k = a.get("kind")
+            st = a.get("street", 0)
+            if k == "deal":
+                facing = False
+                continue
+            if s is None or k in ("post", "ante"):
+                continue
+            if st == 0:
+                fac = committed[1 - s] > committed[s]
+                if s == opp:
+                    key = (s, min(raises, 3), fac)
+                    idx = 0 if k == "fold" else 2 if k == "raise" else 1
+                    self._node(key)[idx] += 1
+                if k == "raise":
+                    raises += 1
+                    committed[s] = a.get("amount", committed[s])
+                elif k == "call":
+                    committed[s] = committed[1 - s]
+            else:
+                if s == opp:
+                    self.opp_post_acts += 1
+                    if k in ("bet", "raise"):
+                        self.opp_post_aggr += 1
+                    if facing:
+                        self.opp_faced_bet += 1
+                        if k == "fold":
+                            self.opp_fold_bet += 1
+                    facing = False
+                else:
+                    facing = k in ("bet", "raise")
+
+    @property
+    def aggr(self):
+        return self.opp_post_aggr / self.opp_post_acts
+
+    @property
+    def fold_rate(self):
+        return self.opp_fold_bet / self.opp_faced_bet
+
+    def _freq(self, key):
+        n = self._node(key)
+        t = sum(n)
+        return n[0] / t, n[1] / t, n[2] / t
+
+    def opp_range(self, v):
+        """Percentile interval [lo, hi] for opponent from preflop actions."""
+        op = 1 - v.seat
+        lo, hi = 0.0, 1.0
+        raises = 0
+        committed = [50, 100]
+        for (st, s, k, amt) in v.history:
+            if st != 0:
+                break
+            fac = committed[1 - s] > committed[s]
+            if s == op:
+                f, c, r = self._freq((s, min(raises, 3), fac))
+                # within the current range [lo, hi], the action takes a slice
+                width = hi - lo
+                if k == "raise":
+                    hi = lo + width * max(r, 0.03)
+                elif k in ("call", "check"):
+                    nlo = lo + width * r
+                    nhi = lo + width * min(1.0, r + c) if fac else hi
+                    lo, hi = nlo, max(nhi, nlo + 0.03)
+            if k == "raise":
+                raises += 1
+                committed[s] = amt
+            elif k == "call":
+                committed[s] = committed[1 - s]
+        return lo, hi
+
+    # ---------------------------------------------------------------- equity
+    def range_equity(self, v, samples=180):
+        lo, hi = self.opp_range(v)
+        h0, h1 = v.hole
+        board = list(v.board)
+        used = set(board)
+        used.add(h0)
+        used.add(h1)
+        deck = [c for c in range(52) if c not in used]
+        # enumerate opponent combos in range
+        combos = []
+        for i in range(len(deck)):
+            a = deck[i]
+            row = PCT_L[a]
+            for j in range(i + 1, len(deck)):
+                b = deck[j]
+                p = row[b]
+                if lo - 0.02 <= p <= hi + 0.02:
+                    combos.append((a, b))
+        if len(combos) < 10:
+            combos = [(deck[i], deck[j]) for i in range(len(deck)) for j in range(i + 1, len(deck))]
+        need = 5 - len(board)
+        rng = self.rng
+        me_buf = np.empty(7, np.int64)
+        op_buf = np.empty(7, np.int64)
+        nb = len(board)
+        for i, c in enumerate(board):
+            me_buf[2 + i] = c
+            op_buf[2 + i] = c
+        me_buf[0], me_buf[1] = h0, h1
+        tot = 0.0
+        if need == 0:
+            me_s = evaluate(me_buf)
+            n = min(samples, len(combos))
+            pick = combos if len(combos) <= samples else rng.sample(combos, samples)
+            for a, b in pick:
+                op_buf[0], op_buf[1] = a, b
+                o = evaluate(op_buf)
+                tot += 1.0 if me_s > o else 0.5 if me_s == o else 0.0
+            return tot / n
+        for _ in range(samples):
+            a, b = combos[rng.randrange(len(combos))]
+            # draw runout avoiding a, b
+            run = []
+            while len(run) < need:
+                c = deck[rng.randrange(len(deck))]
+                if c != a and c != b and c not in run:
+                    run.append(c)
+            for i, c in enumerate(run):
+                me_buf[2 + nb + i] = c
+                op_buf[2 + nb + i] = c
+            op_buf[0], op_buf[1] = a, b
+            m = evaluate(me_buf)
+            o = evaluate(op_buf)
+            tot += 1.0 if m > o else 0.5 if m == o else 0.0
+        return tot / samples
+
+    # ---------------------------------------------------------------- helpers
+    @staticmethod
+    def _raise(view, to):
+        to = int(clamp(to, view.min_raise_to, view.max_raise_to))
+        return Action("r", to)
+
+    @staticmethod
+    def _pot_raise(view, frac=1.0):
+        opp = view.committed[1 - view.seat]
+        return Bot._raise(view, opp + frac * (view.pot + view.to_call))
+
+    def act(self, view):
+        if view.street == 0:
+            return self._preflop(view)
+        return self._postflop(view)
+
+    # ---------------------------------------------------------------- preflop
+    def _preflop(self, v):
+        p = PCT_L[v.hole[0]][v.hole[1]]           # 0 best .. 1 worst
+        me, op = v.seat, 1 - v.seat
+        opp_c = v.committed[op]
+        raises = sum(1 for h in v.history if h[2] == "raise")
+        eff = min(v.stacks[0] + v.committed[0], v.stacks[1] + v.committed[1])
+
+        if me == 0 and not v.history:
+            if p < 0.78 and v.can_raise:
+                return self._pot_raise(v)
+            return Action("c")
+
+        if v.to_call == 0:
+            if p < 0.40 and v.can_raise:
+                return self._pot_raise(v)
+            return Action("c")
+
+        # opponent's range for their last raise
+        lo, hi = self.opp_range(v)
+        po = v.pot_odds()
+
+        if raises == 1:
+            # 3-bet value: top part of their range or tighter
+            three = clamp(0.35 * hi, 0.06, 0.20)
+            if p < three and v.can_raise:
+                return self._pot_raise(v)
+            size_bb = opp_c / 100.0
+            defend = 0.80 if size_bb <= 2.6 else 0.70 if size_bb <= 4.1 else 0.45
+            defend += 0.15 * clamp(hi - 0.5, 0.0, 0.5)
+            if me == 0:
+                defend = clamp(0.35 + 0.4 * hi, 0.35, 0.7)
+            return Action("c") if p < defend else Action("f")
+
+        # Facing a 3-bet or more: tiny SPR, stack-off decision with range equity
+        eq = self.range_equity(v, samples=150)
+        commit = (opp_c / max(eff, 1)) > 0.6 or not v.can_raise
+        if not commit and eq > 0.55:
+            return self._raise(v, v.max_raise_to)
+        # we will be committed: compare equity to all-in price
+        risk = eff - (v.committed[me])
+        pot_final = 2 * eff + 100             # both stacks + antes
+        need = risk / pot_final
+        return Action("c") if eq > need - 0.02 else Action("f")
+
+    # ---------------------------------------------------------------- postflop
+    def _postflop(self, v):
+        me, op = v.seat, 1 - v.seat
+        eq = self.range_equity(v, samples=130)
+        behind = min(v.stacks[0], v.stacks[1])
+        spr = behind / max(v.pot, 1)
+        opp_bets_hand = sum(1 for h in v.history if h[1] == op and h[2] in ("bet", "raise") and h[0] > 0)
+        opp_bets_street = sum(1 for h in v.history if h[1] == op and h[2] in ("bet", "raise")
+                              and h[0] == v.street)
+        respect = clamp(0.12 - 0.18 * self.aggr, 0.0, 0.10)
+        adj = eq - respect * opp_bets_hand - 0.03 * opp_bets_street
+        pf_raises = [h for h in v.history if h[0] == 0 and h[2] == "raise"]
+        was_pfr = bool(pf_raises) and pf_raises[-1][1] == me
+        r = self.rng.random()
+
+        if v.to_call == 0:
+            if spr <= 1.3 and adj > 0.50 and v.can_raise:
+                return self._pot_raise(v, 1.0)
+            if adj > 0.62 and v.can_raise:
+                frac = 1.0 if spr <= 3 else 0.75
+                return self._pot_raise(v, frac)
+            fr = self.fold_rate
+            bluff_freq = clamp((fr - 0.25) * 1.6, 0.0, 0.8)
+            if v.street == 1 and was_pfr:
+                bluff_freq = clamp(bluff_freq + 0.15, 0.0, 0.85)
+            elif v.street == 3:
+                bluff_freq *= 0.6
+            if v.can_raise and adj < 0.45 and r < bluff_freq and fr > 0.3:
+                return self._pot_raise(v, 0.6)
+            return Action("c")
+
+        po = v.pot_odds()
+        if v.can_raise:
+            if adj > 0.78 or (spr <= 1.5 and adj > 0.60):
+                return self._pot_raise(v, 1.0)
+        after_behind = v.stacks[me] - v.to_call
+        if after_behind < 0.35 * (v.pot + v.to_call) and adj > po - 0.02:
+            return Action("c")
+        return Action("c") if adj > po + 0.03 else Action("f")
