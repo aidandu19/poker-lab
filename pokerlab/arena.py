@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from .engine import BB, play_hand
+from .engine import BB, STANDARD, Rules, play_hand
 
 
 @dataclass
@@ -66,7 +66,7 @@ def _r(x):
 
 
 def duplicate_match(make_a, make_b, pairs: int, seed: int = 0, keep_samples: int = 0,
-                    stack: int = 100 * BB) -> MatchResult:
+                    stack: int | None = None, rules: Rules = STANDARD) -> MatchResult:
     """make_a / make_b build fresh agents (so learning agents start clean).
 
     The same A and B objects play both seatings, as in a real duplicate
@@ -78,8 +78,8 @@ def duplicate_match(make_a, make_b, pairs: int, seed: int = 0, keep_samples: int
     samples = []
     for i in range(pairs):
         deck = rng.permutation(52)[:9]
-        r1 = play_hand([a, b], deck, stack, hand_id=2 * i)
-        r2 = play_hand([b, a], deck, stack, hand_id=2 * i + 1)
+        r1 = play_hand([a, b], deck, stack, hand_id=2 * i, rules=rules)
+        r2 = play_hand([b, a], deck, stack, hand_id=2 * i + 1, rules=rules)
         x1, x2 = r1.payoff[0] / BB, r2.payoff[1] / BB
         pair[i] = x1 + x2
         hand[2 * i], hand[2 * i + 1] = x1, x2

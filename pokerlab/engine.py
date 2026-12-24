@@ -18,6 +18,29 @@ SB, BB = 50, 100
 STREETS = ["preflop", "flop", "turn", "river"]
 
 
+@dataclass(frozen=True)
+class Rules:
+    """Game variant. The default is the standard game every earlier result used.
+
+    ante: chips each player puts in as dead money before the blinds (it does
+    not count towards calling the big blind). pot_limit: a raise can be at
+    most the size of the pot after calling, instead of any amount up to all in.
+    """
+    name: str = "standard"
+    stack_bb: int = 100
+    ante: int = 0
+    pot_limit: bool = False
+
+    def describe(self) -> str:
+        bits = [f"{self.stack_bb}bb stacks", "pot-limit" if self.pot_limit else "no-limit"]
+        if self.ante:
+            bits.append(f"{self.ante / BB:g}bb ante each")
+        return f"{self.name}: heads-up hold'em, " + ", ".join(bits)
+
+
+STANDARD = Rules()
+
+
 @dataclass
 class Action:
     kind: str                  # 'f' fold, 'c' check/call, 'r' raise/bet to `amount`
@@ -43,6 +66,7 @@ class View:
     max_raise_to: int
     history: list              # [(street, seat, kind, amount)]
     hand_id: int = 0
+    rules: Rules = STANDARD
 
     @property
     def can_raise(self) -> bool:
@@ -94,8 +118,8 @@ def _hand_name(score: int) -> str:
     return CATEGORY_NAMES[score >> 20]
 
 
-def play_hand(agents, deck, stack: int = 100 * BB, hand_id: int = 0,
-              record_notes: bool = True) -> HandRecord:
+def play_hand(agents, deck, stack: int | None = None, hand_id: int = 0,
+              record_notes: bool = True, rules: Rules = STANDARD) -> HandRecord:
     """Play one hand. agents[0] is the small blind / button.
 
     deck: sequence of at least 9 card ints. Cards 0-1 go to seat 0, 2-3 to
@@ -104,13 +128,19 @@ def play_hand(agents, deck, stack: int = 100 * BB, hand_id: int = 0,
     """
     holes = ((int(deck[0]), int(deck[1])), (int(deck[2]), int(deck[3])))
     full_board = tuple(int(c) for c in deck[4:9])
-    stacks = [stack - SB, stack - BB]
-    total = [SB, BB]
+    if stack is None:
+        stack = rules.stack_bb * BB
+    ante = rules.ante
+    stacks = [stack - SB - ante, stack - BB - ante]
+    total = [SB + ante, BB + ante]
     street_c = [SB, BB]
     history: list = []
     rec = HandRecord(hand_id, tuple(a.name for a in agents), holes, ())
-    rec.actions.append({"street": 0, "seat": 0, "kind": "post", "amount": SB, "pot": SB})
-    rec.actions.append({"street": 0, "seat": 1, "kind": "post", "amount": BB, "pot": SB + BB})
+    if ante:
+        rec.actions.append({"street": 0, "kind": "ante", "amount": ante, "pot": 2 * ante})
+    rec.actions.append({"street": 0, "seat": 0, "kind": "post", "amount": SB, "pot": SB + 2 * ante})
+    rec.actions.append({"street": 0, "seat": 1, "kind": "post", "amount": BB,
+                        "pot": SB + BB + 2 * ante})
     folded = -1
     street = 0
     last_raise = BB
@@ -140,6 +170,10 @@ def play_hand(agents, deck, stack: int = 100 * BB, hand_id: int = 0,
                 min_to = min(street_c[other] + last_raise, max_to)
                 # never let a raise exceed what the opponent can match
                 max_to = min(max_to, street_c[other] + stacks[other])
+                if rules.pot_limit:
+                    # pot-limit: call, then raise by at most the pot after the call
+                    pot_after_call = total[0] + total[1] + (street_c[other] - street_c[to_act])
+                    max_to = min(max_to, street_c[other] + pot_after_call)
                 min_to = min(min_to, max_to)
             else:
                 min_to = 0
@@ -147,7 +181,7 @@ def play_hand(agents, deck, stack: int = 100 * BB, hand_id: int = 0,
                         pot=total[0] + total[1], to_call=min(to_call, stacks[to_act]),
                         committed=tuple(street_c), stacks=tuple(stacks),
                         min_raise_to=min_to, max_raise_to=max_to if can_raise else 0,
-                        history=list(history), hand_id=hand_id)
+                        history=list(history), hand_id=hand_id, rules=rules)
             act = agents[to_act].act(view)
             kind = act.kind
             if kind == "f" and to_call == 0:
