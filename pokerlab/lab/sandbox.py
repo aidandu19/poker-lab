@@ -38,13 +38,25 @@ def file_sha(path) -> str:
 
 
 _MODULES: dict = {}
+_FRESH = 0
 
 
-def load_bot_class(path):
+def load_bot_class(path, fresh: bool = False):
+    """fresh=True executes the file again as a new module, so two instances
+    share no module-level state (dicts, lists, class attributes). Without it,
+    a bot on table 1 could leave a note for its twin on table 2, which sees
+    the same deck one hand later (found by the critic pass, 25 Dec)."""
     g = check_file(path)
     if not g.ok:
         raise GateError(g.summary())
     key = (str(path), file_sha(path))
+    if fresh:
+        global _FRESH
+        _FRESH += 1
+        spec = importlib.util.spec_from_file_location(f"arena_bot_{key[1][:12]}_{_FRESH}", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.Bot
     if key not in _MODULES:
         spec = importlib.util.spec_from_file_location(f"arena_bot_{key[1][:12]}", path)
         mod = importlib.util.module_from_spec(spec)
@@ -112,10 +124,10 @@ def make_factory(spec):
     """spec: ('bot', path) for a submission or ('base', name) for a baseline."""
     kind, ref = spec
     if kind == "bot":
-        cls = load_bot_class(ref)
+        load_bot_class(ref)  # gate check up front
 
         def f(table):
-            inner = cls()
+            inner = load_bot_class(ref, fresh=True)()  # one module per table: no shared state
             return Guarded(inner, getattr(inner, "name", "bot"))
         return f
     from .baselines import make_baseline

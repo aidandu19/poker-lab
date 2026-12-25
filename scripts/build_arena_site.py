@@ -43,6 +43,12 @@ def main():
     ok, msg = L.verify()
     res = json.loads(Path(a.results).read_text()) if Path(a.results).exists() else None
     sealed = {r["agent"]: r for r in (res["submissions"] if res else [])}
+    hp = Path(a.results).with_name("sealed_heldout.json")
+    held = json.loads(hp.read_text()) if hp.exists() else None
+    heldd = {r["agent"]: r for r in (held["submissions"] if held else [])}
+    fp = Path(a.results).with_name("final_table.json")
+    if fp.exists():
+        Path(a.out).with_name("final_table.json").write_text(fp.read_text())
     agents = []
     for b in L.of("brief"):
         ag = b["actor"]
@@ -65,7 +71,9 @@ def main():
                        "allowance": s and s["selection_allowance"],
                        "vs_best": s and s["vs_best_baseline"], "vs_best_se": s and s["vs_best_se"],
                        "p_holm": s and s["p_holm"], "errors": s and s["errors"],
-                       "timeouts": s and s["timeouts"], "ms": s and s["ms_per_decision"]})
+                       "timeouts": s and s["timeouts"], "ms": s and s["ms_per_decision"],
+                       "heldout": heldd.get(ag, {}).get("sealed"),
+                       "heldout_se": heldd.get(ag, {}).get("sealed_se")})
     ledger = [{"seq": e["seq"], "ts": e["ts"], "kind": e["kind"], "actor": e["actor"],
                "hash": e["hash"][:12], "prev": e["prev"][:12], "text": short(e),
                "hyp": e["payload"].get("hypothesis")} for e in L.entries()]
@@ -79,13 +87,16 @@ def main():
         if "g2log" in d and "g2fresh" in d:
             x, y = d["g2log"], d["g2fresh"]
             exp.append({"family": f, "log": x["sealed"], "fresh": y["sealed"],
-                        "log_se": x["sealed_se"], "fresh_se": y["sealed_se"]})
+                        "log_se": x["sealed_se"], "fresh_se": y["sealed_se"],
+                        "log_h": x["heldout"], "fresh_h": y["heldout"]})
     out = {"verify": msg, "chain_ok": ok, "sealed": res is not None,
            "variant": res["variant"] if res else None,
            "pairs": res["pairs_per_opponent"] if res else None,
            "seed_from": res["seed_from"] if res else None, "secret": res["secret"] if res else None,
            "best_baseline": res["best_baseline"] if res else None,
-           "baselines": res["baselines"] if res else [], "top_pairs": res["top_pairs"] if res else [],
+           "baselines": res["baselines"] if res else [],
+           "heldout_baselines": held["baselines"] if held else [],
+           "heldout_pairs": held["pairs_per_opponent"] if held else None, "top_pairs": res["top_pairs"] if res else [],
            "field": [LABELS[o] for o in FIELD], "field_keys": FIELD, "labels": LABELS,
            "agents": agents, "ledger": ledger, "experiment": exp}
     Path(a.out).write_text(json.dumps(out, separators=(",", ":")))

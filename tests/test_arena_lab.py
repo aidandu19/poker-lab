@@ -158,3 +158,36 @@ def test_holm_and_paired_diff():
     b = {"o": {"pair_bb": np.array([1.0, 2, 3, 4]) - 2}}
     d = paired_diff(a, b)
     assert d["diff"] == pytest.approx(100.0) and d["se"] == pytest.approx(0.0)
+
+
+def test_tables_share_no_module_state(tmp_path):
+    """A bot that stores hole cards in a module-level dict on table 1 must not
+    find them on table 2 (the critic's cross-table cheat)."""
+    from pokerlab.lab.sandbox import make_factory
+    src = (
+        "from pokerlab.engine import Action\n"
+        "MEMO = {}\n"
+        "HITS = []\n"
+        "class Bot:\n"
+        "    name = 'memo'\n"
+        "    def act(self, v):\n"
+        "        k = v.hand_id // 2\n"
+        "        if k in MEMO and MEMO[k] != v.hole:\n"
+        "            HITS.append(k)\n"
+        "        MEMO[k] = v.hole\n"
+        "        return Action('c')\n"
+        "    def hits(self):\n"
+        "        return len(HITS)\n"
+    )
+    p = tmp_path / "memo.py"
+    p.write_text(src)
+    f = make_factory(("bot", str(p)))
+    a1, a2 = f(1), f(2)
+    seen = []
+
+    def make(t):
+        b = a1 if t == 1 else a2
+        seen.append(b)
+        return b
+    two_table_duplicate(make, lambda t: Script("s", []), 50, seed=3)
+    assert a1.inner.hits() == 0 and a2.inner.hits() == 0
