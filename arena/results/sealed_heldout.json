@@ -1,0 +1,629 @@
+{
+ "variant": "Ante Up: heads-up hold'em, 30bb stacks, pot-limit, 0.5bb ante each",
+ "pairs_per_opponent": 4000,
+ "field": [
+  "exploiter",
+  "shark",
+  "trapper",
+  "switcher"
+ ],
+ "seed_from": {
+  "commitment": "d09679436f9c4cb07273121aac5603ecfd078fdd35014b0a201b55b17276dbec",
+  "freeze_head": "ad054588ae21f3b5d6d5e4e4057233600bfd3590f1c113fc8bb80822967cd5d2"
+ },
+ "secret": "64c115e92f4b19e52b3a040ec7373031c81b735937acbb654a2b430b7636f7b4",
+ "best_baseline": "TAG",
+ "submissions": [
+  {
+   "agent": "g2log-equity",
+   "gen": "g2log",
+   "family": "equity",
+   "arm": "log",
+   "sealed": 156.35,
+   "sealed_se": 5.18,
+   "per_opp": {
+    "exploiter": 144.3,
+    "shark": 159.1,
+    "trapper": 186.0,
+    "switcher": 136.1
+   },
+   "crashed": null,
+   "dev": 218.89,
+   "dev_se": 4.47,
+   "dev_pairs": 3000,
+   "tries": 5,
+   "passed_tries": 5,
+   "selection_allowance": 5.2,
+   "vs_best_baseline": 131.62,
+   "vs_best_se": 5.79,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 1.125
+  },
+  {
+   "agent": "g1-equity",
+   "gen": "g1",
+   "family": "equity",
+   "arm": "first",
+   "sealed": 155.0,
+   "sealed_se": 5.2,
+   "per_opp": {
+    "exploiter": 142.3,
+    "shark": 163.2,
+    "trapper": 186.6,
+    "switcher": 127.9
+   },
+   "crashed": null,
+   "dev": 210.94,
+   "dev_se": 4.62,
+   "dev_pairs": 3000,
+   "tries": 8,
+   "passed_tries": 8,
+   "selection_allowance": 6.58,
+   "vs_best_baseline": 130.27,
+   "vs_best_se": 5.8,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 0.982
+  },
+  {
+   "agent": "g2log-exploit",
+   "gen": "g2log",
+   "family": "exploit",
+   "arm": "log",
+   "sealed": 152.22,
+   "sealed_se": 5.27,
+   "per_opp": {
+    "exploiter": 111.4,
+    "shark": 161.3,
+    "trapper": 191.6,
+    "switcher": 144.6
+   },
+   "crashed": null,
+   "dev": 229.77,
+   "dev_se": 4.57,
+   "dev_pairs": 3000,
+   "tries": 7,
+   "passed_tries": 7,
+   "selection_allowance": 6.18,
+   "vs_best_baseline": 127.49,
+   "vs_best_se": 5.83,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 2.96
+  },
+  {
+   "agent": "g2log-montecarlo",
+   "gen": "g2log",
+   "family": "montecarlo",
+   "arm": "log",
+   "sealed": 142.96,
+   "sealed_se": 5.36,
+   "per_opp": {
+    "exploiter": 117.8,
+    "shark": 156.3,
+    "trapper": 166.9,
+    "switcher": 130.9
+   },
+   "crashed": null,
+   "dev": 233.81,
+   "dev_se": 4.71,
+   "dev_pairs": 3000,
+   "tries": 9,
+   "passed_tries": 9,
+   "selection_allowance": 6.99,
+   "vs_best_baseline": 118.24,
+   "vs_best_se": 5.97,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 1.936
+  },
+  {
+   "agent": "g2log-shortstack",
+   "gen": "g2log",
+   "family": "shortstack",
+   "arm": "log",
+   "sealed": 141.48,
+   "sealed_se": 5.22,
+   "per_opp": {
+    "exploiter": 127.1,
+    "shark": 156.9,
+    "trapper": 162.4,
+    "switcher": 119.4
+   },
+   "crashed": null,
+   "dev": 215.42,
+   "dev_se": 4.7,
+   "dev_pairs": 3000,
+   "tries": 8,
+   "passed_tries": 8,
+   "selection_allowance": 6.69,
+   "vs_best_baseline": 116.75,
+   "vs_best_se": 5.79,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 2.73
+  },
+  {
+   "agent": "g2fresh-montecarlo",
+   "gen": "g2fresh",
+   "family": "montecarlo",
+   "arm": "fresh",
+   "sealed": 137.34,
+   "sealed_se": 5.21,
+   "per_opp": {
+    "exploiter": 95.2,
+    "shark": 143.1,
+    "trapper": 183.9,
+    "switcher": 127.2
+   },
+   "crashed": null,
+   "dev": 189.2,
+   "dev_se": 4.51,
+   "dev_pairs": 3000,
+   "tries": 9,
+   "passed_tries": 9,
+   "selection_allowance": 6.69,
+   "vs_best_baseline": 112.61,
+   "vs_best_se": 5.76,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 1.154
+  },
+  {
+   "agent": "g2log-solver",
+   "gen": "g2log",
+   "family": "solver",
+   "arm": "log",
+   "sealed": 135.05,
+   "sealed_se": 5.75,
+   "per_opp": {
+    "exploiter": 137.2,
+    "shark": 191.4,
+    "trapper": 41.8,
+    "switcher": 169.8
+   },
+   "crashed": null,
+   "dev": 302.09,
+   "dev_se": 4.55,
+   "dev_pairs": 3000,
+   "tries": 6,
+   "passed_tries": 6,
+   "selection_allowance": 5.76,
+   "vs_best_baseline": 110.32,
+   "vs_best_se": 6.34,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 0.086
+  },
+  {
+   "agent": "g1-montecarlo",
+   "gen": "g1",
+   "family": "montecarlo",
+   "arm": "first",
+   "sealed": 126.46,
+   "sealed_se": 5.66,
+   "per_opp": {
+    "exploiter": 105.7,
+    "shark": 146.7,
+    "trapper": 140.9,
+    "switcher": 112.5
+   },
+   "crashed": null,
+   "dev": 214.7,
+   "dev_se": 5.9,
+   "dev_pairs": 2000,
+   "tries": 6,
+   "passed_tries": 6,
+   "selection_allowance": 7.47,
+   "vs_best_baseline": 101.74,
+   "vs_best_se": 6.25,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 2.303
+  },
+  {
+   "agent": "g2fresh-equity",
+   "gen": "g2fresh",
+   "family": "equity",
+   "arm": "fresh",
+   "sealed": 108.7,
+   "sealed_se": 5.21,
+   "per_opp": {
+    "exploiter": 76.5,
+    "shark": 119.5,
+    "trapper": 152.5,
+    "switcher": 86.3
+   },
+   "crashed": null,
+   "dev": 165.5,
+   "dev_se": 4.49,
+   "dev_pairs": 3000,
+   "tries": 9,
+   "passed_tries": 9,
+   "selection_allowance": 6.66,
+   "vs_best_baseline": 83.97,
+   "vs_best_se": 5.72,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 0.571
+  },
+  {
+   "agent": "g2fresh-shortstack",
+   "gen": "g2fresh",
+   "family": "shortstack",
+   "arm": "fresh",
+   "sealed": 101.44,
+   "sealed_se": 4.66,
+   "per_opp": {
+    "exploiter": 30.6,
+    "shark": 129.1,
+    "trapper": 166.1,
+    "switcher": 80.0
+   },
+   "crashed": null,
+   "dev": 157.89,
+   "dev_se": 4.94,
+   "dev_pairs": 2000,
+   "tries": 10,
+   "passed_tries": 10,
+   "selection_allowance": 7.6,
+   "vs_best_baseline": 76.72,
+   "vs_best_se": 5.28,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 0.18
+  },
+  {
+   "agent": "g2fresh-exploit",
+   "gen": "g2fresh",
+   "family": "exploit",
+   "arm": "fresh",
+   "sealed": 88.12,
+   "sealed_se": 4.56,
+   "per_opp": {
+    "exploiter": 96.8,
+    "shark": 78.6,
+    "trapper": 130.2,
+    "switcher": 46.8
+   },
+   "crashed": null,
+   "dev": 158.71,
+   "dev_se": 4.21,
+   "dev_pairs": 3000,
+   "tries": 9,
+   "passed_tries": 9,
+   "selection_allowance": 6.25,
+   "vs_best_baseline": 63.39,
+   "vs_best_se": 4.82,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 0.191
+  },
+  {
+   "agent": "g2fresh-solver",
+   "gen": "g2fresh",
+   "family": "solver",
+   "arm": "fresh",
+   "sealed": 80.21,
+   "sealed_se": 5.22,
+   "per_opp": {
+    "exploiter": 25.5,
+    "shark": 92.6,
+    "trapper": 129.3,
+    "switcher": 73.4
+   },
+   "crashed": null,
+   "dev": 122.53,
+   "dev_se": 4.27,
+   "dev_pairs": 3000,
+   "tries": 10,
+   "passed_tries": 10,
+   "selection_allowance": 6.57,
+   "vs_best_baseline": 55.49,
+   "vs_best_se": 5.62,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 0.092
+  },
+  {
+   "agent": "g1-shortstack",
+   "gen": "g1",
+   "family": "shortstack",
+   "arm": "first",
+   "sealed": 78.45,
+   "sealed_se": 4.44,
+   "per_opp": {
+    "exploiter": 9.0,
+    "shark": 90.7,
+    "trapper": 162.9,
+    "switcher": 51.2
+   },
+   "crashed": null,
+   "dev": 126.4,
+   "dev_se": 3.97,
+   "dev_pairs": 3000,
+   "tries": 11,
+   "passed_tries": 11,
+   "selection_allowance": 6.3,
+   "vs_best_baseline": 53.72,
+   "vs_best_se": 4.63,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 0.405
+  },
+  {
+   "agent": "g1-exploit",
+   "gen": "g1",
+   "family": "exploit",
+   "arm": "first",
+   "sealed": 75.23,
+   "sealed_se": 4.56,
+   "per_opp": {
+    "exploiter": 45.2,
+    "shark": 71.2,
+    "trapper": 127.5,
+    "switcher": 57.0
+   },
+   "crashed": null,
+   "dev": 144.8,
+   "dev_se": 4.13,
+   "dev_pairs": 3000,
+   "tries": 10,
+   "passed_tries": 10,
+   "selection_allowance": 6.35,
+   "vs_best_baseline": 50.51,
+   "vs_best_se": 4.89,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 0.199
+  },
+  {
+   "agent": "g1-solver",
+   "gen": "g1",
+   "family": "solver",
+   "arm": "first",
+   "sealed": 53.76,
+   "sealed_se": 4.59,
+   "per_opp": {
+    "exploiter": 29.3,
+    "shark": 54.1,
+    "trapper": 66.5,
+    "switcher": 65.2
+   },
+   "crashed": null,
+   "dev": 83.21,
+   "dev_se": 3.9,
+   "dev_pairs": 3000,
+   "tries": 9,
+   "passed_tries": 9,
+   "selection_allowance": 5.79,
+   "vs_best_baseline": 29.03,
+   "vs_best_se": 5.07,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 0.129
+  }
+ ],
+ "baselines": [
+  {
+   "name": "TAG",
+   "key": "tag",
+   "sealed": 24.73,
+   "sealed_se": 3.31,
+   "per_opp": {
+    "exploiter": 2.6,
+    "shark": 26.3,
+    "trapper": 51.9,
+    "switcher": 18.1
+   }
+  },
+  {
+   "name": "100bb solver",
+   "key": "solver",
+   "sealed": 17.72,
+   "sealed_se": 3.89,
+   "per_opp": {
+    "exploiter": 4.5,
+    "shark": 10.2,
+    "trapper": 41.8,
+    "switcher": 14.5
+   }
+  },
+  {
+   "name": "Pot-odds rule",
+   "key": "potodds",
+   "sealed": 14.61,
+   "sealed_se": 5.68,
+   "per_opp": {
+    "exploiter": -96.7,
+    "shark": 46.2,
+    "trapper": 91.6,
+    "switcher": 17.4
+   }
+  },
+  {
+   "name": "LAG",
+   "key": "lag",
+   "sealed": 5.54,
+   "sealed_se": 4.53,
+   "per_opp": {
+    "exploiter": -29.7,
+    "shark": 20.1,
+    "trapper": 24.3,
+    "switcher": 7.5
+   }
+  },
+  {
+   "name": "Nit",
+   "key": "nit",
+   "sealed": -0.58,
+   "sealed_se": 2.79,
+   "per_opp": {
+    "exploiter": -33.5,
+    "shark": 8.3,
+    "trapper": 38.5,
+    "switcher": -15.7
+   }
+  },
+  {
+   "name": "Maniac",
+   "key": "maniac",
+   "sealed": -31.56,
+   "sealed_se": 6.81,
+   "per_opp": {
+    "exploiter": -77.5,
+    "shark": -9.8,
+    "trapper": -57.0,
+    "switcher": 18.1
+   }
+  },
+  {
+   "name": "Calling station",
+   "key": "station",
+   "sealed": -100.85,
+   "sealed_se": 4.49,
+   "per_opp": {
+    "exploiter": -212.5,
+    "shark": -112.9,
+    "trapper": 22.1,
+    "switcher": -100.1
+   }
+  },
+  {
+   "name": "Random",
+   "key": "random",
+   "sealed": -141.96,
+   "sealed_se": 5.05,
+   "per_opp": {
+    "exploiter": -140.7,
+    "shark": -217.0,
+    "trapper": -82.2,
+    "switcher": -128.0
+   }
+  }
+ ],
+ "top_pairs": [
+  {
+   "a": "g2log-equity",
+   "b": "g1-equity",
+   "diff": 1.35,
+   "se": 3.21,
+   "p": 0.6734
+  },
+  {
+   "a": "g2log-equity",
+   "b": "g2log-exploit",
+   "diff": 4.14,
+   "se": 4.05,
+   "p": 0.3073
+  },
+  {
+   "a": "g2log-equity",
+   "b": "g2log-montecarlo",
+   "diff": 13.39,
+   "se": 4.1,
+   "p": 0.0011
+  },
+  {
+   "a": "g2log-equity",
+   "b": "g2log-shortstack",
+   "diff": 14.87,
+   "se": 4.26,
+   "p": 0.0005
+  },
+  {
+   "a": "g2log-equity",
+   "b": "g2fresh-montecarlo",
+   "diff": 19.01,
+   "se": 3.94,
+   "p": 0.0
+  },
+  {
+   "a": "g1-equity",
+   "b": "g2log-exploit",
+   "diff": 2.78,
+   "se": 3.98,
+   "p": 0.4844
+  },
+  {
+   "a": "g1-equity",
+   "b": "g2log-montecarlo",
+   "diff": 12.03,
+   "se": 4.06,
+   "p": 0.003
+  },
+  {
+   "a": "g1-equity",
+   "b": "g2log-shortstack",
+   "diff": 13.52,
+   "se": 4.33,
+   "p": 0.0018
+  },
+  {
+   "a": "g1-equity",
+   "b": "g2fresh-montecarlo",
+   "diff": 17.66,
+   "se": 4.04,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-exploit",
+   "b": "g2log-montecarlo",
+   "diff": 9.25,
+   "se": 3.48,
+   "p": 0.0079
+  },
+  {
+   "a": "g2log-exploit",
+   "b": "g2log-shortstack",
+   "diff": 10.73,
+   "se": 3.88,
+   "p": 0.0057
+  },
+  {
+   "a": "g2log-exploit",
+   "b": "g2fresh-montecarlo",
+   "diff": 14.87,
+   "se": 3.55,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-montecarlo",
+   "b": "g2log-shortstack",
+   "diff": 1.48,
+   "se": 3.88,
+   "p": 0.7024
+  },
+  {
+   "a": "g2log-montecarlo",
+   "b": "g2fresh-montecarlo",
+   "diff": 5.62,
+   "se": 3.63,
+   "p": 0.1216
+  },
+  {
+   "a": "g2log-shortstack",
+   "b": "g2fresh-montecarlo",
+   "diff": 4.14,
+   "se": 3.74,
+   "p": 0.2684
+  }
+ ],
+ "secs": 207.3
+}

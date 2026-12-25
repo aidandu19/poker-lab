@@ -1,0 +1,12 @@
+nit SB ev/hand 1.67 bb time 37s
+tag SB ev/hand 2.00 bb time 48s
+lag SB ev/hand 2.50 bb time 49s
+station SB ev/hand 4.24 bb time 111s
+maniac SB ev/hand 3.08 bb time 38s
+potodds SB ev/hand 3.73 bb time 37s
+random done
+solverfit SB ev 1.55
+
+real	9m47.481s
+user	8m28.643s
+sys	1m18.504s
