@@ -50,6 +50,15 @@ table.t th{font-weight:600;color:var(--mute)}
 .two p{margin:.4em 0 0;max-width:var(--measure)}
 .note{font-size:14px;color:var(--mute)}
 .pending{color:var(--mute);font-style:italic}
+.felt{background:#0f5b3a;border-radius:20px;position:relative;height:clamp(300px,36vw,420px);margin-top:18px}
+.felt svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ctrls button{appearance:none;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font:500 15px var(--sans);cursor:pointer}
+.hlog{margin-top:10px;font-size:15px;min-height:48px}
+.felt .deal{animation:deal .4s cubic-bezier(.23,1,.32,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes deal{from{opacity:0;transform:translateY(-12px) scale(.9)}to{opacity:1;transform:none}}
+.final-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.final-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.lane{grid-template-columns:1fr}.lane svg{height:76px}.tape li{grid-template-columns:38px 1fr}.tape li .h{grid-column:2}.tape li>span:last-child{grid-column:1/-1}}
 </style>
 </head>
@@ -76,6 +85,23 @@ table.t th{font-weight:600;color:var(--mute)}
   <h2 id="exp-title">Does reading the log make the next agent better?</h2>
   <p class="hs-lede">A second generation of agents got the same brief. Half also got the first generation's build log: every hypothesis, score and note. The other half started fresh. Paired by strategy family, scored on the same sealed decks.</p>
   <div id="exp"></div>
+</section>
+
+<section class="hs-band" id="final-sec" hidden>
+  <h2 id="final-title">The final table</h2>
+  <p class="hs-lede">Every score above is against fixed bots. Here the top agent-built bots play each other, which no agent could practise against. Duplicate, two tables, decks from the same sealed secret.</p>
+  <div class="final-grid">
+    <div>
+      <div class="felt"><svg id="felt" role="img" aria-label="Replay of the biggest pots in the final match"></svg></div>
+      <div class="ctrls"><button id="fplay" type="button">Play</button><button id="fstep" type="button">Step</button><button id="fnext" type="button">Next big pot</button></div>
+      <div class="hlog" id="hlog" aria-live="polite"></div>
+    </div>
+    <div>
+      <h3 id="cum-title">Chip count over the final match</h3>
+      <svg id="cum" viewBox="0 0 400 180" style="width:100%;height:auto;display:block;margin-top:8px" role="img"></svg>
+      <div class="hs-scroll"><table class="t" id="rr"></table></div>
+    </div>
+  </div>
 </section>
 
 <section class="hs-band">
@@ -140,7 +166,7 @@ function init() {
     $("#reveal").hidden = false;
     $("#reveal").onclick = () => { revealed = true; $("#reveal").hidden = true; draw(true); story(); };
   }
-  story(); draw(false); table(); exp(); tape();
+  story(); draw(false); table(); exp(); tape(); finalTable();
 }
 
 function worked() {
@@ -215,6 +241,61 @@ function draw(animate) {
       $("#tip").innerHTML = `<b>${a.id}, try ${t.n}: ${fmt(t.score, 1)} ± ${(1.96 * t.se).toFixed(1)} bb/100</b> (${t.pairs} pairs, log entry ${t.seq}, hash ${t.hash})<br>${esc(t.hyp)}`;
     }
   };
+}
+
+
+const SUIT = {s: "♠", h: "♥", d: "♦", c: "♣"};
+function finalTable() {
+  fetch("data/final_table.json").then(r => r.ok ? r.json() : null).then(F => {
+    if (!F) return;
+    $("#final-sec").hidden = false;
+    const f = F.final, sig = Math.abs(f.bb100) > 1.96 * f.se;
+    const lead = f.bb100 >= 0 ? f.a : f.b, trail = f.bb100 >= 0 ? f.b : f.a;
+    $("#final-title").textContent = sig ? `The final: ${lead} beat ${trail} by ${Math.abs(f.bb100).toFixed(0)} bb/100` : `The final: ${f.a} and ${f.b} could not be separated`;
+    // chip count
+    const c = f.cum, mx = Math.max(...c.map(Math.abs), 1), W = 400, H = 180, y = v => H / 2 - v / mx * (H / 2 - 14);
+    $("#cum").innerHTML = `<line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="var(--rule)"/><polyline fill="none" stroke="var(--field)" stroke-width="2.5" points="${c.map((v, i) => (i / (c.length - 1) * W).toFixed(1) + "," + y(v).toFixed(1)).join(" ")}"/><text x="4" y="14" font-size="13" fill="var(--mute)">${f.a} ahead</text><text x="4" y="${H - 4}" font-size="13" fill="var(--mute)">${f.b} ahead</text><text x="${W - 4}" y="${y(c[c.length - 1]) - 6}" font-size="13" text-anchor="end" fill="var(--ink)">${fmt(c[c.length - 1], 0)} bb</text>`;
+    $("#cum").setAttribute("aria-label", `${f.a} finished ${fmt(c[c.length - 1], 0)} big blinds against ${f.b} over ${F.pairs * 2} hands`);
+    $("#cum-title").textContent = `${f.a} vs ${f.b}: ${fmt(f.bb100, 1)} ± ${(1.96 * f.se).toFixed(1)} bb/100 over ${(F.pairs * 2).toLocaleString()} hands`;
+    $("#rr").innerHTML = `<tr><th>Bot</th><th>Average vs the other finalists</th></tr>` + F.table.map(r => `<tr><td>${r.agent}</td><td>${fmt(r.avg_bb100, 1)}</td></tr>`).join("");
+    replay(f.hands);
+  });
+}
+function replay(H) {
+  H = H.slice().sort((a, b) => Math.abs(b.payoff[0]) - Math.abs(a.payoff[0]));
+  let hi = 0, st = 0, timer = null;
+  const svg = $("#felt");
+  const card = (c, x, y, w, cls) => { const h = w * 1.4, red = c && (c[1] === "h" || c[1] === "d"), col = red ? "#d7263d" : "#15201b";
+    if (!c) return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w * .13}" fill="none" stroke="#fff" stroke-opacity=".2" stroke-dasharray="4 4"/>`;
+    return `<g class="${cls || ""}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w * .13}" fill="#fbfaf6"/><text x="${x + w * .12}" y="${y + w * .42}" font-size="${w * .38}" font-weight="700" fill="${col}">${c[0] === "T" ? "10" : c[0]}</text><text x="${x + w * .5}" y="${y + h * .8}" font-size="${w * .6}" text-anchor="middle" fill="${col}">${SUIT[c[1]]}</text></g>`; };
+  const verb = a => a.kind === "bet" || a.kind === "raise" ? `${a.kind === "bet" ? "bets" : "raises to"} ${(a.amount / 100).toFixed(1)}bb${a.allin ? ", all in" : ""}` : a.kind === "call" ? "calls" : a.kind === "check" ? "checks" : a.kind === "fold" ? "folds" : a.kind;
+  const draw = () => {
+    const h = H[hi]; if (!h) return;
+    const acts = h.actions.filter(a => a.kind !== "ante"), upto = acts.slice(0, st + 1), done = st >= acts.length - 1;
+    let board = [], pot = 0, last = null;
+    upto.forEach(a => { if (a.kind === "deal") board = a.board; else if (a.kind !== "post") last = a; if (a.pot != null) pot = a.pot; });
+    const W = svg.clientWidth || 600, Ht = svg.clientHeight || 360, cw = Math.max(34, Math.min(52, W * .075)), cx = W / 2, cy = Ht / 2;
+    let g = `<ellipse cx="${cx}" cy="${cy}" rx="${W * .46}" ry="${Ht * .42}" fill="#136148" stroke="#e7d8b0" stroke-opacity=".25" stroke-width="2"/>`;
+    const bx = cx - (cw * 5 + 16) / 2;
+    for (let i = 0; i < 5; i++) g += card(board[i], bx + i * (cw + 4), cy - cw * .7, cw, i < board.length ? "deal" : "");
+    g += `<text x="${cx}" y="${cy + cw * .95}" text-anchor="middle" fill="#fff" font-size="17" font-weight="650">Pot ${(pot / 100).toFixed(1)} bb</text>`;
+    [0, 1].forEach(seat => {
+      const top = seat === 1, y0 = top ? 14 : Ht - cw * 1.4 - 14, x0 = cx - cw - 3;
+      const show = done ? (h.showdown || h.winner === seat || true) : true;
+      h.holes[seat].forEach((c, i) => g += card(c, x0 + i * (cw + 6), y0, cw, st < 2 ? "deal" : ""));
+      const win = done && h.winner === seat, act = last && last.seat === seat && !done;
+      g += `<text x="${x0 + 2 * cw + 22}" y="${y0 + cw * .55}" fill="#fff" font-size="16" font-weight="700">${h.players[seat]}${seat === 0 ? " (button)" : ""}</text>`;
+      if (act) g += `<text x="${x0 + 2 * cw + 22}" y="${y0 + cw * .55 + 22}" fill="#ffd166" font-size="15" font-weight="650">${verb(last)}</text>`;
+      if (win) g += `<text x="${x0 + 2 * cw + 22}" y="${y0 + cw * .55 + 22}" fill="#ffd166" font-size="15" font-weight="700">wins ${(Math.abs(h.payoff[seat]) / 100).toFixed(1)} bb</text>`;
+    });
+    svg.innerHTML = g;
+    $("#hlog").innerHTML = `<b>Big pot ${hi + 1} of ${H.length}</b>. ` + (done ? (h.winner < 0 ? "Split pot." : `${h.players[h.winner]} wins ${(Math.abs(h.payoff[h.winner]) / 100).toFixed(1)} bb${h.showdown && h.hand_names[0] ? ` (${h.hand_names[0]} vs ${h.hand_names[1]})` : h.showdown ? " at showdown" : " without a showdown"}.`) : last ? `${h.players[last.seat]} ${verb(last)}.` : "Antes and blinds in.") + ` Both players' cards are shown for the replay; the bots only saw their own.`;
+  };
+  const adv = () => { if (st < H[hi].actions.length - 2) st++; else { hi = (hi + 1) % H.length; st = 0; } draw(); };
+  $("#fplay").onclick = () => { if (timer) { clearInterval(timer); timer = null; $("#fplay").textContent = "Play"; } else { timer = setInterval(adv, 1100); $("#fplay").textContent = "Pause"; } };
+  $("#fstep").onclick = () => { clearInterval(timer); timer = null; $("#fplay").textContent = "Play"; adv(); };
+  $("#fnext").onclick = () => { hi = (hi + 1) % H.length; st = 0; draw(); };
+  new ResizeObserver(draw).observe(svg); draw();
 }
 
 function esc(s) { return (s || "").replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c])); }
