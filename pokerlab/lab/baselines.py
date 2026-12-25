@@ -58,6 +58,8 @@ class PotOddsBot(StyleAgent):
 
 
 def make_baseline(name: str, seed: int = 0):
+    if name in HELDOUT:
+        return make_heldout(name, seed)
     if name == "random":
         return RandomBot(seed)
     if name == "potodds":
@@ -66,3 +68,47 @@ def make_baseline(name: str, seed: int = 0):
         from ..agents.cfr_agent import CFRAgent
         return CFRAgent(name="100bb solver", seed=seed)
     return StyleAgent(STYLES[name], seed=seed)
+
+
+# ---- held-out opponents --------------------------------------------------
+# Added after generation 2 froze and before any sealed score existed (see the
+# build log). No agent backtested against these, so a bot that memorised the
+# eight-bot field cannot have memorised them. The regime switcher is the
+# poker version of a market that changes character mid-track-record.
+HELDOUT = ["exploiter", "shark", "trapper", "switcher"]
+LABELS.update({"exploiter": "Exploiter (adaptive)", "shark": "Shark", "trapper": "Trapper",
+               "switcher": "Regime switcher"})
+
+
+class SwitchBot:
+    """Plays like LAG, then like Nit, swapping every 150 hands."""
+
+    def __init__(self, seed=0):
+        self.name = "Regime switcher"
+        self.a = StyleAgent(STYLES["lag"], seed=seed)
+        self.b = StyleAgent(STYLES["nit"], seed=seed + 7)
+        self.hands = 0
+
+    def act(self, v):
+        return (self.a if (self.hands // 150) % 2 == 0 else self.b).act(v)
+
+    def hand_over(self, rec, seat):
+        self.hands += 1
+
+
+def make_heldout(name: str, seed: int = 0):
+    from ..agents.styles import variant
+    if name == "exploiter":
+        from ..agents.exploit import ExploitAgent
+        return ExploitAgent(seed=seed)
+    if name == "shark":
+        return StyleAgent(variant("tag", "Shark", open_pct=0.62, threebet_pct=0.16, defend_pct=0.6,
+                                  bluff=0.32, cbet=0.75, bet_frac=1.0, respect=0.02,
+                                  call_margin=0.02), seed=seed)
+    if name == "trapper":
+        return StyleAgent(variant("nit", "Trapper", value_thr=0.85, cbet=0.1, bluff=0.02,
+                                  raise_thr=0.72, call_margin=0.0, defend_pct=0.55,
+                                  respect=0.0), seed=seed)
+    if name == "switcher":
+        return SwitchBot(seed)
+    raise KeyError(name)

@@ -15,7 +15,7 @@ import sys
 import time
 from pathlib import Path
 
-from .baselines import FIELD, LABELS
+from .baselines import FIELD, HELDOUT, LABELS
 from .gate import check_file
 from .ledger import Ledger
 from .sandbox import GateError, file_sha
@@ -167,10 +167,11 @@ def cmd_judge(a):
     seed = scoring_seed(secret, last_freeze["hash"])
     subs = {e["actor"]: e for e in L.of("submit")}
     specs = {k: ("bot", str(ROOT / e["payload"]["path"].removeprefix("arena/"))) for k, e in subs.items()}
+    field = HELDOUT if a.field == "heldout" else FIELD
     specs.update({f"base:{b}": ("base", b) for b in FIELD})
     rules = VARIANTS[a.variant]
     t = time.time()
-    res = gauntlet_many(specs, rules, a.pairs, seed, workers=a.workers)
+    res = gauntlet_many(specs, rules, a.pairs, seed, field=field, workers=a.workers)
     scores = {k: field_score(v) for k, v in res.items()}
     base_keys = [k for k in scores if k.startswith("base:") and scores[k]["score"] is not None]
     best_base = max(base_keys, key=lambda k: scores[k]["score"])
@@ -224,7 +225,7 @@ def cmd_judge(a):
             d = paired_diff(res[x], res[y])
             h2h.append({"a": x, "b": y, "diff": round(d["diff"], 2), "se": round(d["se"], 2),
                         "p": round(p_two_sided(d["diff"] / d["se"]), 4)})
-    out = {"variant": rules.describe(), "pairs_per_opponent": a.pairs, "seed_from": {
+    out = {"variant": rules.describe(), "pairs_per_opponent": a.pairs, "field": field, "seed_from": {
         "commitment": commits[0]["payload"]["commitment"], "freeze_head": last_freeze["hash"]},
         "secret": secret, "best_baseline": LABELS[best_base[5:]],
         "submissions": rows, "baselines": baselines, "top_pairs": h2h,
@@ -327,6 +328,7 @@ def main(argv=None):
     j.add_argument("--workers", type=int, default=4)
     j.add_argument("--name", default="sealed")
     j.add_argument("--h2h", type=int, default=6)
+    j.add_argument("--field", default="main", choices=["main", "heldout"])
     j.set_defaults(f=cmd_judge)
     n = s.add_parser("note")
     n.add_argument("--kind", required=True)
