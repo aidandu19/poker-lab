@@ -1,0 +1,808 @@
+{
+ "variant": "Ante Up: heads-up hold'em, 30bb stacks, pot-limit, 0.5bb ante each",
+ "pairs_per_opponent": 8000,
+ "field": [
+  "random",
+  "station",
+  "maniac",
+  "nit",
+  "tag",
+  "lag",
+  "potodds",
+  "solver"
+ ],
+ "seed_from": {
+  "commitment": "d09679436f9c4cb07273121aac5603ecfd078fdd35014b0a201b55b17276dbec",
+  "freeze_head": "ad054588ae21f3b5d6d5e4e4057233600bfd3590f1c113fc8bb80822967cd5d2"
+ },
+ "secret": "64c115e92f4b19e52b3a040ec7373031c81b735937acbb654a2b430b7636f7b4",
+ "best_baseline": "Pot-odds rule",
+ "submissions": [
+  {
+   "agent": "g2log-solver",
+   "gen": "g2log",
+   "family": "solver",
+   "arm": "log",
+   "sealed": 308.92,
+   "sealed_se": 2.79,
+   "per_opp": {
+    "random": 677.9,
+    "station": 400.9,
+    "maniac": 342.9,
+    "nit": 150.9,
+    "tag": 197.3,
+    "lag": 251.1,
+    "potodds": 352.3,
+    "solver": 97.9
+   },
+   "crashed": null,
+   "dev": 302.09,
+   "dev_se": 4.55,
+   "dev_pairs": 3000,
+   "tries": 6,
+   "passed_tries": 6,
+   "selection_allowance": 5.76,
+   "vs_best_baseline": 219.19,
+   "vs_best_se": 4.06,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 0.125
+  },
+  {
+   "agent": "g2log-montecarlo",
+   "gen": "g2log",
+   "family": "montecarlo",
+   "arm": "log",
+   "sealed": 240.03,
+   "sealed_se": 2.88,
+   "per_opp": {
+    "random": 613.5,
+    "station": 361.3,
+    "maniac": 148.6,
+    "nit": 121.5,
+    "tag": 131.0,
+    "lag": 148.4,
+    "potodds": 298.4,
+    "solver": 97.5
+   },
+   "crashed": null,
+   "dev": 233.81,
+   "dev_se": 4.71,
+   "dev_pairs": 3000,
+   "tries": 9,
+   "passed_tries": 9,
+   "selection_allowance": 6.99,
+   "vs_best_baseline": 148.16,
+   "vs_best_se": 3.61,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 2.593
+  },
+  {
+   "agent": "g2log-exploit",
+   "gen": "g2log",
+   "family": "exploit",
+   "arm": "log",
+   "sealed": 235.23,
+   "sealed_se": 2.8,
+   "per_opp": {
+    "random": 556.2,
+    "station": 372.0,
+    "maniac": 175.1,
+    "nit": 134.5,
+    "tag": 114.8,
+    "lag": 141.1,
+    "potodds": 288.5,
+    "solver": 99.7
+   },
+   "crashed": null,
+   "dev": 229.77,
+   "dev_se": 4.57,
+   "dev_pairs": 3000,
+   "tries": 7,
+   "passed_tries": 7,
+   "selection_allowance": 6.18,
+   "vs_best_baseline": 144.09,
+   "vs_best_se": 3.53,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 3.31
+  },
+  {
+   "agent": "g2log-equity",
+   "gen": "g2log",
+   "family": "equity",
+   "arm": "log",
+   "sealed": 226.52,
+   "sealed_se": 2.76,
+   "per_opp": {
+    "random": 557.1,
+    "station": 360.0,
+    "maniac": 159.3,
+    "nit": 121.3,
+    "tag": 111.4,
+    "lag": 155.3,
+    "potodds": 268.2,
+    "solver": 79.6
+   },
+   "crashed": null,
+   "dev": 218.89,
+   "dev_se": 4.47,
+   "dev_pairs": 3000,
+   "tries": 5,
+   "passed_tries": 5,
+   "selection_allowance": 5.2,
+   "vs_best_baseline": 137.02,
+   "vs_best_se": 3.73,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 2.816
+  },
+  {
+   "agent": "g1-montecarlo",
+   "gen": "g1",
+   "family": "montecarlo",
+   "arm": "first",
+   "sealed": 226.21,
+   "sealed_se": 2.95,
+   "per_opp": {
+    "random": 585.0,
+    "station": 364.7,
+    "maniac": 146.5,
+    "nit": 119.3,
+    "tag": 110.0,
+    "lag": 132.8,
+    "potodds": 251.8,
+    "solver": 99.5
+   },
+   "crashed": null,
+   "dev": 214.7,
+   "dev_se": 5.9,
+   "dev_pairs": 2000,
+   "tries": 6,
+   "passed_tries": 6,
+   "selection_allowance": 7.47,
+   "vs_best_baseline": 139.02,
+   "vs_best_se": 3.65,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 4.273
+  },
+  {
+   "agent": "g2log-shortstack",
+   "gen": "g2log",
+   "family": "shortstack",
+   "arm": "log",
+   "sealed": 219.52,
+   "sealed_se": 2.9,
+   "per_opp": {
+    "random": 577.7,
+    "station": 355.8,
+    "maniac": 105.9,
+    "nit": 111.1,
+    "tag": 123.6,
+    "lag": 141.2,
+    "potodds": 266.8,
+    "solver": 74.1
+   },
+   "crashed": null,
+   "dev": 215.42,
+   "dev_se": 4.7,
+   "dev_pairs": 3000,
+   "tries": 8,
+   "passed_tries": 8,
+   "selection_allowance": 6.69,
+   "vs_best_baseline": 129.22,
+   "vs_best_se": 3.69,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 3.125
+  },
+  {
+   "agent": "g1-equity",
+   "gen": "g1",
+   "family": "equity",
+   "arm": "first",
+   "sealed": 215.33,
+   "sealed_se": 2.78,
+   "per_opp": {
+    "random": 486.4,
+    "station": 353.8,
+    "maniac": 141.5,
+    "nit": 122.8,
+    "tag": 114.1,
+    "lag": 149.2,
+    "potodds": 275.2,
+    "solver": 79.6
+   },
+   "crashed": null,
+   "dev": 210.94,
+   "dev_se": 4.62,
+   "dev_pairs": 3000,
+   "tries": 8,
+   "passed_tries": 8,
+   "selection_allowance": 6.58,
+   "vs_best_baseline": 123.24,
+   "vs_best_se": 3.62,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 1.468
+  },
+  {
+   "agent": "g2fresh-montecarlo",
+   "gen": "g2fresh",
+   "family": "montecarlo",
+   "arm": "fresh",
+   "sealed": 199.34,
+   "sealed_se": 2.74,
+   "per_opp": {
+    "random": 462.7,
+    "station": 335.5,
+    "maniac": 135.9,
+    "nit": 118.1,
+    "tag": 97.2,
+    "lag": 127.1,
+    "potodds": 237.8,
+    "solver": 80.5
+   },
+   "crashed": null,
+   "dev": 189.2,
+   "dev_se": 4.51,
+   "dev_pairs": 3000,
+   "tries": 9,
+   "passed_tries": 9,
+   "selection_allowance": 6.69,
+   "vs_best_baseline": 110.32,
+   "vs_best_se": 3.42,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 1.491
+  },
+  {
+   "agent": "g2fresh-equity",
+   "gen": "g2fresh",
+   "family": "equity",
+   "arm": "fresh",
+   "sealed": 177.66,
+   "sealed_se": 2.8,
+   "per_opp": {
+    "random": 462.7,
+    "station": 346.1,
+    "maniac": 115.2,
+    "nit": 95.6,
+    "tag": 78.9,
+    "lag": 91.8,
+    "potodds": 191.7,
+    "solver": 39.3
+   },
+   "crashed": null,
+   "dev": 165.5,
+   "dev_se": 4.49,
+   "dev_pairs": 3000,
+   "tries": 9,
+   "passed_tries": 9,
+   "selection_allowance": 6.66,
+   "vs_best_baseline": 92.11,
+   "vs_best_se": 3.62,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 0.784
+  },
+  {
+   "agent": "g2fresh-exploit",
+   "gen": "g2fresh",
+   "family": "exploit",
+   "arm": "fresh",
+   "sealed": 163.66,
+   "sealed_se": 2.63,
+   "per_opp": {
+    "random": 576.7,
+    "station": 335.8,
+    "maniac": 62.4,
+    "nit": 54.4,
+    "tag": 24.3,
+    "lag": 31.5,
+    "potodds": 207.9,
+    "solver": 16.4
+   },
+   "crashed": null,
+   "dev": 158.71,
+   "dev_se": 4.21,
+   "dev_pairs": 3000,
+   "tries": 9,
+   "passed_tries": 9,
+   "selection_allowance": 6.25,
+   "vs_best_baseline": 73.81,
+   "vs_best_se": 3.86,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 0.278
+  },
+  {
+   "agent": "g2fresh-shortstack",
+   "gen": "g2fresh",
+   "family": "shortstack",
+   "arm": "fresh",
+   "sealed": 158.37,
+   "sealed_se": 2.45,
+   "per_opp": {
+    "random": 342.8,
+    "station": 318.3,
+    "maniac": 108.3,
+    "nit": 96.0,
+    "tag": 83.6,
+    "lag": 93.5,
+    "potodds": 206.7,
+    "solver": 17.8
+   },
+   "crashed": null,
+   "dev": 157.89,
+   "dev_se": 4.94,
+   "dev_pairs": 2000,
+   "tries": 10,
+   "passed_tries": 10,
+   "selection_allowance": 7.6,
+   "vs_best_baseline": 67.93,
+   "vs_best_se": 3.23,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 0.288
+  },
+  {
+   "agent": "g1-exploit",
+   "gen": "g1",
+   "family": "exploit",
+   "arm": "first",
+   "sealed": 154.59,
+   "sealed_se": 2.54,
+   "per_opp": {
+    "random": 471.6,
+    "station": 327.2,
+    "maniac": 87.3,
+    "nit": 67.5,
+    "tag": 20.6,
+    "lag": 37.4,
+    "potodds": 196.0,
+    "solver": 29.0
+   },
+   "crashed": null,
+   "dev": 144.8,
+   "dev_se": 4.13,
+   "dev_pairs": 3000,
+   "tries": 10,
+   "passed_tries": 10,
+   "selection_allowance": 6.35,
+   "vs_best_baseline": 65.13,
+   "vs_best_se": 3.61,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 0.317
+  },
+  {
+   "agent": "g2fresh-solver",
+   "gen": "g2fresh",
+   "family": "solver",
+   "arm": "fresh",
+   "sealed": 128.57,
+   "sealed_se": 2.64,
+   "per_opp": {
+    "random": 245.3,
+    "station": 303.7,
+    "maniac": 83.0,
+    "nit": 80.6,
+    "tag": 55.3,
+    "lag": 57.0,
+    "potodds": 192.2,
+    "solver": 11.5
+   },
+   "crashed": null,
+   "dev": 122.53,
+   "dev_se": 4.27,
+   "dev_pairs": 3000,
+   "tries": 10,
+   "passed_tries": 10,
+   "selection_allowance": 6.57,
+   "vs_best_baseline": 35.94,
+   "vs_best_se": 3.31,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 0.127
+  },
+  {
+   "agent": "g1-shortstack",
+   "gen": "g1",
+   "family": "shortstack",
+   "arm": "first",
+   "sealed": 125.26,
+   "sealed_se": 2.44,
+   "per_opp": {
+    "random": 285.1,
+    "station": 318.8,
+    "maniac": 70.7,
+    "nit": 71.5,
+    "tag": 39.8,
+    "lag": 26.3,
+    "potodds": 169.2,
+    "solver": 20.7
+   },
+   "crashed": null,
+   "dev": 126.4,
+   "dev_se": 3.97,
+   "dev_pairs": 3000,
+   "tries": 11,
+   "passed_tries": 11,
+   "selection_allowance": 6.3,
+   "vs_best_baseline": 35.45,
+   "vs_best_se": 3.61,
+   "p_holm": 0.0,
+   "errors": 0,
+   "timeouts": 230,
+   "ms_per_decision": 0.587
+  },
+  {
+   "agent": "g1-solver",
+   "gen": "g1",
+   "family": "solver",
+   "arm": "first",
+   "sealed": 82.9,
+   "sealed_se": 2.4,
+   "per_opp": {
+    "random": 215.4,
+    "station": 142.2,
+    "maniac": 80.3,
+    "nit": 37.5,
+    "tag": 27.3,
+    "lag": 49.3,
+    "potodds": 89.3,
+    "solver": 21.9
+   },
+   "crashed": null,
+   "dev": 83.21,
+   "dev_se": 3.9,
+   "dev_pairs": 3000,
+   "tries": 9,
+   "passed_tries": 9,
+   "selection_allowance": 5.79,
+   "vs_best_baseline": -1.55,
+   "vs_best_se": 3.41,
+   "p_holm": 0.6488,
+   "errors": 0,
+   "timeouts": 0,
+   "ms_per_decision": 0.158
+  }
+ ],
+ "baselines": [
+  {
+   "name": "Pot-odds rule",
+   "key": "potodds",
+   "sealed": 83.54,
+   "sealed_se": 2.97,
+   "per_opp": {
+    "random": 330.2,
+    "station": 133.5,
+    "maniac": 114.9,
+    "nit": -14.6,
+    "tag": -22.6,
+    "lag": 27.9,
+    "solver": 15.5
+   }
+  },
+  {
+   "name": "LAG",
+   "key": "lag",
+   "sealed": 57.52,
+   "sealed_se": 2.81,
+   "per_opp": {
+    "random": 242.7,
+    "station": 130.0,
+    "maniac": 49.8,
+    "nit": 10.6,
+    "tag": -25.2,
+    "potodds": -8.1,
+    "solver": 2.8
+   }
+  },
+  {
+   "name": "TAG",
+   "key": "tag",
+   "sealed": 53.9,
+   "sealed_se": 2.55,
+   "per_opp": {
+    "random": 151.6,
+    "station": 154.7,
+    "maniac": 44.7,
+    "nit": 4.1,
+    "lag": 20.8,
+    "potodds": 19.4,
+    "solver": -18.2
+   }
+  },
+  {
+   "name": "Maniac",
+   "key": "maniac",
+   "sealed": 27.24,
+   "sealed_se": 3.37,
+   "per_opp": {
+    "random": 378.0,
+    "station": -27.2,
+    "nit": 16.5,
+    "tag": -47.4,
+    "lag": -51.8,
+    "potodds": -100.1,
+    "solver": 22.6
+   }
+  },
+  {
+   "name": "100bb solver",
+   "key": "solver",
+   "sealed": 19.77,
+   "sealed_se": 2.35,
+   "per_opp": {
+    "random": 92.6,
+    "station": 64.4,
+    "maniac": -35.9,
+    "nit": 30.5,
+    "tag": 7.9,
+    "lag": -12.3,
+    "potodds": -8.7
+   }
+  },
+  {
+   "name": "Nit",
+   "key": "nit",
+   "sealed": 13.71,
+   "sealed_se": 2.03,
+   "per_opp": {
+    "random": 60.2,
+    "station": 106.5,
+    "maniac": -21.4,
+    "tag": -9.9,
+    "lag": -20.3,
+    "potodds": 15.0,
+    "solver": -34.2
+   }
+  },
+  {
+   "name": "Calling station",
+   "key": "station",
+   "sealed": -52.21,
+   "sealed_se": 2.31,
+   "per_opp": {
+    "random": 181.8,
+    "maniac": 26.4,
+    "nit": -96.4,
+    "tag": -148.2,
+    "lag": -133.6,
+    "potodds": -125.8,
+    "solver": -69.6
+   }
+  },
+  {
+   "name": "Random",
+   "key": "random",
+   "sealed": -204.44,
+   "sealed_se": 2.94,
+   "per_opp": {
+    "station": -179.4,
+    "maniac": -382.0,
+    "nit": -57.4,
+    "tag": -140.9,
+    "lag": -245.6,
+    "potodds": -338.0,
+    "solver": -87.7
+   }
+  }
+ ],
+ "top_pairs": [
+  {
+   "a": "g2log-solver",
+   "b": "g2log-montecarlo",
+   "diff": 68.89,
+   "se": 3.54,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-solver",
+   "b": "g2log-exploit",
+   "diff": 73.69,
+   "se": 3.46,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-solver",
+   "b": "g2log-equity",
+   "diff": 82.41,
+   "se": 3.35,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-solver",
+   "b": "g1-montecarlo",
+   "diff": 82.71,
+   "se": 3.59,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-solver",
+   "b": "g2log-shortstack",
+   "diff": 89.4,
+   "se": 3.58,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-solver",
+   "b": "g1-equity",
+   "diff": 93.6,
+   "se": 3.41,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-solver",
+   "b": "g2fresh-montecarlo",
+   "diff": 109.58,
+   "se": 3.42,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-montecarlo",
+   "b": "g2log-exploit",
+   "diff": 4.8,
+   "se": 2.84,
+   "p": 0.0914
+  },
+  {
+   "a": "g2log-montecarlo",
+   "b": "g2log-equity",
+   "diff": 13.51,
+   "se": 3.02,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-montecarlo",
+   "b": "g1-montecarlo",
+   "diff": 13.82,
+   "se": 2.95,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-montecarlo",
+   "b": "g2log-shortstack",
+   "diff": 20.51,
+   "se": 2.98,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-montecarlo",
+   "b": "g1-equity",
+   "diff": 24.7,
+   "se": 2.89,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-montecarlo",
+   "b": "g2fresh-montecarlo",
+   "diff": 40.69,
+   "se": 2.93,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-exploit",
+   "b": "g2log-equity",
+   "diff": 8.72,
+   "se": 2.98,
+   "p": 0.0035
+  },
+  {
+   "a": "g2log-exploit",
+   "b": "g1-montecarlo",
+   "diff": 9.02,
+   "se": 2.92,
+   "p": 0.002
+  },
+  {
+   "a": "g2log-exploit",
+   "b": "g2log-shortstack",
+   "diff": 15.72,
+   "se": 2.97,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-exploit",
+   "b": "g1-equity",
+   "diff": 19.91,
+   "se": 2.88,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-exploit",
+   "b": "g2fresh-montecarlo",
+   "diff": 35.89,
+   "se": 2.85,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-equity",
+   "b": "g1-montecarlo",
+   "diff": 0.3,
+   "se": 3.08,
+   "p": 0.9212
+  },
+  {
+   "a": "g2log-equity",
+   "b": "g2log-shortstack",
+   "diff": 7.0,
+   "se": 3.07,
+   "p": 0.0225
+  },
+  {
+   "a": "g2log-equity",
+   "b": "g1-equity",
+   "diff": 11.19,
+   "se": 2.7,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-equity",
+   "b": "g2fresh-montecarlo",
+   "diff": 27.17,
+   "se": 2.93,
+   "p": 0.0
+  },
+  {
+   "a": "g1-montecarlo",
+   "b": "g2log-shortstack",
+   "diff": 6.69,
+   "se": 3.02,
+   "p": 0.0269
+  },
+  {
+   "a": "g1-montecarlo",
+   "b": "g1-equity",
+   "diff": 10.89,
+   "se": 2.97,
+   "p": 0.0002
+  },
+  {
+   "a": "g1-montecarlo",
+   "b": "g2fresh-montecarlo",
+   "diff": 26.87,
+   "se": 3.02,
+   "p": 0.0
+  },
+  {
+   "a": "g2log-shortstack",
+   "b": "g1-equity",
+   "diff": 4.19,
+   "se": 3.03,
+   "p": 0.1671
+  },
+  {
+   "a": "g2log-shortstack",
+   "b": "g2fresh-montecarlo",
+   "diff": 20.17,
+   "se": 2.97,
+   "p": 0.0
+  },
+  {
+   "a": "g1-equity",
+   "b": "g2fresh-montecarlo",
+   "diff": 15.98,
+   "se": 2.93,
+   "p": 0.0
+  }
+ ],
+ "secs": 1360.7
+}
