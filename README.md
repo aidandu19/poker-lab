@@ -1,5 +1,28 @@
 # Poker Lab
 
+## New: the Arena (Dec 2026)
+
+**Claude agents build poker bots for a variant none has seen, every try goes into a hash-chained build log, and the bots are scored on sealed decks and against opponents nobody studied.**
+
+Modelled on No Limit 2026 (Sequoia, Citadel Securities and OpenAI: student teams, 60 minutes, an unseen variant). Page: `site/arena.html`. How it works and what it found: [arena/EXPLAIN.md](arena/EXPLAIN.md). Rounds: [arena/ROUNDS.md](arena/ROUNDS.md).
+
+| Finding | Number |
+|---|---|
+| Leaderboard winner on sealed decks | g2log-solver +309 bb/100 (solved best responses to the readable field bots) |
+| Same bot against 4 held-out opponents | 7th of 15, +135 |
+| Same bot at the final table of the top 6 | last, −200 average |
+| Agents that read the previous generation's log vs fresh agents | 5 of 5 families ahead, +81 ± 71 bb/100 (t = 3.16, 4 df; most forked the best g1 bot) |
+| Backtest to sealed change | 13 of 15 slightly up (avg +5.9): little room for card luck with duplicate scoring |
+| Gate | 18 planted cheats stopped; 4 holes reported by agents or the critic, all closed |
+
+```bash
+python -m pokerlab.lab verify                       # check the build log's hash chain
+python -m pokerlab.lab log --agent g2log-solver     # every try, with the hypothesis logged before it
+python scripts/build_arena_site.py                  # rebuild site/data/arena.json
+```
+
+---
+
 **Live site: [aidandu19.github.io/poker-lab](https://aidandu19.github.io/poker-lab/)**: animated hand replays, the league tearsheet, the strategy explorer and the LLM audit.
 
 ![Poker Lab launch film](docs/media/launch.gif)
